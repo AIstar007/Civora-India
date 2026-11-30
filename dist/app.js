@@ -11,7 +11,7 @@ const nsp='<a href="https://scholarships.gov.in/">National Scholarship Portal �
 const app=document.querySelector('#app');
 let state={cases:[],reports:{},revised:false};
 try{Object.assign(state,JSON.parse(localStorage.getItem('civora.v1')||'{}'))}catch{}
-function save(){try{localStorage.setItem('civora.v1',JSON.stringify(state))}catch{alert('Device storage is unavailable. Changes will last for this session.')}render()}
+function save(){let persisted=true;try{localStorage.setItem('civora.v1',JSON.stringify(state))}catch{persisted=false;alert('Device storage is unavailable. Changes will last for this session.')}render();return persisted}
 function opt(items,current){return items.map((v,i)=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+v+'</option>').join('')}
 function hero(group,title,desc){
   const index=services.findIndex(service=>service[2]===group);
@@ -39,7 +39,8 @@ function practiceNotice() {
 function notices() {
   return '<h2>Scholarship notices</h2>'+practiceNotice()+'<article><small>NSP · 30 Nov 2026 snapshot</small><h3>PM-USP CSSS application windows</h3><p>Fresh applications close 30 Nov. Renewal deadlines are 31 Oct for students, 15 Nov for institutes and 30 Nov for L2 verification.</p>'+nsp+'</article>';
 }
-function facilities(type){return '<h2>Example facilities</h2><p>Fictional locations. Observations on this device expire after six hours.</p>'+places.map(([name,kind,service],i)=>{if(service!==type)return '';const r=state.reports[i];return '<article><small>'+kind+'</small><h3>'+name+'</h3><strong data-facility="'+i+'" aria-live="polite">'+availability(r,Date.now())+'</strong><p>'+(r?'Last self-report · '+new Date(r.time).toLocaleString():'No observation recorded.')+'</p><a href="#community/'+i+'">Record observation →</a></article>'}).join('')}
+let reportReceipt=null;
+function facilities(type){return '<h2>Example facilities</h2><p>Fictional locations. Observations on this device expire after six hours.</p>'+places.map(([name,kind,service],i)=>{if(service!==type)return '';const r=state.reports[i];return '<article><small>'+kind+'</small><h3>'+name+'</h3><strong data-facility="'+i+'" aria-live="polite">'+availability(r,Date.now())+'</strong><p>'+(r?'Last self-report · '+new Date(r.time).toLocaleString():'No observation recorded.')+'</p>'+(reportReceipt?.place===i?'<p class="receipt" id="report-receipt" tabindex="-1">✓ '+(reportReceipt.persisted?'Observation saved on this device.':'Observation recorded for this session.')+'</p>':'')+'<a href="#community/'+i+'">Record observation →</a></article>'}).join('')}
 function community(i){return '<h2>Local field report</h2><form id="report"><p>Practice reports are visible on this device. Record only what you observed.</p><label for="place">Example facility</label><select id="place">'+opt(places.map(p=>p[0]),i)+'</select><fieldset class="conditions"><legend>Observed condition</legend><label><input type="radio" name="condition" value="Available" required> Available</label><label><input type="radio" name="condition" value="Unavailable"> Unavailable</label><label><input type="radio" name="condition" value="Unknown"> Unknown</label></fieldset><button>Save observation</button></form>'}
 function batch(){return '<h2>Batch lookup</h2><form id="batch"><p>Coverage: one fictional recall for Demo Oats, lot DX-041. Check real recalls through <a href="https://foscos.fssai.gov.in/">FoSCoS ↗</a>.</p><label for="product">Product name</label><input required id="product" placeholder="Demo Oats"><label for="lot">Batch or lot number</label><input required id="lot" placeholder="DX-041"><button type="submit">Check batch</button><button class="secondary" id="sample-batch" type="button">Fill example batch</button><output id="result" aria-live="polite"></output></form>'}
 function render(){const [route,arg]=location.hash.slice(1).split('/');const s=services.find(v=>v[0]===route);
@@ -53,10 +54,11 @@ if (s) {
   app.insertAdjacentHTML('beforeend','<nav class="district-nav" aria-label="Neighborhood stops"><a href="#home">← Back to the neighborhood</a><a href="#'+next[0]+'">Next stop · '+stops[(i+1)%stops.length][0]+' →</a></nav>');
 }
 }
-app.onsubmit=e=>{e.preventDefault();const id=e.target.id;if(id==='track'){const n=Number(document.querySelector('#scheme').value);if(!state.cases.some(c=>c.id===n))state.cases.push({id:n,stage:0});save();document.querySelector('#stage'+n).focus()}if(id==='report'){const n=Number(document.querySelector('#place').value);state.reports[n]={state:e.target.elements.condition.value,time:Date.now()};save();location.hash=places[n][2]}if(id==='batch')document.querySelector('#result').textContent=recall(document.querySelector('#product').value,document.querySelector('#lot').value)?'Exact match in the fictional recall record.':'No match in the example dataset. Product safety is unknown.'};
+app.onsubmit=e=>{e.preventDefault();const id=e.target.id;if(id==='track'){const n=Number(document.querySelector('#scheme').value);if(!state.cases.some(c=>c.id===n))state.cases.push({id:n,stage:0});save();document.querySelector('#stage'+n).focus()}if(id==='report'){const n=Number(document.querySelector('#place').value);state.reports[n]={state:e.target.elements.condition.value,time:Date.now()};const persisted=save();reportReceipt={place:n,persisted};location.hash=places[n][2]+'/report-'+n}if(id==='batch')document.querySelector('#result').textContent=recall(document.querySelector('#product').value,document.querySelector('#lot').value)?'Exact match in the fictional recall record.':'No match in the example dataset. Product safety is unknown.'};
 app.onchange=e=>{if(e.target.dataset.scheme!==undefined){const n=Number(e.target.dataset.scheme);state.cases.find(c=>c.id===n).stage=Number(e.target.value);save();document.querySelector('#stage'+n).focus()}};
 app.onclick=e=>{if(e.target.id==='apply'){state.revised=true;save();document.getElementById('revision-result').focus()}};
-window.onhashchange=()=>{render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && app.animate)app.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});if(location.hash==='#directory'){document.querySelector('#directory').scrollIntoView()}else if(location.hash==='#verify/practice'){focusPractice()}else{window.scrollTo(0,0);app.tabIndex=-1;app.focus({preventScroll:true})}};function focusPractice() {
+window.onhashchange=()=>{if(reportReceipt && location.hash!=='#'+places[reportReceipt.place][2]+'/report-'+reportReceipt.place)reportReceipt=null;render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && app.animate)app.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});if(location.hash==='#directory'){document.querySelector('#directory').scrollIntoView()}else if(document.getElementById('report-receipt')){document.getElementById('report-receipt').focus()}else if(/^#verify\/[0-2]$/.test(location.hash)){focusCase()}else if(location.hash==='#verify/practice'){focusPractice()}else{window.scrollTo(0,0);app.tabIndex=-1;app.focus({preventScroll:true})}};function focusCase(){(document.getElementById('stage'+location.hash.slice(-1))||document.getElementById('scheme'))?.focus()}
+function focusPractice() {
   const target = document.getElementById('stage2') || document.getElementById('scheme');
   if(target) target.focus();
 }
@@ -69,6 +71,7 @@ function refreshAvailability() {
 window.setInterval(refreshAvailability,60000);
 render();
 if(location.hash==='#verify/practice') focusPractice();
+if(/^#verify\/[0-2]$/.test(location.hash))focusCase();
 
 
 function updateNavigation(){

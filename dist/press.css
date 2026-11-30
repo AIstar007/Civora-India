@@ -43,3 +43,14 @@ footer{background:var(--night);color:var(--cream)}
  @keyframes print-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
 @media(max-width:700px){.press-heading{gap:8px}.press-heading h1{font-size:clamp(38px,10vw,58px)}.poster{grid-template-columns:1fr}.poster-art{min-height:0;aspect-ratio:1.9}.poster-art img{object-fit:contain}.poster-copy{border-left:0;padding:21px}.poster-copy h2{max-width:20ch;font-size:38px;margin:6px 0}.poster-copy p{font-size:16px;margin-bottom:14px}.edition-tab{padding:8px 12px}.service-print{width:24%;object-position:50%}.press-heading a{font-size:14px}.poster-rail{bottom:5px;left:5px}}
+#open-desk{margin:0;background:#f3bf57;color:#242237;border-radius:4px;padding:7px 13px;font-size:14px;font-weight:700}
+#desk-dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(460px,100%);max-width:100%;padding:clamp(18px,3vw,32px);background:#fff9ea;color:#242237;border:0;border-left:4px solid #242237;box-sizing:border-box}
+#desk-dialog::backdrop{background:#211d35a8}
+.desk-head{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #242237;padding-bottom:14px}
+.desk-head h2{font:900 40px/1 Arial,sans-serif;letter-spacing:-.06em;margin:0}
+.desk-head form{padding:0;background:transparent;border:0}.desk-head button{margin:0;width:44px;font-size:23px;padding:0}
+#desk-records h3{font:700 18px Arial,sans-serif;letter-spacing:-.02em;margin:24px 0 8px}
+.desk-row{display:flex;align-items:center;gap:12px;border-top:1px solid #ccc5bd;padding:12px 0;text-decoration:none;color:#242237}.desk-row img{width:58px;height:52px;object-fit:cover}.desk-row span{flex:1}.desk-row small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px}.desk-row:hover b{text-decoration:underline}.desk-start{font-weight:700}
+.receipt{border-left:4px solid #236b45;padding:12px;background:#e5f4dd;color:#1e4531}
+@media(prefers-reduced-motion:no-preference){#desk-dialog[open]{animation:desk-in .24s ease-out}.receipt{animation:press-in .32s ease-out}@keyframes desk-in{from{transform:translateX(45px);opacity:.45}to{transform:translateX(0);opacity:1}}}
+@media(max-width:480px){header{flex-wrap:wrap}header nav{gap:2px}header nav a,#open-desk{padding-inline:6px;font-size:12px}}
