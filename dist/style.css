@@ -50,3 +50,27 @@ main:focus{outline:0}
  @keyframes unmask{from{clip-path:inset(0 0 95%);transform:translateY(5px)}to{clip-path:inset(0);transform:translateY(0)}}
 }
 @media(max-width:680px){.welcome{grid-template-columns:1fr}.landscape{min-height:155px;max-height:220px;aspect-ratio:3/1}.landscape img,.lens{object-position:50% 60%;background-position:50% 60%}.welcome-copy{padding:25px}.welcome h1{font-size:49px}.welcome p{max-width:100%}main{padding:0 16px;margin-top:20px}header{padding:10px 16px;gap:5px}header .brand{font-size:27px}.brand img{width:26px;height:26px}header nav{gap:0}header nav a{font-size:12px;padding:10px 8px}.grid{gap:12px}}
+
+.directory-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.searchbox{margin:0;flex:1 1 230px;max-width:380px;font-size:14px}
+.searchbox input{margin-top:5px;border-radius:14px;padding:11px 15px}
+.filters{display:flex;flex-wrap:wrap;gap:5px}
+.filters button,.secondary{background:#fff;color:#21503d;border:1px solid #b6c7b7}
+.filters button{border-radius:24px;padding:8px 15px;margin:0;min-height:44px}
+.filters button[aria-pressed=true]{background:#1b4f3a;color:white;border-color:#1b4f3a}
+.match-count{margin:13px 0 9px;color:#4a6351;font-size:14px}
+[hidden]{display:none!important}
+.scene-toggle,.map-pin{position:absolute;z-index:1;display:inline-flex;align-items:center;gap:5px;margin:0;background:#fffdf0;color:#193f31;border:1px solid #9ab09e;border-radius:30px;padding:8px 13px;font:bold 13px/1.4 system-ui;text-decoration:none;min-height:44px;box-shadow:0 3px 10px #17392b24}
+.scene-toggle{right:12px;top:12px}.scene-toggle[aria-pressed=true]{background:#243950;color:white}
+.map-pin.rail{left:5%;top:43%}.map-pin.park{right:7%;bottom:12%}
+.map-pin:after{content:'';position:absolute;left:15px;bottom:-5px;width:8px;height:8px;background:#fffdf0;transform:rotate(45deg);border:solid #9ab09e;border-width:0 1px 1px 0}
+.evening img,.evening .lens{filter:sepia(.35) hue-rotate(165deg) saturate(.87) brightness(.7)}
+@media(prefers-reduced-motion:no-preference){
+ .landscape img,.lens,.filters button,.map-pin{transition:filter .65s,background-color .2s,transform .2s}
+ .map-pin:hover,.map-pin:focus-visible{transform:translateY(-3px)}
+ .grid .card{animation:card-enter .33s backwards}
+ .grid .card:nth-child(3n+2){animation-delay:50ms}.grid .card:nth-child(3n){animation-delay:90ms}
+ @keyframes card-enter{from{opacity:.4;translate:0 8px}to{opacity:1;translate:0 0}}
+ output:not(:empty){animation:card-enter .25s ease-out}
+}
+@media(max-width:680px){.landscape{min-height:190px}.directory-tools{align-items:stretch}.searchbox{max-width:none}.filters button{padding:8px 12px}}
