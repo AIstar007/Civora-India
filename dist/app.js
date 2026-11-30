@@ -15,9 +15,27 @@ function save(){try{localStorage.setItem('civora.v1',JSON.stringify(state))}catc
 function opt(items,current){return items.map((v,i)=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+v+'</option>').join('')}
 function hero(group,title,desc){return '<section class="hero"><small>'+group+'</small><h1>'+title+'</h1><p>'+desc+'</p></section>'}
 function card(s){return '<a class="card" data-service="'+s[0]+'" href="#'+s[0]+'"><span class="arrow">↗</span><span class="symbol">'+s[1]+'</span><small>'+s[2]+'</small><h3>'+s[3]+'</h3><p>'+s[4]+'</p></a>'}
-function tracker(){return '<h2>My applications</h2><form id="track"><label for="scheme">Scholarship and application type</label><select id="scheme">'+opt(schemes.map(s=>s.name))+'</select><button>Track application</button></form>'+state.cases.map(c=>'<article><small>Self-reported stage</small><h3>'+schemes[c.id].name+'</h3><label for="stage'+c.id+'">Current stage</label><select id="stage'+c.id+'" data-scheme="'+c.id+'">'+opt(stages,c.stage)+'</select><p>'+actions[c.stage]+'</p><strong>Deadline · '+(deadline(c.id,c.stage,state.revised)||'No date recorded for this stage')+'</strong><p>'+(c.id===2?'<a href="#notices">Practice notice history →</a>':'Snapshot checked 30 Nov 2026 · '+nsp)+'</p></article>').join('')}
-function notices(){return '<h2>Scholarship notices</h2><article><small>NSP · 30 Nov 2026 snapshot</small><h3>PM-USP CSSS application windows</h3><p>Fresh applications close 30 Nov. Renewal deadlines are 31 Oct for students, 15 Nov for institutes and 30 Nov for L2 verification.</p>'+nsp+'</article><article><small>Interactive example · Practice scholarship</small><h3>Application deadline revision</h3><p>Original deadline: 1 Dec 2026. Revised deadline: 8 Dec 2026. This affects the preparing stage of the practice scholarship.</p>'+(state.revised?'<strong>Revision applied · 1 Dec → 8 Dec</strong><p><a href="#verify">View applications →</a></p>':'<button id="apply">Apply example revision</button>')+'</article>'}
-function facilities(type){return '<h2>Example facilities</h2><p>Fictional locations. Observations on this device expire after six hours.</p>'+places.map(([name,kind,service],i)=>{if(service!==type)return '';const r=state.reports[i];return '<article><small>'+kind+'</small><h3>'+name+'</h3><strong>'+availability(r,Date.now())+'</strong><p>'+(r?'Last self-report · '+new Date(r.time).toLocaleString():'No observation recorded.')+'</p><a href="#community/'+i+'">Record observation →</a></article>'}).join('')}
+function tracker(){const practiceRoute = location.hash === '#verify/practice';return '<h2>My applications</h2><form id="track"><label for="scheme">Scholarship and application type</label><select id="scheme">'+opt(schemes.map(s=>s.name),practiceRoute ? 2 : 0)+'</select><button>Track application</button></form>'+state.cases.map(c=>'<article><small>Self-reported stage</small><h3>'+schemes[c.id].name+'</h3><label for="stage'+c.id+'">Current stage</label><select id="stage'+c.id+'" data-scheme="'+c.id+'">'+opt(stages,c.stage)+'</select><p>'+actions[c.stage]+'</p><strong>Deadline · '+(deadline(c.id,c.stage,state.revised)||'No date recorded for this stage')+'</strong>'+(c.id===2 && c.stage===0 && state.revised ? dateComparison() : '')+'<p>'+(c.id===2?'<a href="#notices">Practice notice history →</a>':'Snapshot checked 30 Nov 2026 · '+nsp)+'</p></article>').join('')}
+function dateComparison() {
+  return '<dl class="dates"><div><dt>Previous deadline</dt><dd>1 Dec 2026</dd></div><div><dt>Revised deadline</dt><dd>8 Dec 2026</dd></div></dl>';
+}
+
+function practiceNotice() {
+  const application = state.cases.find(item => item.id === 2);
+  let impact = 'You can track this example in VerifyLoop.';
+  if (application && application.stage === 0) {
+    impact = state.revised ? 'Your tracked practice application now uses the revised deadline.' : 'Applying this revision will update your tracked practice application.';
+  } else if (application) {
+    impact = 'Your tracked application is at the '+stages[application.stage]+' stage. This revision applies only to Preparing.';
+  }
+  const link = application ? 'Open my practice application' : 'Set up the practice application';
+  const action = state.revised ? '<h4 id="revision-result" tabindex="-1">Revision applied</h4>' : '<button id="apply">Apply example revision</button>';
+  return '<article class="notice"><small>Practice record</small><h3>Practice scholarship</h3><p>Student application window · Preparing stage</p>'+dateComparison()+action+'<p>'+impact+'</p><a href="#verify/practice">'+link+' →</a></article>';
+}
+function notices() {
+  return '<h2>Scholarship notices</h2>'+practiceNotice()+'<article><small>NSP · 30 Nov 2026 snapshot</small><h3>PM-USP CSSS application windows</h3><p>Fresh applications close 30 Nov. Renewal deadlines are 31 Oct for students, 15 Nov for institutes and 30 Nov for L2 verification.</p>'+nsp+'</article>';
+}
+function facilities(type){return '<h2>Example facilities</h2><p>Fictional locations. Observations on this device expire after six hours.</p>'+places.map(([name,kind,service],i)=>{if(service!==type)return '';const r=state.reports[i];return '<article><small>'+kind+'</small><h3>'+name+'</h3><strong data-facility="'+i+'" aria-live="polite">'+availability(r,Date.now())+'</strong><p>'+(r?'Last self-report · '+new Date(r.time).toLocaleString():'No observation recorded.')+'</p><a href="#community/'+i+'">Record observation →</a></article>'}).join('')}
 function community(i){return '<h2>Local field report</h2><form id="report"><p>Practice reports are visible on this device. Record only what you observed.</p><label for="place">Example facility</label><select id="place">'+opt(places.map(p=>p[0]),i)+'</select><label for="status">Observed condition</label><select id="status"><option>Available</option><option>Unavailable</option><option>Unknown</option></select><button>Save observation</button></form>'}
 function batch(){return '<h2>Batch lookup</h2><form id="batch"><p>Coverage: one fictional recall for Demo Oats, lot DX-041. Check real recalls through <a href="https://foscos.fssai.gov.in/">FoSCoS ↗</a>.</p><label for="product">Product name</label><input required id="product" placeholder="Demo Oats"><label for="lot">Batch or lot number</label><input required id="lot" placeholder="DX-041"><button type="submit">Check batch</button><button class="secondary" id="sample-batch" type="button">Fill example batch</button><output id="result" aria-live="polite"></output></form>'}
 function render(){const [route,arg]=location.hash.slice(1).split('/');const s=services.find(v=>v[0]===route);
@@ -27,8 +45,21 @@ app.innerHTML='<a class="back" href="#home">← Service directory</a>'+(s?hero(s
 }
 app.onsubmit=e=>{e.preventDefault();const id=e.target.id;if(id==='track'){const n=Number(document.querySelector('#scheme').value);if(!state.cases.some(c=>c.id===n))state.cases.push({id:n,stage:0});save();document.querySelector('#stage'+n).focus()}if(id==='report'){const n=Number(document.querySelector('#place').value);state.reports[n]={state:document.querySelector('#status').value,time:Date.now()};save();location.hash=places[n][2]}if(id==='batch')document.querySelector('#result').textContent=recall(document.querySelector('#product').value,document.querySelector('#lot').value)?'Exact match in the fictional recall record.':'No match in the example dataset. Product safety is unknown.'};
 app.onchange=e=>{if(e.target.dataset.scheme!==undefined){const n=Number(e.target.dataset.scheme);state.cases.find(c=>c.id===n).stage=Number(e.target.value);save();document.querySelector('#stage'+n).focus()}};
-app.onclick=e=>{if(e.target.id==='apply'){state.revised=true;save()}};
-window.onhashchange=()=>{render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && app.animate)app.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});if(location.hash==='#directory'){document.querySelector('#directory').scrollIntoView()}else{window.scrollTo(0,0);app.tabIndex=-1;app.focus({preventScroll:true})}};window.setInterval(()=>{if(['#lift','#cool'].includes(location.hash))render()},60000);render();
+app.onclick=e=>{if(e.target.id==='apply'){state.revised=true;save();document.getElementById('revision-result').focus()}};
+window.onhashchange=()=>{render();if(!matchMedia('(prefers-reduced-motion: reduce)').matches && app.animate)app.animate([{opacity:.7,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});if(location.hash==='#directory'){document.querySelector('#directory').scrollIntoView()}else if(location.hash==='#verify/practice'){focusPractice()}else{window.scrollTo(0,0);app.tabIndex=-1;app.focus({preventScroll:true})}};function focusPractice() {
+  const target = document.getElementById('stage2') || document.getElementById('scheme');
+  if(target) target.focus();
+}
+function refreshAvailability() {
+  for (const label of document.querySelectorAll('[data-facility]')) {
+    const value = availability(state.reports[label.dataset.facility],Date.now());
+    if (label.textContent !== value) label.textContent = value;
+  }
+}
+window.setInterval(refreshAvailability,60000);
+render();
+if(location.hash==='#verify/practice') focusPractice();
+
 
 const canReveal=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 app.addEventListener('pointermove',event=>{
