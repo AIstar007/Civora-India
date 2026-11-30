@@ -12,3 +12,7 @@ Run `node test.cjs` for workflow checks. Build the deployment with `python3 scri
 - Scholarship deadlines in the personal tracker are separately reviewed records. Update the scheme, intake, year, stage, date and displayed review date together after checking NSP.
 - Lift access points are sourced from the DMRC accessibility document. Operation requires independent confirmation. Personal station observations expire after six hours. Earlier fictional observations are excluded from the current workspace.
 - FoSCoS is the authoritative Indian recall lookup. There is no local negative-match or safety determination.
+
+## Provider directories
+
+/api/schemes reads the public NSP scheme listing with its published stage-specific dates and specifications. /api/water queries public drinking-water nodes in the Delhi bounding box through Overpass, capped at 150 nodes and excluding explicitly private or prohibited access. Results attribute OpenStreetMap contributors. Coordinates establish mapped locations only. Both pages render a dated source snapshot immediately and replace it when the provider check succeeds. Station search uses 119 complete, single-row records extracted from the DMRC published access guide. It is a historical infrastructure guide, not an outage feed. CPGRAMS sign-in and status actions and FoSCoS recall searches continue at their official sites.

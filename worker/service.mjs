@@ -1,3 +1,4 @@
+import {catalogResponse} from './catalog.mjs';
 const scholarshipHost='https://scholarships.gov.in/';
 const weatherSource='https://api.open-meteo.com/v1/forecast?latitude=28.63&longitude=77.22&current=temperature_2m,apparent_temperature&timezone=Asia%2FKolkata';
 export function announcements(html){
@@ -22,13 +23,15 @@ export async function sourceResponse(kind,fetcher=fetch){
 export default {async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
-  if(['/api/notices','/api/weather'].includes(url.pathname)){
+  if(['/api/notices','/api/weather','/api/schemes','/api/water'].includes(url.pathname)){
     const key=new Request(url.origin+url.pathname);
     const cache=globalThis.caches?.default;
     const hit=await cache?.match(key);
     if(hit)return hit;
     try{
-      const response=Response.json(await sourceResponse(url.pathname.slice(5)),{headers:{'Cache-Control':'public, max-age=900'}});
+      const kind=url.pathname.slice(5);
+      const payload=['schemes','water'].includes(kind)?await catalogResponse(kind):await sourceResponse(kind);
+      const response=Response.json(payload,{headers:{'Cache-Control':'public, max-age=900'}});
       if(cache)ctx.waitUntil(cache.put(key,response.clone()));
       return response;
     }catch{return Response.json({error:'Source temporarily unavailable'},{status:503,headers:{'Cache-Control':'no-store'}})}

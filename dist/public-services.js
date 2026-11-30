@@ -33,6 +33,22 @@ async function loadFeed(box){
     const label=document.createElement('small');
     label.textContent='Retrieved '+new Date(data.checkedAt).toLocaleString()+' · cached up to 15 minutes';
     box.replaceChildren(label);
+    if(kind==='notices'){
+      try{
+        const prior=JSON.parse(localStorage.getItem('civora.notice-history')||'null');
+        const additions=Array.isArray(prior)?lines.filter(text=>!prior.includes(text)):[];
+        const status=document.createElement('p');
+        status.textContent=prior ? additions.length+' new or revised announcements since the last successful check on this device.' : 'First check on this device. Future checks compare the published text.';
+        box.append(status);
+        localStorage.setItem('civora.notice-history',JSON.stringify(lines));
+        if(additions.length){
+          const details=document.createElement('details'),title=document.createElement('summary');
+          title.textContent='Read new or revised announcements';details.append(title);
+          for(const text of additions){const item=document.createElement('p');item.textContent=text;details.append(item)}
+          box.append(details);
+        }
+      }catch{}
+    }
     for(const text of lines){
       const p=document.createElement('p');p.textContent=text;box.append(p);
     }
@@ -41,6 +57,6 @@ async function loadFeed(box){
 }
 function realNotices(){return feedPanel('notices')+info('Check dates before acting','<p>Notices may cover different years and application types. Check the latest listing for your scheme before submitting.</p>'+sourceLink('schemes','Find my scheme'))}
 function foodLookup(){return info('Search India’s food recall register','<p>Keep the packet with you. Open FoSCoS Food Recall, find the product or food business, then compare the brand, batch or lot number, recall dates and status against the label. A missing result does not establish product safety.</p>'+sourceLink('recall','Search official food recalls'))+info('Raise a food safety concern','<p>Use Food Safety Connect to send the regulator the product and business details.</p>'+sourceLink('foodHelp','Open Food Safety Connect'))}
-function waterDirectory(){return feedPanel('weather')+info('Find drinking water in Delhi','<p>Delhi Jal Board lists water ATM installations in areas including Dwarka, Narela and Holambi Kalan. The listings do not supply current opening hours, access conditions or dispenser status. Confirm availability before travelling.</p>'+sourceLink('water','Read Delhi Jal Board coverage')+mapSearch('drinking water ATM Delhi','Search mapped water points')+sourceLink('waterHelp','Contact Delhi Jal Board'))}
-function contactDesk(){return info('Contact the responsible service',sourceLink('metro','Delhi Metro passenger assistance')+sourceLink('waterHelp','Report a Delhi water problem')+sourceLink('foodHelp','Report a food safety concern')+sourceLink('grievance','Lodge or track a public grievance'))}
-function publicSources(){return info('Sources and freshness','<p>NSP announcements and central Delhi weather are retrieved on demand and may be cached for 15 minutes. Weather values are model estimates. Read the retrieval and model timestamps before use. Scholarship tracker dates are reviewed snapshots from 30 November 2026.</p>'+sourceLink('nsp','NSP')+'<a href="https://open-meteo.com/en/docs">Open-Meteo documentation ↗</a>')+info('Delhi location coverage','<p>Two lift entrances are taken from DMRC’s published access guide. Lift operation has no verified live feed here. Personal observations stay on this device and expire after six hours. Water ATM coverage is area-level.</p>'+sourceLink('access','DMRC access guide')+sourceLink('water','Delhi Jal Board'))+info('Food and civic services','<p>Recall searches, applications and grievances are completed with the responsible authority. CIVORA does not receive portal credentials or submission outcomes.</p>'+sourceLink('recall','FoSCoS recall register')+sourceLink('grievance','CPGRAMS'))}
+function waterDirectory(){return catalogPanel('water')+feedPanel('weather')+info('Find drinking water in Delhi','<p>Delhi Jal Board lists water ATM installations in areas including Dwarka, Narela and Holambi Kalan. The listings do not supply current opening hours, access conditions or dispenser status. Confirm availability before travelling.</p>'+sourceLink('water','Read Delhi Jal Board coverage')+mapSearch('drinking water ATM Delhi','Search mapped water points')+sourceLink('waterHelp','Contact Delhi Jal Board'))}
+function contactDesk(){return info('Lodge or track a grievance on CPGRAMS','<p>Sign in to file with the relevant authority. If you already filed, use the registration number on your acknowledgement to track the case.</p><a class="source-action" href="https://pgportal.gov.in/Signin">Sign in to lodge a grievance ↗</a><a class="source-action" href="https://pgportal.gov.in/Status">Track an existing grievance ↗</a>')+info('Contact the responsible service',sourceLink('metro','Delhi Metro passenger assistance')+sourceLink('waterHelp','Report a Delhi water problem')+sourceLink('foodHelp','Report a food safety concern')+sourceLink('grievance','Lodge or track a public grievance'))}
+function publicSources(){return info('Sources and freshness','<p>NSP schemes, NSP announcements, OpenStreetMap water points and central Delhi weather are retrieved on demand and may be cached for 15 minutes. Weather values are model estimates. Read the retrieval and model timestamps before use. Scholarship tracker dates are reviewed snapshots from 30 November 2026.</p>'+sourceLink('nsp','NSP')+'<a href="https://open-meteo.com/en/docs">Open-Meteo documentation ↗</a>')+info('Delhi location coverage','<p>The searchable entrance directory contains complete station rows from DMRC’s published access guide. Two entrances also support personal notes. Lift operation has no verified live feed here. Personal observations stay on this device and expire after six hours. Water point coordinates come from OpenStreetMap via Overpass. Delhi Jal Board coverage is area-level.</p>'+sourceLink('access','DMRC access guide')+sourceLink('water','Delhi Jal Board'))+info('Food and civic services','<p>Recall searches, applications and grievances are completed with the responsible authority. CIVORA does not receive portal credentials or submission outcomes.</p>'+sourceLink('recall','FoSCoS recall register')+sourceLink('grievance','CPGRAMS'))}
