@@ -1,0 +1,1 @@
+Keep scholarship rules scoped to scheme, intake and stage. Cite official records with their review date. Label all practice data. Never infer availability or safety from missing records. Run node test.cjs after changing rules.

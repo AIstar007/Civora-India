@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const {deadline,availability,recall}=require('./dist/core');
+assert.equal(deadline(0,0,true),'2026-11-30');
+assert.equal(deadline(1,1,true),'2026-11-15');
+assert.equal(deadline(1,2,false),null);
+assert.equal(deadline(2,0,false),'2026-12-01');
+assert.equal(deadline(2,0,true),'2026-12-08');
+assert.equal(availability({time:0,state:'Available'},21599999),'Available');
+assert.equal(availability({time:0,state:'Available'},21600000),'Unknown');
+assert.equal(availability(undefined,0),'Unknown');
+assert.equal(recall(' demo oats ','dx-041'),true);
+assert.equal(recall('Demo Oats','DX-04'),false);
+console.log('10 rule checks passed');
