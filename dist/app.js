@@ -39,9 +39,15 @@ function facilities(type){return '<h2>Example facilities</h2><p>Fictional locati
 function community(i){return '<h2>Local field report</h2><form id="report"><p>Practice reports are visible on this device. Record only what you observed.</p><label for="place">Example facility</label><select id="place">'+opt(places.map(p=>p[0]),i)+'</select><label for="status">Observed condition</label><select id="status"><option>Available</option><option>Unavailable</option><option>Unknown</option></select><button>Save observation</button></form>'}
 function batch(){return '<h2>Batch lookup</h2><form id="batch"><p>Coverage: one fictional recall for Demo Oats, lot DX-041. Check real recalls through <a href="https://foscos.fssai.gov.in/">FoSCoS ↗</a>.</p><label for="product">Product name</label><input required id="product" placeholder="Demo Oats"><label for="lot">Batch or lot number</label><input required id="lot" placeholder="DX-041"><button type="submit">Check batch</button><button class="secondary" id="sample-batch" type="button">Fill example batch</button><output id="result" aria-live="polite"></output></form>'}
 function render(){const [route,arg]=location.hash.slice(1).split('/');const s=services.find(v=>v[0]===route);
-if(!s && route!=='sources'){app.innerHTML='<section class="welcome"><div class="welcome-copy"><small>India pilot</small><h1>Community desk<span>.</span></h1><p>Track a scholarship, find local facilities and check public notices in one place.</p><a class="cta" href="#directory">Explore services ↓</a></div>'+neighborhood()+'</section><section id="directory"><h2>Service directory</h2>'+directoryTools()+'<div class="grid">'+services.map(card).join('')+'</div><button id="clear-directory" hidden>Clear filters</button></section>';refreshDirectory();return}
+if(!s && route!=='sources'){app.innerHTML=neighborhood()+'<section id="directory"><h2>Service directory</h2>'+directoryTools()+'<div class="grid">'+services.map(card).join('')+'</div><button id="clear-directory" hidden>Clear filters</button></section>';refreshDirectory();return}
 app.innerHTML='<a class="back" href="#home">← Service directory</a>'+(s?hero(s[2],s[3],s[4]):hero('Research','Source notes','Coverage and evidence behind this pilot.'))+
 (route==='verify'?tracker():route==='notices'?notices():route==='community'?community(Number(arg)):route==='recall'?batch():s? facilities(route):'<article><h3>Scholarships</h3><p>Manually reviewed NSP announcements for fresh and renewal PM-USP CSSS cases. Confirm subsequent changes with the portal.</p>'+nsp+'</article><article><h3>Local services and recalls</h3><p>Fictional facilities and a fictional batch demonstrate freshness and exact matching. No live outage, water or recall feed is connected.</p><a href="research.html">Read implementation research →</a></article>');
+if (s) {
+  const i = services.indexOf(s);
+  currentStop = i;
+  const next = services[(i+1)%services.length];
+  app.insertAdjacentHTML('beforeend','<nav class="district-nav" aria-label="Neighborhood stops"><a href="#home">← Back to the neighborhood</a><a href="#'+next[0]+'">Next stop · '+stops[(i+1)%stops.length][0]+' →</a></nav>');
+}
 }
 app.onsubmit=e=>{e.preventDefault();const id=e.target.id;if(id==='track'){const n=Number(document.querySelector('#scheme').value);if(!state.cases.some(c=>c.id===n))state.cases.push({id:n,stage:0});save();document.querySelector('#stage'+n).focus()}if(id==='report'){const n=Number(document.querySelector('#place').value);state.reports[n]={state:document.querySelector('#status').value,time:Date.now()};save();location.hash=places[n][2]}if(id==='batch')document.querySelector('#result').textContent=recall(document.querySelector('#product').value,document.querySelector('#lot').value)?'Exact match in the fictional recall record.':'No match in the example dataset. Product safety is unknown.'};
 app.onchange=e=>{if(e.target.dataset.scheme!==undefined){const n=Number(e.target.dataset.scheme);state.cases.find(c=>c.id===n).stage=Number(e.target.value);save();document.querySelector('#stage'+n).focus()}};
@@ -61,14 +67,6 @@ render();
 if(location.hash==='#verify/practice') focusPractice();
 
 
-const canReveal=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-app.addEventListener('pointermove',event=>{
- const art=event.target.closest('.landscape');
- if(!art || !canReveal.matches)return;
- const rect=art.getBoundingClientRect();
- art.style.setProperty('--x',(event.clientX-rect.left)+'px');
- art.style.setProperty('--y',(event.clientY-rect.top)+'px');
-});
 function updateNavigation(){
  const home=['','#home','#directory'].includes(location.hash);
  document.querySelectorAll('nav a').forEach((link,i)=>{
