@@ -14,18 +14,37 @@ try{Object.assign(state,JSON.parse(localStorage.getItem('civora.v1')||'{}'))}cat
 function save(){try{localStorage.setItem('civora.v1',JSON.stringify(state))}catch{alert('Device storage is unavailable. Changes will last for this session.')}render()}
 function opt(items,current){return items.map((v,i)=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+v+'</option>').join('')}
 function hero(group,title,desc){return '<section class="hero"><small>'+group+'</small><h1>'+title+'</h1><p>'+desc+'</p></section>'}
-function card(s){return '<a class="card" href="#'+s[0]+'"><span class="arrow">↗</span><span class="symbol">'+s[1]+'</span><h3>'+s[3]+'</h3><small>'+s[2]+'</small><p>'+s[4]+'</p></a>'}
+function card(s){return '<a class="card" data-service="'+s[0]+'" href="#'+s[0]+'"><span class="arrow">↗</span><span class="symbol">'+s[1]+'</span><small>'+s[2]+'</small><h3>'+s[3]+'</h3><p>'+s[4]+'</p></a>'}
 function tracker(){return '<h2>My applications</h2><form id="track"><label for="scheme">Scholarship and application type</label><select id="scheme">'+opt(schemes.map(s=>s.name))+'</select><button>Track application</button></form>'+state.cases.map(c=>'<article><small>Self-reported stage</small><h3>'+schemes[c.id].name+'</h3><label for="stage'+c.id+'">Current stage</label><select id="stage'+c.id+'" data-scheme="'+c.id+'">'+opt(stages,c.stage)+'</select><p>'+actions[c.stage]+'</p><strong>Deadline · '+(deadline(c.id,c.stage,state.revised)||'No date recorded for this stage')+'</strong><p>'+(c.id===2?'<a href="#notices">Practice notice history →</a>':'Snapshot checked 30 Nov 2026 · '+nsp)+'</p></article>').join('')}
 function notices(){return '<h2>Scholarship notices</h2><article><small>NSP · 30 Nov 2026 snapshot</small><h3>PM-USP CSSS application windows</h3><p>Fresh applications close 30 Nov. Renewal deadlines are 31 Oct for students, 15 Nov for institutes and 30 Nov for L2 verification.</p>'+nsp+'</article><article><small>Interactive example · Practice scholarship</small><h3>Application deadline revision</h3><p>Original deadline: 1 Dec 2026. Revised deadline: 8 Dec 2026. This affects the preparing stage of the practice scholarship.</p>'+(state.revised?'<strong>Revision applied · 1 Dec → 8 Dec</strong><p><a href="#verify">View applications →</a></p>':'<button id="apply">Apply example revision</button>')+'</article>'}
 function facilities(type){return '<h2>Example facilities</h2><p>Fictional locations. Observations on this device expire after six hours.</p>'+places.map(([name,kind,service],i)=>{if(service!==type)return '';const r=state.reports[i];return '<article><small>'+kind+'</small><h3>'+name+'</h3><strong>'+availability(r,Date.now())+'</strong><p>'+(r?'Last self-report · '+new Date(r.time).toLocaleString():'No observation recorded.')+'</p><a href="#community/'+i+'">Record observation →</a></article>'}).join('')}
 function community(i){return '<h2>Local field report</h2><form id="report"><p>Practice reports are visible on this device. Record only what you observed.</p><label for="place">Example facility</label><select id="place">'+opt(places.map(p=>p[0]),i)+'</select><label for="status">Observed condition</label><select id="status"><option>Available</option><option>Unavailable</option><option>Unknown</option></select><button>Save observation</button></form>'}
 function batch(){return '<h2>Batch lookup</h2><form id="batch"><p>Coverage: one fictional recall for Demo Oats, lot DX-041. Check real recalls through <a href="https://foscos.fssai.gov.in/">FoSCoS ↗</a>.</p><label for="product">Product name</label><input required id="product" placeholder="Demo Oats"><label for="lot">Batch or lot number</label><input required id="lot" placeholder="DX-041"><button>Check batch</button><output id="result" aria-live="polite"></output></form>'}
 function render(){const [route,arg]=location.hash.slice(1).split('/');const s=services.find(v=>v[0]===route);
-if(!s && route!=='sources'){app.innerHTML=hero('India / Community services','Community desk','Track an application, check a facility or follow a public notice. Choose a service to get started.')+'<h2>Service directory</h2><div class="grid">'+services.map(card).join('')+'</div>';return}
+if(!s && route!=='sources'){app.innerHTML='<section class="welcome"><div class="welcome-copy"><small>India pilot</small><h1>Community desk<span>.</span></h1><p>Track a scholarship, find local facilities and check public notices in one place.</p><a class="cta" href="#directory">Explore services ↓</a></div><div class="landscape"><img src="community.webp" alt=""><div class="lens"></div></div></section><section id="directory"><h2>Service directory</h2><div class="grid">'+services.map(card).join('')+'</div></section>' ;return}
 app.innerHTML='<a class="back" href="#home">← Service directory</a>'+(s?hero(s[2],s[3],s[4]):hero('Research','Source notes','Coverage and evidence behind this pilot.'))+
 (route==='verify'?tracker():route==='notices'?notices():route==='community'?community(Number(arg)):route==='recall'?batch():s? facilities(route):'<article><h3>Scholarships</h3><p>Manually reviewed NSP announcements for fresh and renewal PM-USP CSSS cases. Confirm subsequent changes with the portal.</p>'+nsp+'</article><article><h3>Local services and recalls</h3><p>Fictional facilities and a fictional batch demonstrate freshness and exact matching. No live outage, water or recall feed is connected.</p><a href="research.html">Read implementation research →</a></article>');
 }
 app.onsubmit=e=>{e.preventDefault();const id=e.target.id;if(id==='track'){const n=Number(document.querySelector('#scheme').value);if(!state.cases.some(c=>c.id===n))state.cases.push({id:n,stage:0});save();document.querySelector('#stage'+n).focus()}if(id==='report'){const n=Number(document.querySelector('#place').value);state.reports[n]={state:document.querySelector('#status').value,time:Date.now()};save();location.hash=places[n][2]}if(id==='batch')document.querySelector('#result').textContent=recall(document.querySelector('#product').value,document.querySelector('#lot').value)?'Exact match in the fictional recall record.':'No match in the example dataset. Product safety is unknown.'};
 app.onchange=e=>{if(e.target.dataset.scheme!==undefined){const n=Number(e.target.dataset.scheme);state.cases.find(c=>c.id===n).stage=Number(e.target.value);save();document.querySelector('#stage'+n).focus()}};
 app.onclick=e=>{if(e.target.id==='apply'){state.revised=true;save()}};
-window.onhashchange=()=>{render();window.scrollTo(0,0)};window.setInterval(()=>{if(['#lift','#cool'].includes(location.hash))render()},60000);render();
+window.onhashchange=()=>{render();if(location.hash==='#directory'){document.querySelector('#directory').scrollIntoView()}else{window.scrollTo(0,0);app.tabIndex=-1;app.focus({preventScroll:true})}};window.setInterval(()=>{if(['#lift','#cool'].includes(location.hash))render()},60000);render();
+
+const canReveal=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+app.addEventListener('pointermove',event=>{
+ const art=event.target.closest('.landscape');
+ if(!art || !canReveal.matches)return;
+ const rect=art.getBoundingClientRect();
+ art.style.setProperty('--x',(event.clientX-rect.left)+'px');
+ art.style.setProperty('--y',(event.clientY-rect.top)+'px');
+});
+function updateNavigation(){
+ const home=['','#home','#directory'].includes(location.hash);
+ document.querySelectorAll('nav a').forEach((link,i)=>{
+  if(i===0?home:location.hash==='#sources')link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ const section=services.find(s=>'#'+s[0]===location.hash.split('/')[0]);
+ document.title=(section?section[2]:location.hash==='#sources'?'Source notes':'Community desk')+' | Civora';
+}
+addEventListener('hashchange',updateNavigation);updateNavigation();
