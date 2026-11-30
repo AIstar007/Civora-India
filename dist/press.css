@@ -54,3 +54,4 @@ footer{background:var(--night);color:var(--cream)}
 .receipt{border-left:4px solid #236b45;padding:12px;background:#e5f4dd;color:#1e4531}
 @media(prefers-reduced-motion:no-preference){#desk-dialog[open]{animation:desk-in .24s ease-out}.receipt{animation:press-in .32s ease-out}@keyframes desk-in{from{transform:translateX(45px);opacity:.45}to{transform:translateX(0);opacity:1}}}
 @media(max-width:480px){header{flex-wrap:wrap}header nav{gap:2px}header nav a,#open-desk{padding-inline:6px;font-size:12px}}
+.source-action{display:inline-block;margin:4px 12px 4px 0;padding:8px 0;text-decoration-thickness:1px}.source-action:focus-visible{outline-offset:1px}[data-feed]{max-height:28rem;overflow:auto;padding:4px 12px 4px 0}[data-feed] p+p{border-top:1px solid #ddd5c8;padding-top:12px}

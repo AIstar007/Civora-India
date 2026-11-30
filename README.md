@@ -1,2 +1,14 @@
-# Civora
-Open dist/index.html, or serve dist with python3 -m http.server --directory dist. The prototype stores a personal workspace in the browser. Source notes link to the research and coverage information. Run node test.cjs to verify the rules.
+# CIVORA
+
+CIVORA connects students and residents to public services in India. National services cover NSP scholarships, FSSAI recalls and CPGRAMS. Local coverage starts with Delhi. The service pages and Source notes identify the publisher and scope.
+
+Run `node test.cjs` for workflow checks. Build the deployment with `python3 scripts/build-worker.py`. The Sites Worker serves the browser files and two read-only, fixed-source endpoints. Opening the HTML locally provides the directory but requires the Worker for live feeds.
+
+## Data operations
+
+- /api/notices reads the announcements section of the NSP homepage. The parser fails closed on an empty or changed section. It displays the publisher's text as plain text.
+- /api/weather reads current modeled temperature and apparent temperature from Open-Meteo for central Delhi. The page includes the model time in IST and links to IMD. Review Open-Meteo licensing before commercial use.
+- Successful responses can be cached for 15 minutes. Upstream failures return HTTP 503 and the interface offers a first-party fallback.
+- Scholarship deadlines in the personal tracker are separately reviewed records. Update the scheme, intake, year, stage, date and displayed review date together after checking NSP.
+- Lift access points are sourced from the DMRC accessibility document. Operation requires independent confirmation. Personal station observations expire after six hours. Earlier fictional observations are excluded from the current workspace.
+- FoSCoS is the authoritative Indian recall lookup. There is no local negative-match or safety determination.

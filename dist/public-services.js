@@ -1,0 +1,46 @@
+const official={
+  nsp:'https://scholarships.gov.in/',schemes:'https://scholarships.gov.in/All-Scholarships',
+  apply:'https://scholarships.gov.in/ApplicationForm/',otr:'https://scholarships.gov.in/otrapplication/#/login-page',
+  notices:'https://scholarships.gov.in/student-announcements',
+  metro:'https://delhimetrorail.com/',access:'https://delhimetrorail.com/otherdocuments/Divyangjan%20Website-6-03-21.pdf',
+  water:'https://delhijalboard.delhi.gov.in/jalboard/about-us',waterHelp:'https://delhijalboard.delhi.gov.in/jalboard/contact-us',
+  weather:'https://mausam.imd.gov.in/',recall:'https://foscos.fssai.gov.in/food-recall',
+  foodHelp:'https://foscos.fssai.gov.in/consumergrievance/',grievance:'https://pgportal.gov.in/'
+};
+function sourceLink(key,label){return '<a class="source-action" href="'+official[key]+'">'+label+' ↗</a>'}
+function info(title,body){return '<article><h3>'+title+'</h3>'+body+'</article>'}
+function mapSearch(query,label){return '<a class="source-action" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(query)+'">'+label+' ↗</a>'}
+function scholarshipActions(){
+  return info('Apply through the National Scholarship Portal','<p>Check the scheme, academic year, eligibility and closing date. First-time applicants can complete One Time Registration. Students with an OTR can sign in to apply or check their official status.</p>'+sourceLink('schemes','Check schemes and dates')+sourceLink('otr','Register for OTR')+sourceLink('apply','Apply or check status'));
+}
+function feedPanel(kind){
+  const notice=kind==='notices';
+  return '<article><small>'+(notice?'National Scholarship Portal':'Open-Meteo · Central Delhi')+'</small><h3>'+(notice?'Portal announcements':'Current weather estimate')+'</h3><div data-feed="'+kind+'" role="status">Loading source…</div><button data-refresh="'+kind+'">Refresh</button> '+(notice?sourceLink('notices','Official student notices'):sourceLink('weather','IMD forecasts and warnings')+' · <a href="https://open-meteo.com/">Weather data by Open-Meteo</a>')+'</article>';
+}
+async function loadFeed(box){
+  if(!box)return;
+  const kind=box.dataset.feed;
+  const button=box.parentElement.querySelector('[data-refresh]');
+  button.disabled=true;
+  try{
+    const res=await fetch('/api/'+kind,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+    if(!res.ok)throw Error();
+    const data=await res.json();
+    const ageHours=(Date.now()-Date.parse(data.time+'+05:30'))/3600000;
+    const ageLabel=ageHours>2?'Older model estimate · ':'';
+    const lines=kind==='notices'?data.items:[ageLabel+data.temperature+' °C · Feels like '+data.feels+' °C. Model time '+data.time.replace('T',' ')+' IST.'];
+    if(!Array.isArray(lines)||!lines.length)throw Error();
+    const label=document.createElement('small');
+    label.textContent='Retrieved '+new Date(data.checkedAt).toLocaleString()+' · cached up to 15 minutes';
+    box.replaceChildren(label);
+    for(const text of lines){
+      const p=document.createElement('p');p.textContent=text;box.append(p);
+    }
+  }catch{box.textContent='The source could not be refreshed. Use the official link below for the latest information.'}
+  finally{button.disabled=false}
+}
+function realNotices(){return feedPanel('notices')+info('Check dates before acting','<p>Notices may cover different years and application types. Check the latest listing for your scheme before submitting.</p>'+sourceLink('schemes','Find my scheme'))}
+function foodLookup(){return info('Search India’s food recall register','<p>Keep the packet with you. Open FoSCoS Food Recall, find the product or food business, then compare the brand, batch or lot number, recall dates and status against the label. A missing result does not establish product safety.</p>'+sourceLink('recall','Search official food recalls'))+info('Raise a food safety concern','<p>Use Food Safety Connect to send the regulator the product and business details.</p>'+sourceLink('foodHelp','Open Food Safety Connect'))}
+function waterDirectory(){return feedPanel('weather')+info('Find drinking water in Delhi','<p>Delhi Jal Board lists water ATM installations in areas including Dwarka, Narela and Holambi Kalan. The listings do not supply current opening hours, access conditions or dispenser status. Confirm availability before travelling.</p>'+sourceLink('water','Read Delhi Jal Board coverage')+mapSearch('drinking water ATM Delhi','Search mapped water points')+sourceLink('waterHelp','Contact Delhi Jal Board'))}
+function contactDesk(){return info('Contact the responsible service',sourceLink('metro','Delhi Metro passenger assistance')+sourceLink('waterHelp','Report a Delhi water problem')+sourceLink('foodHelp','Report a food safety concern')+sourceLink('grievance','Lodge or track a public grievance'))}
+function publicSources(){return info('Sources and freshness','<p>NSP announcements and central Delhi weather are retrieved on demand and may be cached for 15 minutes. Weather values are model estimates. Read the retrieval and model timestamps before use. Scholarship tracker dates are reviewed snapshots from 30 November 2026.</p>'+sourceLink('nsp','NSP')+'<a href="https://open-meteo.com/en/docs">Open-Meteo documentation ↗</a>')+info('Delhi location coverage','<p>Two lift entrances are taken from DMRC’s published access guide. Lift operation has no verified live feed here. Personal observations stay on this device and expire after six hours. Water ATM coverage is area-level.</p>'+sourceLink('access','DMRC access guide')+sourceLink('water','Delhi Jal Board'))+info('Food and civic services','<p>Recall searches, applications and grievances are completed with the responsible authority. CIVORA does not receive portal credentials or submission outcomes.</p>'+sourceLink('recall','FoSCoS recall register')+sourceLink('grievance','CPGRAMS'))}

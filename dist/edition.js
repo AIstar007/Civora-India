@@ -1,4 +1,4 @@
-const editionNames=['Scholarships','Public notices','Station access','Water & shade','Product recalls','Field reports'];
+const editionNames=['Scholarships','Public notices','Station access','Drinking water','Product recalls','Civic help'];
 const accents=['#fb6c48','#c4adff','#68bafa','#94dfad','#f3bf57','#ed9bb9'];
 let savedStops=[];
 try {
