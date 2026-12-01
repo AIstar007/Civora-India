@@ -1,0 +1,85 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text||''});
+const link=(title,url)=>Object.assign(el('a',title),{href:url});
+const memo=new Map();
+function dataset(file){
+  if(!memo.has(file))memo.set(file,fetch(file).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{memo.delete(file);throw e}));
+  return memo.get(file);
+}
+function control(title,input){
+  const label=el('label',title);label.append(input);$('controls').append(label);return input;
+}
+function select(title,options,selected){
+  const s=el('select');for(const v of options)s.add(new Option(v,v));s.value=selected;return control(title,s);
+}
+function search(label,placeholder){
+  const input=el('input');input.type='search';input.placeholder=placeholder;return control(label,input);
+}
+function card(tag,title,description,actions){
+  const a=el('article'),links=el('div');links.className='actions';links.append(...actions);
+  a.append(el('small',tag),el('h3',title));if(description)a.append(el('p',description));a.append(links);return a;
+}
+let generation=0,locationFix=null;
+function listing(rows,render,empty){
+  let count=0;$('results').replaceChildren();
+  function more(){const end=Math.min(count+24,rows.length);for(;count<end;count++)$('results').append(render(rows[count]));
+    $('status').textContent=rows.length?'Showing '+count+' of '+rows.length.toLocaleString()+' matches.':empty;$('more').hidden=count===rows.length;}
+  $('more').onclick=more;more();
+}
+function matches(row,q){const text=row.join(' ').toLocaleLowerCase();return q.trim().toLocaleLowerCase().split(/\s+/).every(word=>text.includes(word));}
+function distance(r){
+  if(!locationFix||r[2]==null)return Infinity;
+  const rad=Math.PI/180,[lat,lon]=locationFix;
+  return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin((r[2]-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(r[2]*rad)*Math.sin((r[3]-lon)*rad/2)**2)));
+}
+async function places(token){
+  const data=await dataset('delhi-places.json');if(token!==generation)return;
+  const types=[...new Set(data.map(r=>r[0]))].sort();
+  const type=select('Place type',['All places',...types],'Metro stations');
+  const q=search('Place, area or nearby metro','e.g. Chandni Chowk');
+  const near=el('button',locationFix?'Clear nearby sorting':'Sort by my location'),feedback=el('span');feedback.role='status';$('controls').append(near,feedback);
+  near.onclick=()=>{if(locationFix){locationFix=null;near.textContent='Sort by my location';feedback.textContent='';draw();return}
+    if(!navigator.geolocation){feedback.textContent='Location unavailable. Search by area.';return}
+    near.disabled=true;feedback.textContent='Locating…';
+    navigator.geolocation.getCurrentPosition(p=>{if(token!==generation)return;locationFix=[p.coords.latitude,p.coords.longitude];near.disabled=false;near.textContent='Clear nearby sorting';feedback.textContent='Sorted by straight-line distance.';draw()},()=>{near.disabled=false;feedback.textContent='Location unavailable. Search by area.'},{timeout:10000});};
+  function draw(){
+    let rows=data.filter(r=>(type.value==='All places'||r[0]===type.value)&&matches([r[0],r[1],r[5],r[7]],q.value));
+    if(locationFix)rows=rows.map(r=>[distance(r),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    listing(rows,r=>{const km=distance(r);const detail=[r[5],r[7]&&r[0]!=='Metro stations'?'Nearest mapped metro: '+r[7]:'',Number.isFinite(km)?km.toFixed(1)+' km away':''].filter(Boolean).join(' · ');
+      const source=r[6]||(r[0]==='Metro stations'?'https://otd.delhi.gov.in/data/staticDMRC/':'https://otd.delhi.gov.in/data/static/');
+      return card(r[0],r[1],detail,[link('Directions ↗','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r[2]==null?r[1]+', Delhi, India':r[2]+','+r[3])),link(r[4]+' ↗',source)]);
+    },'No matching places in this collection. Try a nearby metro station or another category.');
+  }
+  type.onchange=q.oninput=draw;draw();
+}
+async function online(token){
+  const data=await dataset('online-services.json');if(token!==generation)return;
+  const region=select('Jurisdiction',['All','Delhi','India'],'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
+  function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3],[link('Open official service ↗',r[4])]),'No matching service. Try a broader topic or another jurisdiction.')}
+  region.onchange=topic.onchange=q.oninput=draw;draw();
+}
+async function notices(token){
+  const snapshot=await dataset('board-snapshots.json');if(token!==generation)return;
+  const region=select('Jurisdiction',['Delhi','India'],'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
+  let request=0;
+  function sources(){source.replaceChildren();for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
+  async function draw(){
+    const id=++request,key=source.value,copy=snapshot[key];publisherLink.href=copy.source;
+    function display(board,mode){$('results').replaceChildren(...board.items.map(r=>card(r.date||board.publisher,r.title,'',[link('Read original ↗',r.url)])));
+      $('status').textContent=mode+' · Retrieved '+new Date(board.checkedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · '+board.items.length+' notices';}
+    display(copy,'Saved edition · checking publisher');
+    try{const res=await fetch('/api/board/'+key);if(!res.ok)throw Error();const fresh=await res.json();if(id===request&&token===generation)display(fresh,'Publisher feed')}
+    catch{if(id===request&&token===generation)display(copy,'Publisher unavailable · saved edition')}
+  }
+  region.onchange=sources;source.onchange=draw;sources();
+}
+const views={places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Read Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+async function route(){
+  const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'places',token=++generation;
+  for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  const [title,intro,load]=views[key];document.title=title+' · Civora';$('heading').textContent=title;$('intro').textContent=intro;
+  $('controls').replaceChildren();$('results').replaceChildren();$('more').hidden=true;$('status').textContent='Loading…';
+  try{await load(token)}catch{if(token===generation)$('status').textContent='Could not load the guide. Refresh to try again.'}
+}
+window.addEventListener('hashchange',route);route();

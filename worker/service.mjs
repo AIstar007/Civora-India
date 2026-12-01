@@ -1,3 +1,4 @@
+import {boardSources,boardResponse} from './bulletins.mjs';
 import {catalogResponse} from './catalog.mjs';
 const scholarshipHost='https://scholarships.gov.in/';
 const weatherSource='https://api.open-meteo.com/v1/forecast?latitude=28.63&longitude=77.22&current=temperature_2m,apparent_temperature&timezone=Asia%2FKolkata';
@@ -23,14 +24,16 @@ export async function sourceResponse(kind,fetcher=fetch){
 export default {async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
-  if(['/api/notices','/api/weather','/api/schemes','/api/water'].includes(url.pathname)){
+  const boardKey=url.pathname.startsWith('/api/board/')?url.pathname.slice(11):'';
+  const board=Object.hasOwn(boardSources,boardKey);
+  if(board||['/api/notices','/api/weather','/api/schemes','/api/water'].includes(url.pathname)){
     const key=new Request(url.origin+url.pathname);
     const cache=globalThis.caches?.default;
     const hit=await cache?.match(key);
     if(hit)return hit;
     try{
       const kind=url.pathname.slice(5);
-      const payload=['schemes','water'].includes(kind)?await catalogResponse(kind):await sourceResponse(kind);
+      const payload=board?await boardResponse(boardKey):['schemes','water'].includes(kind)?await catalogResponse(kind):await sourceResponse(kind);
       const response=Response.json(payload,{headers:{'Cache-Control':'public, max-age=900'}});
       if(cache)ctx.waitUntil(cache.put(key,response.clone()));
       return response;
