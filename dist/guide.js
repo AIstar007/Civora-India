@@ -54,14 +54,17 @@ async function places(token){
   type.onchange=q.oninput=draw;draw();
 }
 async function online(token){
-  const data=await dataset('online-services.json');if(token!==generation)return;
-  const region=select('Jurisdiction',['All','Delhi','India'],'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
+  const [base,portals]=await Promise.all([dataset('online-services.json'),dataset('state-portals.json')]);if(token!==generation)return;
+  const state=Civora.area?.state;
+  const data=[...base,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
+  if(state)data.sort((a,b)=>Number(b[0]===state)-Number(a[0]===state));
+  const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
   function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3],[link('Open official service ↗',r[4])]),'No matching service. Try a broader topic or another jurisdiction.')}
   region.onchange=topic.onchange=q.oninput=draw;draw();
 }
 async function notices(token){
   const snapshot=await dataset('board-snapshots.json');if(token!==generation)return;
-  const region=select('Jurisdiction',['Delhi','India'],'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
+  const region=select('Jurisdiction',['Delhi','India'],Civora.area&&Civora.area.state!=='Delhi'?'India':'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
   let request=0;
   function sources(){source.replaceChildren();for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
   async function draw(){
@@ -70,16 +73,37 @@ async function notices(token){
       $('status').textContent=mode+' · Retrieved '+new Date(board.checkedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · '+board.items.length+' notices';}
     display(copy,'Saved edition · checking publisher');
     try{const res=await fetch('/api/board/'+key);if(!res.ok)throw Error();const fresh=await res.json();if(id===request&&token===generation)display(fresh,'Publisher feed')}
-    catch{if(id===request&&token===generation)display(copy,'Publisher unavailable · saved edition')}
+    catch{let saved=copy;try{const r=await fetch('/api/edition/'+key);if(r.ok){const d=await r.json();if(Date.parse(d.checkedAt)>Date.parse(copy.checkedAt))saved=d}}catch{}
+      if(id===request&&token===generation)display(saved,'Publisher unavailable · saved edition')}
   }
   region.onchange=sources;source.onchange=draw;sources();
 }
-const views={places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Read Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+async function nearby(token){
+  const c=Civora,area=c.area;
+  const choose=el('button',area?'Change area':'Choose area or enter PIN');choose.onclick=c.openRegion;$('controls').append(choose);
+  if(!area){$('status').textContent='Choose a location to search across India, or explore the Delhi atlas without sharing a location.';$('results').append(card('Delhi','Explore the Delhi atlas','Browse published transit stops and mapped amenities.',[link('Open Delhi atlas','#places')]));return}
+  const preferred=new URLSearchParams(location.search).get('kind');
+  const type=select('Place type',c.types,c.types.includes(preferred)?preferred:'Police stations');
+  const mapSearch=link('Search this area on Maps','#');$('controls').append(mapSearch);let version=0;
+  async function draw(){
+    const v=++version,k=type.value;mapSearch.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([k,area.town,area.pin,area.state,'India'].join(', '));
+    $('results').replaceChildren();$('more').hidden=true;$('status').textContent='Checking mapped places near '+area.town+'…';
+    try{const d=await c.nearby(k);if(v!==version||token!==generation)return;
+      listing(d.items,r=>card(k,r[1],[r[5],c.km(...c.center(),r[2],r[3]).toFixed(1)+' km away'].filter(Boolean).join(' · '),[link('Directions','https://www.google.com/maps/dir/?api=1&destination='+r[2]+','+r[3]),link('Source record',r[6])]),'No matching records in this map search. Search this area on Maps for more results.');
+      $('status').textContent+=' · '+area.town+' · OpenStreetMap checked '+new Date(d.checkedAt).toLocaleString('en-IN');
+    }catch{if(v===version&&token===generation){$('status').textContent='The live map publisher is unavailable. Search this area on Maps or try again.';const retry=el('button','Retry');retry.onclick=draw;$('results').append(retry)}}
+  }
+  type.onchange=draw;draw();
+}
+const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Read Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
-  const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'places',token=++generation;
+  const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   const [title,intro,load]=views[key];document.title=title+' · Civora';$('heading').textContent=title;$('intro').textContent=intro;
   $('controls').replaceChildren();$('results').replaceChildren();$('more').hidden=true;$('status').textContent='Loading…';
   try{await load(token)}catch{if(token===generation)$('status').textContent='Could not load the guide. Refresh to try again.'}
 }
-window.addEventListener('hashchange',route);route();
+window.addEventListener('hashchange',route);window.addEventListener('civora:region',route);route();
+let day=new Date().toDateString();
+function checkDay(){const now=new Date().toDateString();if(!document.hidden&&day!==now){day=now;route()}}
+setInterval(checkDay,60000);document.addEventListener('visibilitychange',checkDay);

@@ -1,0 +1,45 @@
+(()=>{
+ const c=Civora;
+ const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text||''});
+ const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
+ const id=v=>document.getElementById(v);
+ function dialog(title,cls=''){const d=node('dialog');d.className='c-dialog '+cls;const h=node('header'),heading=node('h2',title);heading.id='heading-'+Math.random().toString(36).slice(2);d.setAttribute('aria-labelledby',heading.id);const close=button('Close',()=>d.close());h.append(heading,close);d.append(h);document.body.append(d);return d}
+ const bar=node('div');bar.className='c-tools';document.querySelector('header').after(bar);
+ const regionButton=button('',()=>openRegion()),langButton=button('',()=>openLanguage()),langState=node('span');langState.id='lang-state';langState.setAttribute('translate','no');bar.append(regionButton,langButton,langState);
+ function labels(){regionButton.textContent=c.area?c.area.town+' · Change area':'Choose your area';langButton.textContent='Language · '+c.languages[c.lang];langButton.setAttribute('translate','no')}
+ const region=dialog('Choose your area');region.innerHTML+='<p>Use your location, or find an Indian locality by name or six-digit PIN. You can also browse all India.</p><div class="actions"><button id="gps" class="primary">Use my location</button><button id="all-india">Browse all India</button></div><form id="area-search"><label for="area-query">PIN code or locality</label><input id="area-query" autocomplete="off" required minlength="2" placeholder="e.g. 560001 or Jaipur"><div class="actions"><button>Find area</button></div></form><output id="area-status" role="status"></output><div class="choices" id="area-choices"></div>';
+ region.querySelector('header button').onclick=()=>region.close();
+ let seq=0;function openRegion(){if(!region.open)region.showModal()}c.openRegion=openRegion;
+ const language=dialog('Reading language');
+ const hint=node('p'),ls=node('select');ls.id='reading-lang';ls.setAttribute('translate','no');for(const [k,v] of Object.entries(c.languages))ls.add(new Option(v,k));
+ const lbl=node('label','Choose a language');lbl.htmlFor=ls.id;const apply=button('Continue',()=>{c.language(ls.value);language.close()});apply.className='primary';
+ language.append(hint,lbl,ls,node('p','Page text is machine-translated using Google Translate. Official links open in the publisher’s language.'),apply);
+ function openLanguage(suggest=false){ls.value=suggest?c.suggest(c.area):c.lang;hint.textContent=suggest?'Suggested for '+c.area.state+' · '+c.languages[ls.value]+'. You can choose any language.':'Your choice applies across Civora.';language.showModal()}
+ function choose(a,p){c.setArea(a,p);region.close();if(a)openLanguage(!c.read('language'))}
+ id('gps').onclick=async()=>{const n=++seq;id('area-status').textContent='Finding your locality…';try{const r=await c.locate();if(n===seq&&region.open)choose(r.area,r.position)}catch{if(n===seq){id('area-status').textContent='Location unavailable. Enter a PIN code or place name below.';id('area-query').focus()}}};
+ id('all-india').onclick=()=>choose(null);
+ id('area-search').onsubmit=async e=>{e.preventDefault();const n=++seq,choices=id('area-choices');choices.replaceChildren();id('area-status').textContent='Searching postal localities…';try{const results=await c.search(id('area-query').value);if(n!==seq||!region.open)return;id('area-status').textContent=results.length?'Select your locality.':'No matching locality. Try a nearby post office or PIN.';for(const a of results)choices.append(button([a.town,a.district,a.state,a.pin].join(' · '),()=>choose(a)))}catch{if(n===seq)id('area-status').textContent='Postal lookup unavailable. Try again or browse all India.'}};
+ region.onclose=()=>{seq++;c.save('visited',true)};
+ function map(){const f=id('location-map');if(!f)return;const pt=c.center()||[28.63,77.22], [y,x]=pt;const url=new URL('https://www.openstreetmap.org/export/embed.html');url.searchParams.set('bbox',[x-.055,y-.035,x+.055,y+.035].join(','));url.searchParams.set('layer','mapnik');if(f.src!==url.href)f.src=url.href;id('map-place').textContent=c.area?'Map of '+c.area.town:'Map of central Delhi';}
+ labels();map();window.addEventListener('hashchange',()=>setTimeout(map));window.addEventListener('civora:region',()=>{labels();map()});window.addEventListener('civora:language',labels);
+ const launch=button('',()=>chat.showModal());launch.className='c-launch';launch.setAttribute('aria-label','Ask Mitra');const img=node('img');img.src='mitra.svg';img.alt='';launch.append(img,node('span','Ask Mitra'));document.body.append(launch);
+ const chat=dialog('Ask Mitra','c-chat');
+ const explanation=node('p','Ask about a service, a notice or a nearby place. Results link to their sources.');const log=node('div');log.className='c-chat-log';log.setAttribute('aria-live','polite');log.setAttribute('translate','no');
+ const form=node('form'),field=node('input'),qLabel=node('label','Your question');field.id='mitra-q';field.maxLength=420;field.required=true;qLabel.htmlFor=field.id;field.placeholder='Where is a passport office near me?';
+ const actions=node('div');actions.className='actions';const submit=node('button','Ask');submit.className='primary';actions.append(submit);form.append(qLabel,field,actions);chat.append(explanation,log,form);
+ const status=node('output');status.setAttribute('role','status');chat.append(status);
+ const engine=window.SpeechRecognition||window.webkitSpeechRecognition;let recognizer,armed=false;
+ function stop(){armed=false;if(recognizer){recognizer.onend=null;recognizer.abort();recognizer=null}wake.textContent='Enable “Hey Mitra”'}
+ function listen(waking){
+  stop();if(!engine)return;armed=waking;recognizer=new engine();const rec=recognizer;rec.lang=c.lang+'-IN';rec.continuous=waking;rec.interimResults=false;
+  rec.onresult=e=>{const t=e.results[e.resultIndex][0].transcript.trim();if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర)/i.test(t))return;stop();if(!chat.open)chat.showModal();status.textContent='Listening for your question…';listen(false)}else{field.value=t;form.requestSubmit()}};
+  rec.onerror=e=>{stop();status.textContent='Voice input unavailable ('+e.error+'). You can type your question.'};
+  rec.onend=()=>{if(armed&&waking&&recognizer===rec){try{rec.start()}catch{stop()}}};
+  try{rec.start();status.textContent=waking?'Wake listening is on while this tab is active. Close the panel and say “Hey Mitra”.':'Listening…';wake.textContent=waking?'Stop wake listening':'Enable “Hey Mitra”'}catch{stop();status.textContent='Microphone unavailable. Type your question.'}
+ }
+ const speak=button('Speak',()=>listen(false)),wake=button('Enable “Hey Mitra”',()=>armed?stop():listen(true));actions.append(speak,wake);
+ if(!engine){speak.disabled=wake.disabled=true;status.textContent='This browser supports typed questions. Voice requires a browser with speech recognition.'}
+ chat.onclose=()=>{if(!armed)stop()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ form.onsubmit=async e=>{e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;submit.disabled=true;field.value='';log.append(node('p',q));status.textContent='Looking up sources…';try{const answer=await c.answer(q);const msg=node('p',answer.text);log.append(msg);const list=node('ul');for(const r of answer.links){const li=node('li'),a=node('a',r[0]);a.href=r[1];li.append(a);list.append(li)}log.append(list);status.textContent=''}catch{status.textContent='Search unavailable. Try again or use the public guide.'}finally{submit.disabled=false;log.scrollTop=log.scrollHeight}};
+ if(!c.read('visited')&&!location.hash)setTimeout(()=>{if(!document.querySelector('dialog[open]'))openRegion()},650);
+})();

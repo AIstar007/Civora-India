@@ -7,7 +7,7 @@ try {
 } catch {}
 function printDeck(){
   const tabs=editionNames.map((name,i)=>'<button class="edition-tab" data-edition="'+i+'" aria-pressed="'+(i===currentStop)+'">'+name+'</button>').join('');
-  return '<section class="press"><div class="press-heading"><h1>Community desk</h1><a href="#directory">Search directory ↓</a></div><div class="edition-tabs" role="group" aria-label="Explore services">'+tabs+'</div><div id="cover">'+cover()+'</div><details class="neighborhood-drawer"><summary>Explore the neighborhood map</summary>'+neighborhood()+'</details></section>';
+  return '<section class="press"><div class="press-heading"><h1>Community desk</h1><a href="#directory">Search directory ↓</a></div><div class="edition-tabs" role="group" aria-label="Explore services">'+tabs+'</div><div id="cover">'+cover()+'</div></section>';
 }
 function cover(){
   const s=services[currentStop], saved=savedStops.includes(currentStop);

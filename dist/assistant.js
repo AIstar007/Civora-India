@@ -1,0 +1,44 @@
+(()=>{
+ const c=Civora,files=new Map();let encoder;
+ async function data(url){if(!files.has(url))files.set(url,fetch(url).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{files.delete(url);throw e}));return files.get(url)}
+ const hints={'Places of worship':'religious temple mandir mosque masjid church gurudwara gurdwara shrine','RTO offices':'rto transport office driver licensing','Police stations':'police thana','Public toilets':'toilet bathroom restroom','Food & visits':'restaurant eat food','Government offices':'government building office','Courts':'court courthouse','Hospitals':'hospital clinic','Metro stations':'metro station','Bus stops':'bus stop','Passport offices':'passport office','Parks':'park garden','Drinking water':'drinking water fountain','Post offices':'post office','Water offices':'water board office'};
+ const tokens=s=>s.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(t=>!['a','the','is','me','my','where','can','near','to','for','how','do','i','of','in','find','please','want','are','what','about'].includes(t))||[];
+ function rank(q,text){const words=tokens(text);return tokens(q).reduce((score,t)=>score+(words.includes(t)?2:words.some(w=>w.length>3&&(t.startsWith(w)||w.startsWith(t)))?.8:0),0)}
+ async function semantic(q,rows){
+  if(!encoder)encoder=import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js').then(async lib=>{lib.env.allowLocalModels=false;lib.env.backends.onnx.wasm.numThreads=1;return lib.pipeline('feature-extraction','Xenova/all-MiniLM-L6-v2')}).catch(e=>{encoder=null;throw e});
+  const pipe=await encoder;const texts=[q,...rows.map(r=>r[2]+' '+r[3])];const result=(await pipe(texts,{pooling:'mean',normalize:true})).tolist();
+  return rows.map((r,i)=>({r,sim:result[i+1].reduce((s,v,j)=>s+v*result[0][j],0)}));
+ }
+ const topics={environment:'pollution air environment climate',water:'water jal',transport:'transport bus vehicle',health:'health hospital',revenue:'revenue property land',labour:'labour labor jobs employment',families:'women child family',welfare:'welfare benefits',disaster:'disaster flood earthquake'};
+ c.answer=async function(raw){
+  let q=raw,notes=[];if(c.lang!=='en'||/[^\u0000-\u024f]/.test(raw)){try{q=await c.translate(raw,'auto','en')}catch{notes.push('Query translation unavailable.')}}
+  const near=Object.entries(hints).map(([k,h])=>[k,rank(q,k+' '+h)]).sort((a,b)=>b[1]-a[1])[0];
+  const nearby=/near|nearest|local|where|visit|around|station|toilet|temple|mosque|church|rto|office|museum|park/i.test(q);
+  let text,links=[];
+  if(/scholarship/i.test(q)&&/deadline|closing|open|last date/i.test(q)){
+   let d,mode='Publisher listing';try{const r=await fetch('/api/schemes');if(!r.ok)throw Error();d=await r.json()}catch{d=await data('schemes-snapshot.json');mode='Saved listing'}
+   const matches=d.items.slice().sort((a,b)=>rank(q,b.title)-rank(q,a.title)).slice(0,2);
+   text=mode+' · '+new Date(d.checkedAt).toLocaleDateString('en-IN')+' · '+matches.map(r=>r.title+' — '+r.dates.filter(v=>/application open till/i.test(v)).join(', ')).join(' · ');
+   links=[['Check all scheme deadlines','index.html#verify'],['National Scholarship Portal','https://scholarships.gov.in/']];
+  }else if(/weather|temperature/i.test(q)&&(/delhi/i.test(q)||c.area?.state==='Delhi')){
+   try{const r=await fetch('/api/weather');if(!r.ok)throw Error();const d=await r.json();text='Central Delhi · '+d.temperature+' °C, feels like '+d.feels+' °C · '+d.time+' IST'}catch{text='The central Delhi weather feed is unavailable.'}links=[['Delhi weather and drinking water','index.html#cool'],['India Meteorological Department','https://mausam.imd.gov.in/']];
+  }else if(/notice|bulletin|announcement|latest news|public update/i.test(q)){
+   const ranked=Object.entries(topics).map(([k,v])=>[k,rank(q,v)]).sort((a,b)=>b[1]-a[1]);
+   const k=(/delhi/i.test(q)||c.area?.state==='Delhi')?(ranked[0][1]?ranked[0][0]:'environment'):'india';
+   let feed,mode='Publisher feed';try{const res=await fetch('/api/board/'+k);if(!res.ok)throw Error();feed=await res.json()}catch{feed=(await data('board-snapshots.json'))[k];try{const r=await fetch('/api/edition/'+k);if(r.ok){const d=await r.json();if(Date.parse(d.checkedAt)>Date.parse(feed.checkedAt))feed=d}}catch{}mode='Saved edition'}
+   text=mode+' · '+feed.publisher+' · retrieved '+new Date(feed.checkedAt).toLocaleDateString('en-IN');links=feed.items.slice().sort((a,b)=>rank(q,b.title)-rank(q,a.title)).slice(0,4).map(r=>[r.title,r.url]);links.push(['Browse public notices','guide.html#notices']);
+  }else if(nearby&&near?.[1]&&!/apply|renew|eligibility|application status/i.test(q)){
+   if(!c.area){text='Choose your area or enter a PIN in the nearby guide to find '+near[0].toLowerCase()+'.';links=[['Find places across India','guide.html?kind='+encodeURIComponent(near[0])+'#nearby']]}
+   else{let rows=[];try{const d=await c.nearby(near[0]);rows=d.items;text=rows.length?'Mapped '+near[0].toLowerCase()+' near '+c.area.town+' · checked '+new Date(d.checkedAt).toLocaleDateString('en-IN'):'No matching places were returned for this area.'}catch{text='The live map source is unavailable for this search.'}links=rows.slice(0,4).map(r=>[r[1],'https://www.google.com/maps/dir/?api=1&destination='+r[2]+','+r[3]]);links.push(['Open area search','guide.html?kind='+encodeURIComponent(near[0])+'#nearby'])}
+  }else{
+   const services=await data('online-services.json'),portals=await data('state-portals.json');let rows=[...services,...Object.entries(portals).map(([s,h])=>[s,'Government portal',s+' government','State or union territory services and notices','https://'+h+'/'])];
+   const place=c.area?.state;let scored=rows.map(r=>({r,n:rank(q,r.slice(0,4).join(' '))}));
+   const deadline=new Promise(resolve=>setTimeout(()=>resolve(null),2800));
+   try{const candidates=scored.sort((a,b)=>b.n-a.n).slice(0,20);const sem=await Promise.race([semantic(q,candidates.map(x=>x.r)),deadline]);if(sem)for(const [i,s] of sem.entries())if(s.sim>.30)candidates[i].n+=s.sim*5}catch{}
+   scored=scored.filter(x=>x.n>0).sort((a,b)=>(b.n+(b.r[0]===place?.toString()?1:0))-(a.n+(a.r[0]===place?.toString()?1:0)));
+   text=scored.length?'Relevant services · open the publisher for current eligibility, fees and application status.':'Try a service name, a nearby place type or a public notice topic.';links=scored.slice(0,4).map(x=>[x.r[2]+' · '+x.r[0],x.r[4]]);links.push(['Browse services and schemes','guide.html#online']);
+  }
+  text=[text,...notes].join(' ');if(c.lang!=='en'){try{text=await c.translate(text,'auto',c.lang);links=await Promise.all(links.map(async ([t,u])=>[await c.translate(t,'auto',c.lang),u]))}catch{}}
+  return {text,links};
+ };
+})();
