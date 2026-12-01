@@ -32,10 +32,9 @@
     }catch{failed=true;break}
    }
    const status=document.getElementById('lang-state');const warning=failed?'Some text could not be translated. Change language to retry.':'';if(status&&status.textContent!==warning)status.textContent=warning;
-   document.documentElement.lang=lang;document.documentElement.dir=['ur','ks','sd'].includes(lang)?'rtl':'ltr';
   }finally{busy=false;if(changed)schedule()}
  }
- function schedule(){clearTimeout(timer);timer=setTimeout(refresh,130)}
+ function schedule(){document.documentElement.lang=c.lang;document.documentElement.dir=['ur','ks','sd'].includes(c.lang)?'rtl':'ltr';clearTimeout(timer);timer=setTimeout(refresh,130)}
  new MutationObserver(events=>{if(events.some(e=>!e.target.parentElement?.closest('[translate=no]')&&(e.type==='childList'||records.get(e.target)?.last!==e.target.nodeValue)))schedule()}).observe(document.body,{subtree:true,childList:true,characterData:true});
  window.addEventListener('civora:language',schedule);schedule();
 })();

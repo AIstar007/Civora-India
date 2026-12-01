@@ -1,1 +1,38 @@
 .c-tools{max-width:1120px;margin:8px auto 22px;padding:0 20px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.c-tools button,.c-dialog button,.c-launch{font:650 15px/1.3 system-ui;cursor:pointer;margin:0;border-radius:9px;padding:10px 14px;color:#173b2e;background:#f2f7e8;border:1px solid #8aa18c}.c-launch{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;box-shadow:3px 4px 0 #172d24;display:flex;align-items:center;gap:8px;background:#ccef93;border:2px solid #173b2e}.c-launch img{width:38px;height:38px}.c-dialog{width:min(460px,calc(100% - 24px));padding:22px;max-height:85dvh;overflow:auto;border:2px solid #204233;border-radius:16px;background:#fcfaf1;color:#23362a;font:16px/1.5 system-ui;box-shadow:0 14px 60px #12251e40}.c-dialog::backdrop{background:#14282177}.c-dialog h2{font:600 1.8rem Georgia;margin:0}.c-dialog header{display:flex;align-items:center;justify-content:space-between;background:none;padding:0 0 12px;border-bottom:1px solid #bdcbbc}.c-dialog header button{margin-left:auto}.c-dialog form,.c-dialog fieldset{padding:0;border:0;background:none}.c-dialog label{display:block;margin:12px 0 4px;font-weight:650}.c-dialog input,.c-dialog select{width:100%;padding:10px;max-width:100%;font:inherit}.c-dialog .actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.c-dialog .primary{background:#194b35;color:white}.c-dialog .choices{display:grid;gap:5px;margin:8px 0}.choices button{text-align:left}.c-dialog output{display:block;font-size:.95rem;white-space:pre-line}.c-chat{margin:auto max(12px,3vw) 15px auto}.c-chat li{margin:8px 0}.c-chat p{margin:12px 0}.c-dialog button:focus-visible,.c-launch:focus-visible{outline:3px solid #cb730c;outline-offset:2px}.c-map{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:center;padding:clamp(18px,4vw,40px);margin:48px 0;background:#def0d3;border:2px solid #274536;border-radius:18px}.c-map h2{margin:0}.c-map iframe{height:210px;width:100%;border:1px solid #708776;border-radius:8px}.regional>div{gap:14px}.edition-tabs{flex-wrap:wrap}.c-chat-log{max-height:34vh;overflow:auto}.c-tools button:hover,.c-dialog button:hover{filter:brightness(.93)}footer{padding-bottom:95px!important}@media(max-width:650px){.c-map{grid-template-columns:1fr;margin:30px 0}.c-map iframe{height:165px}.c-tools{justify-content:flex-start;padding-inline:16px}.c-chat{margin:auto auto 8px}.c-dialog{padding:15px}.c-launch{padding:6px 10px}.c-launch img{width:30px;height:30px}}
+
+/* Give translated scripts room for combining marks and longer labels. */
+html:not(:lang(en)) body {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+html:not(:lang(en)) :is(h1,h2,h3,h4,small,label,button,a,legend,select,input) {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+html:not(:lang(en)) :is(.press-heading h1,.hero h1,.poster-copy h2,.mast h1,#directory h2,.desk-head h2,.research h1) {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  line-height: 1.45;
+  letter-spacing: normal;
+  max-inline-size: 100%;
+}
+html:not(:lang(en)) :is(header,header nav,footer,.c-dialog header,.edition-tabs) {
+  flex-wrap: wrap;
+}
+html:not(:lang(en)) :is(nav,.poster-copy,.hero>div,.c-map>div,.desk-row span,fieldset,.actions,article) {
+  min-inline-size: 0;
+}
+html:not(:lang(en)) :is(.edition-tab,.brand,button,.actions a,.poster-actions a,header nav a) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:not(:lang(en)) .c-launch {max-inline-size: min(16rem,55vw)}
+html:not(:lang(en)) .edition-tabs {overflow: visible}
+html:not(:lang(en)) .poster-copy>* {max-inline-size: 100%}
+html:not(:lang(en)) .c-dialog button {line-height: 1.55}
+@media (max-width: 44rem) {
+  html:not(:lang(en)) header nav {flex-basis: 100%;margin-inline: 0}
+  html:not(:lang(en)) .hero {display: grid;grid-template-columns: minmax(0,1fr)}
+  html:not(:lang(en)) .hero .service-print {width: 100%;max-height: 8rem}
+  html:not(:lang(en)) .c-dialog header {gap: .5rem}
+}
