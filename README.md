@@ -9,8 +9,7 @@ Run `node test.cjs` for workflow checks. Build the deployment with `python3 scri
 - /api/notices reads the announcements section of the NSP homepage. The parser fails closed on an empty or changed section. It displays the publisher's text as plain text.
 - /api/weather reads current modeled temperature and apparent temperature from Open-Meteo for central Delhi. The page includes the model time in IST and links to IMD. Review Open-Meteo licensing before commercial use.
 - Successful responses can be cached for 15 minutes. Upstream failures return HTTP 503 and the interface offers a first-party fallback.
-- Scholarship deadlines in the personal tracker are separately reviewed records. Update the scheme, intake, year, stage, date and displayed review date together after checking NSP.
-- Lift access points are sourced from the DMRC accessibility document. Operation requires independent confirmation. Personal station observations expire after six hours. Earlier fictional observations are excluded from the current workspace.
+- Lift access points are sourced from the DMRC accessibility document. Operation requires independent confirmation. Use DMRC helpline 155370 or the operator’s Digital Feedback Book.
 - FoSCoS is the authoritative Indian recall lookup. There is no local negative-match or safety determination.
 
 ## Provider directories
