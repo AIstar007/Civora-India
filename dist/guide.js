@@ -58,16 +58,27 @@ async function online(token){
   const state=Civora.area?.state;
   const data=[...base,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
   if(state)data.sort((a,b)=>Number(b[0]===state)-Number(a[0]===state));
-  const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],Object.hasOwn(portals,new URLSearchParams(location.search).get('state'))?new URLSearchParams(location.search).get('state'):'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
+  const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],Object.hasOwn(portals,new URLSearchParams(location.search).get('state'))?new URLSearchParams(location.search).get('state'):(state||'All')),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
   function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3]+' · '+(r[5]?'Links reviewed '+r[5].checked:'Directory edition · December 2026'),[link(r[5]?.label||'Open official service',r[4]),...(r[5]?.actions||[]).map(([label,url])=>link(label,url))]),'No matching service. Try a broader topic or another jurisdiction.')}
   region.onchange=topic.onchange=q.oninput=draw;draw();
 }
 async function notices(token){
-  const snapshot=await dataset('board-snapshots.json');if(token!==generation)return;
-  const region=select('Jurisdiction',['Delhi','India','Karnataka'],Civora.area?.state==='Karnataka'?'Karnataka':Civora.area&&Civora.area.state!=='Delhi'?'India':'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
+  const [snapshot,archives,portals]=await Promise.all([dataset('board-snapshots.json'),dataset('regional-notices.json'),dataset('state-portals.json')]);
+  if(token!==generation)return;
+  const requested=new URLSearchParams(location.search).get('state');
+  const selected=Object.hasOwn(portals,requested)?requested:Civora.area?.state||'India';
+  const region=select('Jurisdiction',['India',...Object.keys(portals).sort()],selected),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
   let request=0;
-  function sources(){source.replaceChildren();source.parentElement.hidden=publisherLink.hidden=region.value==='Karnataka';
-    if(region.value==='Karnataka'){request++;$('status').textContent='District announcement archives · Links reviewed 4 Dec 2026';$('results').replaceChildren(...[['Bengaluru Urban','https://bengaluruurban.nic.in/en/notice_category/notifications/'],['Mysuru','https://mysore.nic.in/en/notice_category/announcements/']].map(([name,url])=>card('Karnataka',name+' district announcements','Read the district administration’s current publications and dates.',[link('Read district announcements',url)])));return}
+  function sources(){
+    const state=region.value,regional=state!=='Delhi'&&state!=='India';
+    source.replaceChildren();source.parentElement.hidden=publisherLink.hidden=regional;
+    if(regional){
+      request++;
+      const links=archives[state]||[];
+      $('status').textContent=links.length?'Official archives · Read current postings at the publisher.':'Check the regional government portal for department announcements.';
+      $('results').replaceChildren(...links.map(([label,url])=>card(state,label,'',[link('Read publications',url)])),card(state,state+' government','Browse departments and public information.',[link('Open government portal','https://'+portals[state]+'/')]));
+      return;
+    }
     for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
   async function draw(){
     const id=++request,key=source.value,copy=snapshot[key];publisherLink.href=copy.source;
@@ -97,7 +108,7 @@ async function nearby(token){
   }
   type.onchange=draw;draw();
 }
-const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Read Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}

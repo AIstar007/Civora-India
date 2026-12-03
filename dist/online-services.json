@@ -379,5 +379,3341 @@
       "label": "Select bus operator",
       "actions": []
     }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Find schemes",
+    "Find schemes in Andaman & Nicobar Islands",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Andaman%20and%20Nicobar%20Islands",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Andaman & Nicobar Islands to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/AN",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Food assistance",
+    "Registration of Partnership Deed",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/registration-of-partnership-deed/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Local services",
+    "A Pocket Guide for Disaster Management, South Andaman",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/a-pocket-guide-for-disaster-management-south-andaman/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Food assistance",
+    "Registration Checklist",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/registration-checklist/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Food assistance",
+    "Registration of Boilers",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/registration-of-boilers/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Land records",
+    "Islander Card",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/islander-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andaman & Nicobar Islands",
+    "Food assistance",
+    "Online Voters Registration",
+    "Local service guide from South Andaman. Check the district administration’s instructions and service contacts.",
+    "https://southandaman.nic.in/service/https-voters-eci-gov-in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Find schemes",
+    "Find schemes in Andhra Pradesh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Andhra%20Pradesh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Andhra Pradesh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/AP",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Local services",
+    "Uidai",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/uidai/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Food assistance",
+    "civil-supplies",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/civil-supplies/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Local services",
+    "Revenue Services",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/revenue-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Benefits",
+    "Social Security",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/social-security/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Local services",
+    "Treasury and Accounts",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/treasury-and-accounts/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Andhra Pradesh",
+    "Land records",
+    "Land Records",
+    "Local service guide from Krishna. Check the district administration’s instructions and service contacts.",
+    "https://krishna.ap.gov.in/service/land-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Find schemes",
+    "Find schemes in Arunachal Pradesh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Arunachal%20Pradesh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Arunachal Pradesh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/AR",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Local services",
+    "eGRAS",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/egras/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Transport",
+    "APSTS Bus Ticket",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/apsts-bus-ticket/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Utilities",
+    "Electricity Bill",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/electricity-bill/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Local services",
+    "Trading Licenses",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/trading-licenses/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Local services",
+    "Tax & Excise Department",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/tax-excise-department/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Arunachal Pradesh",
+    "Certificates",
+    "Character Certificate",
+    "Local service guide from Papum Pare. Check the district administration’s instructions and service contacts.",
+    "https://papumpare.nic.in/service/character-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Assam",
+    "Find schemes",
+    "Find schemes in Assam",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Assam",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Assam",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Assam to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/AS",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Assam",
+    "Find services",
+    "Assam e-District",
+    "Access the state’s e-District service portal.",
+    "https://edistrict.assam.gov.in/eDistrict/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Bihar",
+    "Find schemes",
+    "Find schemes in Bihar",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Bihar",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Bihar",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Bihar to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/BR",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Bihar",
+    "Local services",
+    "Ease Of Doing Business",
+    "Local service guide from Patna. Check the district administration’s instructions and service contacts.",
+    "https://patna.nic.in/service/ease-of-doing-business/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Bihar",
+    "Local services",
+    "\"District Public Hearing\" (Jila Janta Darbar) Program",
+    "Local service guide from Patna. Check the district administration’s instructions and service contacts.",
+    "https://patna.nic.in/service/district-public-hearing-zila-janta-darbar-program/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Chandigarh",
+    "Find schemes",
+    "Find schemes in Chandigarh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Chandigarh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Chandigarh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Chandigarh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/CH",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Chandigarh",
+    "Find services",
+    "e-Sampark payments",
+    "Choose a supported bill or payment service on Chandigarh’s e-Sampark portal.",
+    "https://sampark.chd.nic.in/Epayment/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Chhattisgarh",
+    "Find schemes",
+    "Find schemes in Chhattisgarh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Chhattisgarh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Chhattisgarh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Chhattisgarh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/CG",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Chhattisgarh",
+    "Find services",
+    "Chhattisgarh online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://sewasetu.cgstate.gov.in/home?lang=hi",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Chhattisgarh",
+    "Find services",
+    "Durg citizen services",
+    "Browse the Durg district administration’s instructions for local services.",
+    "https://durg.gov.in/en/services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Find schemes",
+    "Find schemes in Dadra and Nagar Haveli and Daman and Diu",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Dadra%20and%20Nagar%20Haveli%20and%20Daman%20and%20Diu",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Dadra and Nagar Haveli and Daman and Diu to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/DN",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Utilities",
+    "Online Electricity Bill Payment",
+    "Local service guide from Dadra and Nagar Haveli. Check the district administration’s instructions and service contacts.",
+    "https://dnh.gov.in/service/onlineelectricitybillpayment/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Dadra and Nagar Haveli and Daman and Diu",
+    "Local services",
+    "Form 7 & 12",
+    "Local service guide from Dadra and Nagar Haveli. Check the district administration’s instructions and service contacts.",
+    "https://dnh.gov.in/service/avanika-revenu/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Find schemes",
+    "Find schemes in Delhi",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Delhi",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Delhi to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/DL",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Delhi",
+    "Local services",
+    "Enrollment as Civil Defence Volunteer",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/enrollment-as-civil-defence-volunteer/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Local services",
+    "Payment of Govt. Due/Recovery",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/payment-of-govt-due-recovery/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Local services",
+    "Mukhyamantri Tirth Yatra Yojana",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/mukhyamantri-tirth-yatra-yojana/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Certificates",
+    "Domicile Certificate",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/domicile-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Local services",
+    "Notice",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/notice/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Delhi",
+    "Land records",
+    "Land Status Report",
+    "Local service guide from East Delhi. Check the district administration’s instructions and service contacts.",
+    "https://dmeast.delhi.gov.in/service/land-status-report/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Find schemes",
+    "Find schemes in Goa",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Goa",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Goa to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/GA",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Goa",
+    "Find services",
+    "Goa online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://goaonline.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Local services",
+    "Licence for cinema/theatre under cinematography act",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/licence-for-cinema-theatre-under-cinematography-act-3/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Certificates",
+    "Nativity Certificate",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/nativity-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Certificates",
+    "Solvency Certificate",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/solvency-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Transport",
+    "NOC required for setting up of explosive manufacturing, storage, sale, transport.",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/noc-required-for-setting-up-of-explosive-manufacturing-storage-sale-transport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Transport",
+    "NOC required for setting up of Petroleum, Diesel & Naphtha manufacturing, storage, sale, transport.",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/noc-required-for-setting-up-of-petroleum-diesel-naphtha-manufacturing-storage-sale-transport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Goa",
+    "Local services",
+    "Conversion Sanad",
+    "Local service guide from North Goa. Check the district administration’s instructions and service contacts.",
+    "https://northgoa.gov.in/service/conversion-sanad/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Find schemes",
+    "Find schemes in Gujarat",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Gujarat",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Gujarat to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/GJ",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Application for cancel ration card",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/application-for-cancel-ration-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Application of new ration card",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/application-of-new-ration-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Application for separate ration card",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/application-for-separate-ration-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Application for duplicate ration card",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/application-for-duplicate-ration-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Application for ration card member guardian",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/application-for-ration-card-member-guardian/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Gujarat",
+    "Food assistance",
+    "Addition of name in ration card",
+    "Local service guide from Ahmedabad. Check the district administration’s instructions and service contacts.",
+    "https://ahmedabad.nic.in/service/addition-of-name-in-ration-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Find schemes",
+    "Find schemes in Haryana",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Haryana",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Haryana to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/HR",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Haryana",
+    "Local services",
+    "Aadhaar",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/aadhaar/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Local services",
+    "Antyodaya SARAL",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/antyodaya-saral/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Local services",
+    "E-Panchayat",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/e-panchayat/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Local services",
+    "E-Services",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/e-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Land records",
+    "Property Deed Templates",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/property-deed-templates/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Haryana",
+    "Local services",
+    "Revenue Court Case Cause List",
+    "Local service guide from Gurugram. Check the district administration’s instructions and service contacts.",
+    "https://gurugram.gov.in/service/revenue-court-case-cause-list/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Himachal Pradesh",
+    "Find schemes",
+    "Find schemes in Himachal Pradesh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Himachal%20Pradesh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Himachal Pradesh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Himachal Pradesh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/HP",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Himachal Pradesh",
+    "Local services",
+    "The Motor Vehicles (Amendment) Act,2019-Provision of Penalties.",
+    "Local service guide from Shimla. Check the district administration’s instructions and service contacts.",
+    "https://hpshimla.nic.in/service/the-motor-vehicles-amendment-act2019-provision-of-penalties-2/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Himachal Pradesh",
+    "Transport",
+    "Know about Transport Symbols",
+    "Local service guide from Shimla. Check the district administration’s instructions and service contacts.",
+    "https://hpshimla.nic.in/service/know-about-transport-symbols-2/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Find schemes",
+    "Find schemes in Jammu & Kashmir",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Jammu%20and%20Kashmir",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Jammu & Kashmir to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/JK",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Find services",
+    "Jammu & Kashmir online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://jansugam.jk.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Certificates",
+    "Domicile Certificate",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/domicile-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Transport",
+    "Transport",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/transport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Local services",
+    "Passport",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/passport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Utilities",
+    "Pay Electricity Bills Online",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/pay-electricity-bills-online/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Local services",
+    "JMC Online Payments",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/jmc-online-payments/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jammu & Kashmir",
+    "Certificates",
+    "Death Certificate",
+    "Local service guide from Jammu. Check the district administration’s instructions and service contacts.",
+    "https://jammu.nic.in/service/death-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Find schemes",
+    "Find schemes in Jharkhand",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Jharkhand",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Jharkhand to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/JH",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Jharkhand",
+    "Find services",
+    "Jharkhand online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://jharsewa.jharkhand.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Elections",
+    "Voter's Portal",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/voters-portal/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Land records",
+    "Land Records",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/land-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Benefits",
+    "Social Security",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/social-security-pension/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Transport",
+    "Transport",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/transport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Certificates",
+    "Certificate",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Jharkhand",
+    "Local services",
+    "Aadhaar",
+    "Local service guide from Ranchi. Check the district administration’s instructions and service contacts.",
+    "https://ranchi.nic.in/service/aadhaar/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Find schemes",
+    "Find schemes in Karnataka",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Karnataka",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Karnataka to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/KA",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Seva Sindhu",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/seva-sindhu/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Jeevan Pramaan",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/jeevan-pramaan/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Atalji Janasnehi Kendras",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/atalji-janasnehi-kendras/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Sakala Services",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/sakala-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Employement Exchange",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/employement-exchange/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Local services",
+    "Government e-Marketplace(GeM)",
+    "Local service guide from Bengaluru Urban. Check the district administration’s instructions and service contacts.",
+    "https://bengaluruurban.nic.in/en/service/government-e-marketplace/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Find schemes",
+    "Find schemes in Kerala",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Kerala",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Kerala to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/KL",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Kerala",
+    "Local services",
+    "Calamity Assistance",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/calamity-assistance/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Utilities",
+    "Electricity Bill",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/electricity-bill/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Utilities",
+    "New Water Connection",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/new-water-connection/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Utilities",
+    "Water Bill",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/water-bill/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Elections",
+    "Voter Registraton",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/voter-registraton/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Kerala",
+    "Benefits",
+    "Social Welfare Pension",
+    "Local service guide from Thiruvananthapuram. Check the district administration’s instructions and service contacts.",
+    "https://trivandrum.nic.in/en/service/social-welfare-pension/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Find schemes",
+    "Find schemes in Ladakh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Ladakh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Ladakh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/LH",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Ladakh",
+    "Local services",
+    "Rent collection municipal committe leh",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/application-for-rent-collection/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Local services",
+    "Law and Justice",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/law-and-justice/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Local services",
+    "District Court",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/district-court/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Food assistance",
+    "Food and Civil Supplies",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/food-and-civil-supplies/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Local services",
+    "Revenue Department",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/revenue-department/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Ladakh",
+    "Local services",
+    "National Scholarship",
+    "Local service guide from Leh. Check the district administration’s instructions and service contacts.",
+    "https://leh.nic.in/service/national-scholarship/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Find schemes",
+    "Find schemes in Lakshadweep",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Lakshadweep",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Lakshadweep to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/LD",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Find services",
+    "Lakshadweep online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://edistrict.utl.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Utilities",
+    "Electricity Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/electricity-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Local services",
+    "Port Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/port-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Local services",
+    "Revenue Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/revenue-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Local services",
+    "Education Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/education-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Transport",
+    "Road Transport Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/road-transport-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Lakshadweep",
+    "Local services",
+    "Tourism Service",
+    "Local service guide from Lakshadweep. Check the district administration’s instructions and service contacts.",
+    "https://lakshadweep.gov.in/service/tourism-servicen/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Find schemes",
+    "Find schemes in Madhya Pradesh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Madhya%20Pradesh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Madhya Pradesh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/MP",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Find services",
+    "Madhya Pradesh online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://mpedistrict.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Local services",
+    "BPL Application status",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/bpl-application-status/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Food assistance",
+    "Marriage Registration",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/marriage-registration/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Certificates",
+    "Income Certificate",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/income-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Certificates",
+    "SC-ST Caste Certificate",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/sc-st-caste-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Local services",
+    "How to lodge a Grievance?",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/how-to-lodge-a-grievance/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Madhya Pradesh",
+    "Certificates",
+    "Residence Certificate",
+    "Local service guide from Bhopal. Check the district administration’s instructions and service contacts.",
+    "https://bhopal.nic.in/en/service/residence-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Find schemes",
+    "Find schemes in Maharashtra",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Maharashtra",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Maharashtra to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/MH",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Maharashtra",
+    "Find services",
+    "Maharashtra online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://aaplesarkar.mahaonline.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Aadhar",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/aadhar/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Aaple Sarkar",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/aaple-sarkar-2/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Kunbi Maratha Records",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/kunbi-maratha-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Election results",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/election-results/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Election Management",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/election-management/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Maharashtra",
+    "Local services",
+    "Download E-EPIC",
+    "Local service guide from Pune. Check the district administration’s instructions and service contacts.",
+    "https://pune.gov.in/en/service/download-e-epic/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Find schemes",
+    "Find schemes in Manipur",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Manipur",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Manipur to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/MN",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Manipur",
+    "Certificates",
+    "Income Certificate",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/income-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Certificates",
+    "Other Backward Classes (Non Creamy Layer) Certificate",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/other-backward-classes-non-creamy-layer-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Certificates",
+    "Schedule Caste/ Schedule Tribe Certificate",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/schedule-caste-schedule-tribe-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Certificates",
+    "Permanent Residence Certificate",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/permanent-residence-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Certificates",
+    "Domicile Certificate",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/apply-for-death-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Manipur",
+    "Local services",
+    "Treasury and Accounts",
+    "Local service guide from Imphal West. Check the district administration’s instructions and service contacts.",
+    "https://imphalwest.nic.in/service/treasury-and-accounts/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Find schemes",
+    "Find schemes in Meghalaya",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Meghalaya",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Meghalaya to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/ML",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Meghalaya",
+    "Local services",
+    "Allocation of Commodity (Cum-Permit-Book)",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/allocation-of-commoditycum-permit-book/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Food assistance",
+    "Smart pds",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/smart-pds/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Certificates",
+    "Hailing Certificate",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/hailing-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Certificates",
+    "Scheduled Caste Certificate",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/scheduled-caste-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Certificates",
+    "Updation of Photograph in Scheduled Tribe Certificate",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/updation-of-photograph-in-scheduled-tribe-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Meghalaya",
+    "Local services",
+    "Permission of Movie Shooting in the District - Issued by the Deputy Commissioner",
+    "Local service guide from East Khasi Hills. Check the district administration’s instructions and service contacts.",
+    "https://eastkhasihills.gov.in/service/permission-of-movie-shooting-in-the-district-issued-by-the-deputy-commissioner/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Find schemes",
+    "Find schemes in Mizoram",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Mizoram",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Mizoram to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/MZ",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Mizoram",
+    "Certificates",
+    "Tax Exemption Certificate",
+    "Local service guide from Aizawl. Check the district administration’s instructions and service contacts.",
+    "https://aizawl.nic.in/service/tax-exemption-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Certificates",
+    "Income Certificate",
+    "Local service guide from Aizawl. Check the district administration’s instructions and service contacts.",
+    "https://aizawl.nic.in/service/income-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Local services",
+    "How to lodge a Grievance?",
+    "Local service guide from Aizawl. Check the district administration’s instructions and service contacts.",
+    "https://aizawl.nic.in/service/how-to-lodge-a-grievance/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Certificates",
+    "Residential Certificate",
+    "Local service guide from Aizawl. Check the district administration’s instructions and service contacts.",
+    "https://aizawl.nic.in/service/residence-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Mizoram",
+    "Certificates",
+    "Schedule Tribe/Caste Certificate",
+    "Local service guide from Aizawl. Check the district administration’s instructions and service contacts.",
+    "https://aizawl.nic.in/service/caste-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Find schemes",
+    "Find schemes in Nagaland",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Nagaland",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Nagaland to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/NL",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "St certificate (central format)",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/st-certificate-central-format/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "Minority certificate",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/minority-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "Indian domicile certificate",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/indian-domicile-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "Income certificate",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/income-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "Permanent Residential Certificate (PRC)",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/permanent-residential-certificate-prc/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Nagaland",
+    "Certificates",
+    "Scheduled tribe (st) certificate & indigenous inhabitant certificate (iic)",
+    "Local service guide from Kohima. Check the district administration’s instructions and service contacts.",
+    "https://kohima.nic.in/service/scheduled-tribe-st-certificate-indigenous-inhabitant-certificate-iic/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Odisha",
+    "Find schemes",
+    "Find schemes in Odisha",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Odisha",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Odisha",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Odisha to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/OR",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Odisha",
+    "Find services",
+    "Odisha social security and disability welfare",
+    "Find departmental programmes for social security and disability support.",
+    "https://ssepd.odisha.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Odisha",
+    "Find services",
+    "Odisha food and consumer welfare",
+    "Find Odisha food supply and consumer welfare services through the department.",
+    "https://foododisha.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Find schemes",
+    "Find schemes in Puducherry",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Puducherry",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Puducherry to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/PY",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Puducherry",
+    "Local services",
+    "Single Window System - License Soft",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/single-window-system-license-soft/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Local services",
+    "Public Grievance",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/https-pgportal-gov-in-signin/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Certificates",
+    "Encumbrance Certificate EC Online",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/encumbrance-certificate-ec-online/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Local services",
+    "eThirumanam",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/ethirumanam/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Local services",
+    "ePathirapathivu",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/epathirapathivu/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Puducherry",
+    "Local services",
+    "GLR Value",
+    "Local service guide from Puducherry. Check the district administration’s instructions and service contacts.",
+    "https://puducherry-dt.gov.in/service/glr-value/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Find schemes",
+    "Find schemes in Punjab",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Punjab",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Punjab to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/PB",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Punjab",
+    "Find services",
+    "Punjab online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://connect.punjab.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Local services",
+    "Sewa Kendra Appointment",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/sewa-kendra-appointment/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Food assistance",
+    "Voter Registration",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/voter-registration/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Transport",
+    "Driving License",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/driving-license/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Local services",
+    "E-District Services",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/e-district-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Land records",
+    "Land Records",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/land-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Punjab",
+    "Local services",
+    "E-Sewa Kendra",
+    "Local service guide from Ludhiana. Check the district administration’s instructions and service contacts.",
+    "https://ludhiana.nic.in/service/how-to-lodge-a-grievance/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Rajasthan",
+    "Find schemes",
+    "Find schemes in Rajasthan",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Rajasthan",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Rajasthan",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Rajasthan to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/RJ",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Rajasthan",
+    "Find services",
+    "Rajasthan Single Sign On",
+    "Sign in to the state account used for participating Rajasthan e-services.",
+    "https://sso.rajasthan.gov.in/signin",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open official service",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Find schemes",
+    "Find schemes in Sikkim",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Sikkim",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Sikkim to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/SK",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Sikkim",
+    "Find services",
+    "Sikkim online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://sso.sikkim.gov.in/account/login",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Local services",
+    "Citizen Charter",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/citizen-charter/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Certificates",
+    "Get Certificates Online - SSO SIKKIM",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/sso-sikkim/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Benefits",
+    "Scheme of Free Coaching for Students with Disabilities (SwDs)",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/scheme-of-free-coaching-for-students-with-disabilities-swds/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Local services",
+    "Sikkim public service commission",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/sikkim-public-service-commission/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Local services",
+    "e - Trade Licence",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/e-trade-licence/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Sikkim",
+    "Transport",
+    "Parivahan sewa",
+    "Local service guide from Gangtok. Check the district administration’s instructions and service contacts.",
+    "https://gangtokdistrict.nic.in/service/parivahan/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Find schemes",
+    "Find schemes in Tamil Nadu",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Tamil%20Nadu",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Tamil Nadu to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/TN",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Find services",
+    "Tamil Nadu online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://tnesevai.tn.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Local services",
+    "e sevai",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/e-sevai/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Utilities",
+    "Pay Your Metro Water Tax",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/pay-your-metro-water-tax/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Food assistance",
+    "Greater Chennai Corporation - Online Civic Services",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/online-civic-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Certificates",
+    "e-Services Application Status & Certificates Genuineness Verification",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/e-services-application-status-certificates-genuineness-verification/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Local services",
+    "Public Distribution System Services",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/public-distribution-system-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tamil Nadu",
+    "Local services",
+    "Aadhaar Online Services",
+    "Local service guide from Chennai. Check the district administration’s instructions and service contacts.",
+    "https://chennai.nic.in/service/download-aadhaar-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Find schemes",
+    "Find schemes in Telangana",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Telangana",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Telangana to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/TL",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Telangana",
+    "Find services",
+    "Telangana online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://ts.meeseva.telangana.gov.in/meeseva/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Land records",
+    "Land Conversion",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/land-conversion/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Local services",
+    "Certified Copies Issued by AD application form",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/certified-copies-issued-by-ad-application-form/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Certificates",
+    "Orphanage Integrated Certificate Application Form",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/orphanage-integrated-certificate-application-form/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Certificates",
+    "Community and Date of Birth Certificate relating to Scheduled Castes and Back ward Classes(II-A)",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/community-and-date-of-birth-certificate-relating-to-scheduled-castes-and-back-ward-classesii-a/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Certificates",
+    "Creamy Layer Non-Creamy Layer certificate",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/creamy-layer-non-creamy-layer-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Telangana",
+    "Certificates",
+    "Nativity Certificate relating to Scheduled Castes and Back ward Classes(II-B)",
+    "Local service guide from Hyderabad. Check the district administration’s instructions and service contacts.",
+    "https://hyderabad.telangana.gov.in/service/nativitycertificate-relating-to-scheduled-castes-and-back-ward-classesii-b/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Find schemes",
+    "Find schemes in Tripura",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Tripura",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Tripura to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/TR",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Tripura",
+    "Find services",
+    "Tripura online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://edistrict.tripura.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Local services",
+    "Right to Information",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/right-to-information/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Benefits",
+    "Social Security",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/social-security/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Local services",
+    "Magisterial",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/magistral/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Local services",
+    "Public Distribution System",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/supply/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Local services",
+    "AMC Online Property Tax Online Payment System",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/bills/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Tripura",
+    "Land records",
+    "Land Records",
+    "Local service guide from West Tripura. Check the district administration’s instructions and service contacts.",
+    "https://westtripura.nic.in/service/land-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Find schemes",
+    "Find schemes in Uttar Pradesh",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Uttar%20Pradesh",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Uttar Pradesh to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/UP",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Transport",
+    "Lucknow Metro",
+    "Local service guide from Lucknow. Check the district administration’s instructions and service contacts.",
+    "https://lucknow.nic.in/service/lucknow-metro/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Transport",
+    "Bus Time Table From Qaiserbagh",
+    "Local service guide from Lucknow. Check the district administration’s instructions and service contacts.",
+    "https://lucknow.nic.in/service/bus-time-table-from-qaiserbagh/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Transport",
+    "Rail Time Table",
+    "Local service guide from Lucknow. Check the district administration’s instructions and service contacts.",
+    "https://lucknow.nic.in/service/rail-time-table/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Utilities",
+    "Electricity",
+    "Local service guide from Lucknow. Check the district administration’s instructions and service contacts.",
+    "https://lucknow.nic.in/service/electricity/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttar Pradesh",
+    "Land records",
+    "Land Records",
+    "Local service guide from Lucknow. Check the district administration’s instructions and service contacts.",
+    "https://lucknow.nic.in/service/land-records/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Find schemes",
+    "Find schemes in Uttarakhand",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/Uttarakhand",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for Uttarakhand to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/UK",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Find services",
+    "Uttarakhand online citizen services",
+    "Use the regional portal to choose a department or service and follow its sign-in or application instructions.",
+    "https://eservices.uk.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open regional service portal",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Local services",
+    "Consumer Commission Online-Application Portal",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/consumer-commission-online-application-portal/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Local services",
+    "Uttarakhand Jal Sansthan",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/uttarakhand-jal-sansthan/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Certificates",
+    "Domicile Certificate",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/domicile-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Certificates",
+    "Caste Certificate",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/caste-certificate/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Elections",
+    "National Voter Service Portal",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/national-voter-service-portal/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "Uttarakhand",
+    "Benefits",
+    "Salary/ Pension Details",
+    "Local service guide from Dehradun. Check the district administration’s instructions and service contacts.",
+    "https://dehradun.nic.in/service/salary-pension-details/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Find schemes",
+    "Find schemes in West Bengal",
+    "Browse benefits for this region on myScheme. Open a scheme for eligibility, required documents and its application procedure.",
+    "https://www.myscheme.gov.in/search/state/West%20Bengal",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Browse schemes",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Food assistance",
+    "Ration card and food distribution contacts",
+    "Use the NFSA profile for West Bengal to find the food department and its published PDS resources.",
+    "https://nfsa.gov.in/State/WB",
+    {
+      "checked": "4 Dec 2026",
+      "label": "View regional NFSA profile",
+      "actions": [
+        [
+          "Food grievance directory",
+          "https://nfsa.gov.in/portal/State_UT_Online_Grievance_AA"
+        ]
+      ]
+    }
+  ],
+  [
+    "West Bengal",
+    "Local services",
+    "Puja Permission Portal Howrah District - Apply Online",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/puja-permission-portal-howrah-district-apply-online/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Local services",
+    "HMC related services",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/hmc-related-services/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Local services",
+    "Employment Bank",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/employment-bank/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Local services",
+    "Ambulance Service",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/ambulance-service/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Local services",
+    "Passport",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/passport/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
+  ],
+  [
+    "West Bengal",
+    "Elections",
+    "Voter Card",
+    "Local service guide from Howrah. Check the district administration’s instructions and service contacts.",
+    "https://howrah.gov.in/service/voter-card/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Read district guide",
+      "actions": []
+    }
   ]
 ]
