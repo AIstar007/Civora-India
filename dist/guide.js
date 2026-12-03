@@ -111,7 +111,7 @@ async function nearby(token){
 const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
-  for(const a of document.querySelectorAll('nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   const [title,intro,load]=views[key];document.title=title+' · Civora';$('heading').textContent=title;$('intro').textContent=intro;
   $('controls').replaceChildren();$('results').replaceChildren();$('more').hidden=true;$('status').textContent='Loading…';
   try{await load(token)}catch{if(token===generation)$('status').textContent='Could not load the guide. Refresh to try again.'}

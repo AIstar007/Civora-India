@@ -37,11 +37,6 @@ window.onhashchange=()=>{
 render();
 
 function updateNavigation(){
- const home=['','#home','#directory'].includes(location.hash);
- document.querySelectorAll('nav a').forEach((link,i)=>{
-  if(i===0?home:location.hash==='#sources')link.setAttribute('aria-current','page');
-  else link.removeAttribute('aria-current');
- });
  const section=services.find(s=>'#'+s[0]===location.hash.split('/')[0]);
  document.title=(section?section[2]:location.hash==='#sources'?'Source notes':'Community desk')+' | Civora';
 }

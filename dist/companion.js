@@ -4,7 +4,7 @@
  const button=(text,fn)=>{const b=node('button',text);b.type='button';b.onclick=fn;return b};
  const id=v=>document.getElementById(v);
  function dialog(title,cls=''){const d=node('dialog');d.className='c-dialog '+cls;const h=node('header'),heading=node('h2',title);heading.id='heading-'+Math.random().toString(36).slice(2);d.setAttribute('aria-labelledby',heading.id);const close=button('Close',()=>d.close());h.append(heading,close);d.append(h);document.body.append(d);return d}
- const bar=node('div');bar.className='c-tools';document.querySelector('header').after(bar);
+ const bar=node('div');bar.className='c-tools';document.querySelector('.head-utility').append(bar);
  const regionButton=button('',()=>openRegion()),langButton=button('',()=>openLanguage()),langState=node('span');langState.id='lang-state';langState.setAttribute('translate','no');bar.append(regionButton,langButton,langState);
  function labels(){regionButton.textContent=c.area?c.area.town+' · Change area':'Choose your area';langButton.textContent='Language · '+c.languages[c.lang];langButton.setAttribute('translate','no')}
  const region=dialog('Choose your area');region.innerHTML+='<p>Use your location, or find an Indian locality by name or six-digit PIN. You can also browse all India.</p><div class="actions"><button id="gps" class="primary">Use my location</button><button id="all-india">Browse all India</button></div><form id="area-search"><label for="area-query">PIN code or locality</label><input id="area-query" autocomplete="off" required minlength="2" placeholder="e.g. 560001 or Jaipur"><div class="actions"><button>Find area</button></div></form><output id="area-status" role="status"></output><div class="choices" id="area-choices"></div>';
