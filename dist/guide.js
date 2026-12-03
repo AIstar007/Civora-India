@@ -46,7 +46,7 @@ async function places(token){
   function draw(){
     let rows=data.filter(r=>(type.value==='All places'||r[0]===type.value)&&matches([r[0],r[1],r[5],r[7]],q.value));
     if(locationFix)rows=rows.map(r=>[distance(r),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-    listing(rows,r=>{const km=distance(r);const detail=[r[5],r[7]&&r[0]!=='Metro stations'?'Nearest mapped metro: '+r[7]:'',Number.isFinite(km)?km.toFixed(1)+' km away':''].filter(Boolean).join(' · ');
+    listing(rows,r=>{const km=distance(r);const detail=['Atlas edition · December 2026',r[5],r[7]&&r[0]!=='Metro stations'?'Nearest mapped metro: '+r[7]:'',Number.isFinite(km)?km.toFixed(1)+' km away':''].filter(Boolean).join(' · ');
       const source=r[6]||(r[0]==='Metro stations'?'https://otd.delhi.gov.in/data/staticDMRC/':'https://otd.delhi.gov.in/data/static/');
       return card(r[0],r[1],detail,[link('Directions ↗','https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(r[2]==null?r[1]+', Delhi, India':r[2]+','+r[3])),link(r[4]+' ↗',source)]);
     },'No matching places in this collection. Try a nearby metro station or another category.');
@@ -58,15 +58,17 @@ async function online(token){
   const state=Civora.area?.state;
   const data=[...base,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
   if(state)data.sort((a,b)=>Number(b[0]===state)-Number(a[0]===state));
-  const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
-  function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3],[link('Open official service ↗',r[4])]),'No matching service. Try a broader topic or another jurisdiction.')}
+  const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],Object.hasOwn(portals,new URLSearchParams(location.search).get('state'))?new URLSearchParams(location.search).get('state'):'All'),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
+  function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3]+' · '+(r[5]?'Links reviewed '+r[5].checked:'Directory edition · December 2026'),[link(r[5]?.label||'Open official service',r[4]),...(r[5]?.actions||[]).map(([label,url])=>link(label,url))]),'No matching service. Try a broader topic or another jurisdiction.')}
   region.onchange=topic.onchange=q.oninput=draw;draw();
 }
 async function notices(token){
   const snapshot=await dataset('board-snapshots.json');if(token!==generation)return;
-  const region=select('Jurisdiction',['Delhi','India'],Civora.area&&Civora.area.state!=='Delhi'?'India':'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
+  const region=select('Jurisdiction',['Delhi','India','Karnataka'],Civora.area?.state==='Karnataka'?'Karnataka':Civora.area&&Civora.area.state!=='Delhi'?'India':'Delhi'),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
   let request=0;
-  function sources(){source.replaceChildren();for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
+  function sources(){source.replaceChildren();source.parentElement.hidden=publisherLink.hidden=region.value==='Karnataka';
+    if(region.value==='Karnataka'){request++;$('status').textContent='District announcement archives · Links reviewed 4 Dec 2026';$('results').replaceChildren(...[['Bengaluru Urban','https://bengaluruurban.nic.in/en/notice_category/notifications/'],['Mysuru','https://mysore.nic.in/en/notice_category/announcements/']].map(([name,url])=>card('Karnataka',name+' district announcements','Read the district administration’s current publications and dates.',[link('Read district announcements',url)])));return}
+    for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
   async function draw(){
     const id=++request,key=source.value,copy=snapshot[key];publisherLink.href=copy.source;
     function display(board,mode){$('results').replaceChildren(...board.items.map(r=>card(r.date||board.publisher,r.title,'',[link('Read original ↗',r.url)])));

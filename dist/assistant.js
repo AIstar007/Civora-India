@@ -23,19 +23,24 @@
   }else if(/weather|temperature/i.test(q)&&(/delhi/i.test(q)||c.area?.state==='Delhi')){
    try{const r=await fetch('/api/weather');if(!r.ok)throw Error();const d=await r.json();text='Central Delhi · '+d.temperature+' °C, feels like '+d.feels+' °C · '+d.time+' IST'}catch{text='The central Delhi weather feed is unavailable.'}links=[['Delhi weather and drinking water','index.html#cool'],['India Meteorological Department','https://mausam.imd.gov.in/']];
   }else if(/notice|bulletin|announcement|latest news|public update/i.test(q)){
+   if(/karnataka|mysuru|mysore|bengaluru|bangalore/i.test(q)||(c.area?.state==='Karnataka'&&!/india|national|delhi/i.test(q))){
+    text='Karnataka district administrations publish current announcements in these official archives.';links=[['Bengaluru Urban announcements','https://bengaluruurban.nic.in/en/notice_category/notifications/'],['Mysuru announcements','https://mysore.nic.in/en/notice_category/announcements/']];
+   }else{
    const ranked=Object.entries(topics).map(([k,v])=>[k,rank(q,v)]).sort((a,b)=>b[1]-a[1]);
    const k=(/delhi/i.test(q)||c.area?.state==='Delhi')?(ranked[0][1]?ranked[0][0]:'environment'):'india';
    let feed,mode='Publisher feed';try{const res=await fetch('/api/board/'+k);if(!res.ok)throw Error();feed=await res.json()}catch{feed=(await data('board-snapshots.json'))[k];try{const r=await fetch('/api/edition/'+k);if(r.ok){const d=await r.json();if(Date.parse(d.checkedAt)>Date.parse(feed.checkedAt))feed=d}}catch{}mode='Saved edition'}
-   text=mode+' · '+feed.publisher+' · retrieved '+new Date(feed.checkedAt).toLocaleDateString('en-IN');links=feed.items.slice().sort((a,b)=>rank(q,b.title)-rank(q,a.title)).slice(0,4).map(r=>[r.title,r.url]);links.push(['Browse public notices','guide.html#notices']);
+   text=mode+' · '+feed.publisher+' · retrieved '+new Date(feed.checkedAt).toLocaleDateString('en-IN');links=feed.items.slice().sort((a,b)=>rank(q,b.title)-rank(q,a.title)).slice(0,4).map(r=>[r.title,r.url]);links.push(['Browse public notices','guide.html#notices']);}
   }else if(nearby&&near?.[1]&&!/apply|renew|eligibility|application status/i.test(q)){
    if(!c.area){text='Choose your area or enter a PIN in the nearby guide to find '+near[0].toLowerCase()+'.';links=[['Find places across India','guide.html?kind='+encodeURIComponent(near[0])+'#nearby']]}
    else{let rows=[];try{const d=await c.nearby(near[0]);rows=d.items;text=rows.length?'Mapped '+near[0].toLowerCase()+' near '+c.area.town+' · checked '+new Date(d.checkedAt).toLocaleDateString('en-IN'):'No matching places were returned for this area.'}catch{text='The live map source is unavailable for this search.'}links=rows.slice(0,4).map(r=>[r[1],'https://www.google.com/maps/dir/?api=1&destination='+r[2]+','+r[3]]);links.push(['Open area search','guide.html?kind='+encodeURIComponent(near[0])+'#nearby'])}
   }else{
    const services=await data('online-services.json'),portals=await data('state-portals.json');let rows=[...services,...Object.entries(portals).map(([s,h])=>[s,'Government portal',s+' government','State or union territory services and notices','https://'+h+'/'])];
-   const place=c.area?.state;let scored=rows.map(r=>({r,n:rank(q,r.slice(0,4).join(' '))}));
+   const place=Object.keys(portals).find(name=>q.toLowerCase().includes(name.toLowerCase()))||c.area?.state;
+   if(place)rows=rows.filter(r=>r[0]===place||r[0]==='India');
+   let scored=rows.map(r=>({r,n:rank(q,r.slice(0,4).join(' '))}));
    const deadline=new Promise(resolve=>setTimeout(()=>resolve(null),2800));
    try{const candidates=scored.sort((a,b)=>b.n-a.n).slice(0,20);const sem=await Promise.race([semantic(q,candidates.map(x=>x.r)),deadline]);if(sem)for(const [i,s] of sem.entries())if(s.sim>.30)candidates[i].n+=s.sim*5}catch{}
-   scored=scored.filter(x=>x.n>0).sort((a,b)=>(b.n+(b.r[0]===place?.toString()?1:0))-(a.n+(a.r[0]===place?.toString()?1:0)));
+   scored=scored.filter(x=>x.n>0).sort((a,b)=>(b.n+(b.r[0]===place?2:0))-(a.n+(a.r[0]===place?2:0)));
    text=scored.length?'Relevant services · open the publisher for current eligibility, fees and application status.':'Try a service name, a nearby place type or a public notice topic.';links=scored.slice(0,4).map(x=>[x.r[2]+' · '+x.r[0],x.r[4]]);links.push(['Browse services and schemes','guide.html#online']);
   }
   text=[text,...notes].join(' ');if(c.lang!=='en'){try{text=await c.translate(text,'auto',c.lang);links=await Promise.all(links.map(async ([t,u])=>[await c.translate(t,'auto',c.lang),u]))}catch{}}

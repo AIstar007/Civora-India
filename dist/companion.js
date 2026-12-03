@@ -12,7 +12,14 @@
  let seq=0;function openRegion(){if(!region.open)region.showModal()}c.openRegion=openRegion;
  const language=dialog('Reading language');
  const hint=node('p'),ls=node('select');ls.id='reading-lang';ls.setAttribute('translate','no');for(const [k,v] of Object.entries(c.languages))ls.add(new Option(v,k));
- const lbl=node('label','Choose a language');lbl.htmlFor=ls.id;const apply=button('Continue',()=>{c.language(ls.value);language.close()});apply.className='primary';
+ const lbl=node('label','Choose a language');lbl.htmlFor=ls.id;const apply=button('Continue',async()=>{
+  const selected=ls.value;
+  if(selected==='en'){c.language(selected);language.close();return}
+  apply.disabled=true;
+  try{await c.translate('Public services','en',selected);if(language.open&&ls.value===selected){c.language(selected);language.close()}}
+  catch{hint.textContent='Translation is unavailable for '+c.languages[selected]+'. Choose another reading language or try again later.'}
+  finally{apply.disabled=false}
+ });apply.className='primary';
  language.append(hint,lbl,ls,node('p','Page text is machine-translated using Google Translate. Official links open in the publisher’s language.'),apply);
  function openLanguage(suggest=false){ls.value=suggest?c.suggest(c.area):c.lang;hint.textContent=suggest?'Suggested for '+c.area.state+' · '+c.languages[ls.value]+'. You can choose any language.':'Your choice applies across Civora.';language.showModal()}
  function choose(a,p){c.setArea(a,p);region.close();if(a)openLanguage(!c.read('language'))}
@@ -32,7 +39,7 @@
  function stop(){armed=false;if(recognizer){recognizer.onend=null;recognizer.abort();recognizer=null}wake.textContent='Enable “Hey Mitra”'}
  function listen(waking){
   stop();if(!engine)return;armed=waking;recognizer=new engine();const rec=recognizer;rec.lang=c.lang+'-IN';rec.continuous=waking;rec.interimResults=false;
-  rec.onresult=e=>{const t=e.results[e.resultIndex][0].transcript.trim();if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర)/i.test(t))return;stop();if(!chat.open)chat.showModal();status.textContent='Listening for your question…';listen(false)}else{field.value=t;form.requestSubmit()}};
+  rec.onresult=e=>{const t=e.results[e.resultIndex][0].transcript.trim();if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে|ಹೇ)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర|ಮಿತ್ರ[ಾ]?)/i.test(t))return;stop();if(!chat.open)chat.showModal();status.textContent='Listening for your question…';listen(false)}else{field.value=t;form.requestSubmit()}};
   rec.onerror=e=>{stop();status.textContent='Voice input unavailable ('+e.error+'). You can type your question.'};
   rec.onend=()=>{if(armed&&waking&&recognizer===rec){try{rec.start()}catch{stop()}}};
   try{rec.start();status.textContent=waking?'Wake listening is on while this tab is active. Close the panel and say “Hey Mitra”.':'Listening…';wake.textContent=waking?'Stop wake listening':'Enable “Hey Mitra”'}catch{stop();status.textContent='Microphone unavailable. Type your question.'}

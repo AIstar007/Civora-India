@@ -243,5 +243,141 @@
     "East Delhi district office",
     "Find the district magistrate’s contact details and district services.",
     "https://dmeast.delhi.gov.in/contact-us/"
+  ],
+  [
+    "Karnataka",
+    "Food assistance",
+    "Apply for a Karnataka ration card",
+    "On Ahara, open Public use, choose your region and select Apply for new ration card. The department shows current intake availability.",
+    "https://ahara.karnataka.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open Ahara",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Food assistance",
+    "Correct or track a Karnataka ration card",
+    "Choose your region under Public use on Ahara, then select ration card corrections or Ration Card Status.",
+    "https://ahara.karnataka.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Choose region and action",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Certificates",
+    "Apply for a caste or income certificate",
+    "Sign in to Nadakacheri and select the certificate you need. Keep the acknowledgement number for tracking. The address directory lists offices for in-person help.",
+    "https://ajsk.karnataka.gov.in/nk5_online/Login/Login_Public",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Apply through Nadakacheri",
+      "actions": [
+        [
+          "Track certificate",
+          "https://ajsk.karnataka.gov.in/NK_Status"
+        ],
+        [
+          "Find a Nadakacheri office",
+          "https://nadakacheri.karnataka.gov.in/AJSK/Home/NKAddresses"
+        ],
+        [
+          "Certificate guidance",
+          "https://nadakacheri.karnataka.gov.in/ajsk"
+        ]
+      ]
+    }
+  ],
+  [
+    "Karnataka",
+    "Certificates",
+    "Track a Nadakacheri certificate application",
+    "Use the acknowledgement number from your certificate application to check its status with the Revenue Department.",
+    "https://ajsk.karnataka.gov.in/NK_Status",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Check certificate status",
+      "actions": [
+        [
+          "Find the responsible office",
+          "https://nadakacheri.karnataka.gov.in/AJSK/Home/NKAddresses"
+        ]
+      ]
+    }
+  ],
+  [
+    "Karnataka",
+    "Find services",
+    "Apply for a Karnataka government service",
+    "Choose the department and service on Seva Sindhu to see its application instructions. Keep the reference number issued after submission.",
+    "https://sevasindhu.karnataka.gov.in/Sevasindhu/DepartmentServices",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Find an application",
+      "actions": [
+        [
+          "Track a Seva Sindhu application",
+          "https://sevasindhu.karnataka.gov.in/Track_your_application.html"
+        ]
+      ]
+    }
+  ],
+  [
+    "Karnataka",
+    "Find services",
+    "Track a Seva Sindhu application",
+    "Use the official tracking page to select the appropriate service and enter your application details.",
+    "https://sevasindhu.karnataka.gov.in/Track_your_application.html",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Track application",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Service centres",
+    "Find a Karnataka One service centre",
+    "Use the official centre locator to find a counter for assisted services. Confirm the centre handles your task before visiting.",
+    "https://www.karnatakaone.gov.in/Public/CenterDetails",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Find a centre",
+      "actions": [
+        [
+          "Find a revenue certificate office",
+          "https://nadakacheri.karnataka.gov.in/AJSK/Home/NKAddresses"
+        ]
+      ]
+    }
+  ],
+  [
+    "Karnataka",
+    "Land records",
+    "Check Karnataka land records and mutation information",
+    "Use the Revenue Department’s Bhoomi portal to look up RTC and mutation services. Choose the relevant district, taluk and village.",
+    "https://landrecords.karnataka.gov.in/",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Open Bhoomi",
+      "actions": []
+    }
+  ],
+  [
+    "Karnataka",
+    "Transport",
+    "Find a Karnataka student bus pass application",
+    "On Seva Sindhu select the student bus pass for your operator, such as KSRTC, KKRTC or NWKRTC. Check the current application window with the operator.",
+    "https://sevasindhu.karnataka.gov.in/Sevasindhu/English",
+    {
+      "checked": "4 Dec 2026",
+      "label": "Select bus operator",
+      "actions": []
+    }
   ]
 ]
