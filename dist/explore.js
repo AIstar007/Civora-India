@@ -53,11 +53,11 @@ const stops = [
 let currentStop = 0;
 function ticket() {
   const service = services[visualStop];
-  return '<small>'+service[2]+'</small><h2>'+stops[visualStop][0]+'</h2><p>'+service[4]+'</p><a class="ticket-link" href="#'+service[0]+'">'+service[3]+' ↗</a>';
+  return '<small>'+service[2]+'</small><h2>'+stops[visualStop][0]+'</h2><p>'+service[4]+'</p><a class="ticket-link" href="'+serviceHref(service[0])+'">'+service[3]+' ↗</a>';
 }
 function neighborhood() {
   const pins = stops.map(([name,x,y],i) => !serviceMatches(services[i])?'':
-    '<a href="#'+services[i][0]+'" class="stop" style="left:'+x+'%;top:'+y+'%" data-stop="'+i+'" aria-label="'+name+' · '+services[i][3]+'" title="'+services[i][3]+'" data-preview="'+(i===visualStop)+'">'+services[i][1]+'</a>'
+    '<a href="'+serviceHref(services[i][0])+'" class="stop" style="left:'+x+'%;top:'+y+'%" data-stop="'+i+'" aria-label="'+name+' · '+services[i][3]+'" title="'+services[i][3]+'" data-preview="'+(i===visualStop)+'">'+services[i][1]+'</a>'
   ).join('');
   return '<section class="atlas"><div class="atlas-title"><h2>Service illustration</h2></div><div class="atlas-body"><div class="district landscape'+(evening?' evening':'')+'"><img src="district.webp" alt="Illustrated town with a college, market, park and civic buildings"><button class="scene-toggle" aria-label="Evening colors" aria-pressed="'+evening+'">☾ Evening</button>'+pins+'<i class="traveler" aria-hidden="true" style="left:'+stops[visualStop][1]+'%;top:'+stops[visualStop][2]+'%"></i></div><aside class="stop-panel"><div class="ticket" aria-live="polite">'+ticket()+'</div><div class="stepper"><button data-step="-1" aria-label="Previous stop">←</button><span>Explore stops</span><button data-step="1" aria-label="Next stop">→</button></div></aside></div><p class="map-help">Select a pin to open its service. Use the arrows to preview stops.</p></section>';
 }

@@ -22,8 +22,11 @@
  });apply.className='primary';
  language.append(hint,lbl,ls,node('p','Page text is machine-translated using Google Translate. Official links open in the publisher’s language.'),apply);
  function openLanguage(suggest=false){ls.value=suggest?c.suggest(c.area):c.lang;hint.textContent=suggest?'Suggested for '+c.area.state+' · '+c.languages[ls.value]+'. You can choose any language.':'Your choice applies across Civora.';language.showModal()}
- function choose(a,p){c.setArea(a,p);region.close();if(a)openLanguage(!c.read('language'))}
- id('gps').onclick=async()=>{const n=++seq;id('area-status').textContent='Finding your locality…';try{const r=await c.locate();if(n===seq&&region.open)choose(r.area,r.position)}catch{if(n===seq){id('area-status').textContent='Location unavailable. Enter a PIN code or place name below.';id('area-query').focus()}}};
+ function choose(a,p){c.setArea(a,p);region.close();if(a&&!c.read('language'))openLanguage(true)}
+ async function requestLocation(){openRegion();await findLocation()}
+ c.requestLocation=requestLocation;
+ async function findLocation(){const n=++seq;id('area-status').textContent='Finding your locality…';try{const r=await c.locate();if(n===seq&&region.open)choose(r.area,r.position)}catch(error){if(n===seq){id('area-status').textContent=error.code===1?'Location access is blocked. Allow location in your browser’s site settings, or enter your PIN code below.':'Could not determine your locality. Enter a PIN code or place name below.';id('area-query').focus()}}};
+ id('gps').onclick=findLocation;
  id('all-india').onclick=()=>choose(null);
  id('area-search').onsubmit=async e=>{e.preventDefault();const n=++seq,choices=id('area-choices');choices.replaceChildren();id('area-status').textContent='Searching postal localities…';try{const results=await c.search(id('area-query').value);if(n!==seq||!region.open)return;id('area-status').textContent=results.length?'Select your locality.':'No matching locality. Try a nearby post office or PIN.';for(const a of results)choices.append(button([a.town,a.district,a.state,a.pin].join(' · '),()=>choose(a)))}catch{if(n===seq)id('area-status').textContent='Postal lookup unavailable. Try again or browse all India.'}};
  region.onclose=()=>{seq++;c.save('visited',true)};
@@ -83,5 +86,18 @@
  if(!engine){speak.disabled=wake.disabled=true;status.textContent='This browser supports typed questions. Voice requires a browser with speech recognition.'}
  chat.onclose=()=>{if(!armed)stop()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  form.onsubmit=async e=>{e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;submit.disabled=true;field.value='';log.append(node('p',q));status.textContent='Looking up sources…';try{const answer=await c.answer(q);const msg=node('p',answer.text);log.append(msg);const list=node('ul');for(const r of answer.links){const li=node('li'),a=node('a',r[0]);a.href=r[1];li.append(a);list.append(li)}log.append(list);if('speechSynthesis' in window){const read=button('Read answer aloud',()=>{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer.text+' '+answer.links.map(r=>r[0]).join('. '));utterance.lang=c.lang+'-IN';utterance.onerror=()=>{status.textContent='A voice for this language is unavailable on this device.'};speechSynthesis.speak(utterance)});log.append(read)}status.textContent=''}catch{status.textContent='Search unavailable. Try again or use the public guide.'}finally{submit.disabled=false;log.scrollTop=log.scrollHeight}};
- if(!c.read('visited'))setTimeout(()=>{if(!document.querySelector('dialog[open]'))openRegion()},650);
+ async function initializeLocation(){
+  const mode=c.read('locationMode');
+  if(mode==='gps'&&c.area){
+    const start=seq;
+    try{const permission=await navigator.permissions?.query({name:'geolocation'});
+      if(permission?.state==='granted'){const fresh=await c.locate();if(seq===start&&!region.open&&c.read('locationMode')==='gps')c.setArea(fresh.area,fresh.position)}
+    }catch{}
+    return;
+  }
+  if(c.area||mode==='all'||document.querySelector('dialog[open]'))return;
+  try{if(sessionStorage.getItem('civora.askedLocation'))return;sessionStorage.setItem('civora.askedLocation','1')}catch{}
+  await requestLocation();
+ }
+ setTimeout(initializeLocation,250);
 })();

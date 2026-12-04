@@ -93,6 +93,7 @@ async function notices(token){
 }
 async function nearby(token){
   const c=Civora,area=c.area;
+  const locate=el('button',area?'Update from my location':'Use my location');locate.onclick=c.requestLocation;$('controls').append(locate);
   const choose=el('button',area?'Change area':'Choose area or enter PIN');choose.onclick=c.openRegion;$('controls').append(choose);
   if(!area){$('status').textContent='Choose a location to search across India, or explore the Delhi atlas without sharing a location.';$('results').append(card('Delhi','Explore the Delhi atlas','Browse published transit stops and mapped amenities.',[link('Open Delhi atlas','#places')]));return}
   const preferred=new URLSearchParams(location.search).get('kind');
@@ -106,6 +107,7 @@ async function nearby(token){
       $('status').textContent+=' · '+area.town+' · OpenStreetMap checked '+new Date(d.checkedAt).toLocaleString('en-IN');
     }catch{if(v===version&&token===generation){$('status').textContent='The live map publisher is unavailable. Search this area on Maps or try again.';const retry=el('button','Retry');retry.onclick=draw;$('results').append(retry)}}
   }
+  if(area.state==='Delhi')$('controls').append(link('Delhi Metro station access guide','index.html#lift'));
   type.onchange=draw;draw();
 }
 const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
