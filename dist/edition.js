@@ -14,7 +14,7 @@ function cover(){
   return '<div class="poster" style="--accent:'+accents[currentStop]+'"><div class="poster-art" aria-label="Swipe to explore services"><img src="print-'+currentStop+'.webp" alt=""><div class="poster-rail"><button data-turn="-1" aria-label="Previous service">←</button><span>'+String(currentStop+1).padStart(2,'0')+' / 06</span><button data-turn="1" aria-label="Next service">→</button></div></div><div class="poster-copy"><small>'+s[2]+'</small><h2>'+s[3]+'</h2><p>'+s[4]+'</p><div class="poster-actions"><a href="#'+s[0]+'">Open service ↗</a><button data-bookmark aria-pressed="'+saved+'">'+(saved?'★ Saved':'☆ Save shortcut')+'</button></div></div></div>';
 }
 function displayEdition(index,focusSelector){
-  selectStop(index);
+  currentStop=(index+services.length)%services.length;
   document.getElementById('cover').innerHTML=cover();
   document.querySelectorAll('[data-edition]').forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===currentStop)));
   if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
@@ -23,7 +23,7 @@ function shortcuts(){
   return savedStops.length?'<div class="shortcuts"><b>Saved shortcuts</b>'+savedStops.map(i=>'<a href="#'+services[i][0]+'">'+editionNames[i]+' ↗</a>').join('')+'</div>':'';
 }
 document.addEventListener('click',event=>{
-  const target=event.target.closest('[data-turn],[data-edition],[data-bookmark],[data-step],[data-stop]');
+  const target=event.target.closest('[data-turn],[data-edition],[data-bookmark]');
   if(!target || !document.getElementById('cover'))return;
   if(target.hasAttribute('data-bookmark')){
     savedStops=savedStops.includes(currentStop)?savedStops.filter(i=>i!==currentStop):[...savedStops,currentStop];

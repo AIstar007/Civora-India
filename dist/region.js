@@ -17,14 +17,15 @@ window.Civora=(()=>{
   return found.sort((a,b)=>a[0]-b[0]).slice(0,16).map(x=>pick(x[1],states));
  }
  function km(lat,lon,a,b){const r=Math.PI/180;return 12742*Math.asin(Math.min(1,Math.sqrt(Math.sin((a-lat)*r/2)**2+Math.cos(lat*r)*Math.cos(a*r)*Math.sin((b-lon)*r/2)**2)))}
- async function locate(){if(!navigator.geolocation)throw Error('Location unavailable');const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:10000}));const {latitude:lat,longitude:lon}=p.coords;const [states,rows]=await postal();let best=null,min=Infinity;
+ async function locate(){if(!navigator.geolocation)throw Error('Location unavailable');const p=await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:10000}));const {latitude:lat,longitude:lon}=p.coords;return {area:await postalArea(lat,lon),position:[lat,lon]};}
+ async function postalArea(lat,lon){const [states,rows]=await postal();let best=null,min=Infinity;
   for(const row of rows){if(Math.abs(row[4]-lat)>1||Math.abs(row[5]-lon)>1)continue;const d=km(lat,lon,row[4],row[5]);if(d<min){min=d;best=row}}
-  if(!best||min>50)throw Error('No nearby Indian postal locality found');return {area:pick(best,states),position:[lat,lon]};
+  if(!best||min>50)throw Error('No nearby Indian postal locality found');return pick(best,states);
  }
  const types=['Police stations','RTO offices','Places of worship','Government offices','Courts','Passport offices','Water offices','Bus stops','Metro stations','Public toilets','Parks','Drinking water','Hospitals','Post offices','Markets','Monuments','Museums','Libraries','Food & visits'];
  async function nearby(type){const c=center();if(!c)throw Error();const res=await fetch('/api/nearby?'+new URLSearchParams({lat:c[0].toFixed(2),lon:c[1].toFixed(2),kind:type}));if(!res.ok)throw Error();const data=await res.json();data.items.sort((a,b)=>km(...c,a[2],a[3])-km(...c,b[2],b[3]));return data}
  function center(){return position||(area?[area.lat,area.lon]:null)}
  function setArea(a,p=null){area=a;position=p;save('area',a);save('visited',true);emit('region')}
  function language(l){if(!Object.hasOwn(languages,l))return;lang=l;save('language',l);emit('language')}
- return {get area(){return area},get lang(){return lang},languages,types,read,save,search,locate,setArea,language,center,km,nearby,suggest:a=>regional[a?.state]||'hi'};
+ return {get gpsPosition(){return position},get area(){return area},get lang(){return lang},languages,types,read,save,search,locate,postalArea,setArea,language,center,km,nearby,suggest:a=>regional[a?.state]||'hi'};
 })();

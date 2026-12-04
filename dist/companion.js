@@ -27,8 +27,43 @@
  id('all-india').onclick=()=>choose(null);
  id('area-search').onsubmit=async e=>{e.preventDefault();const n=++seq,choices=id('area-choices');choices.replaceChildren();id('area-status').textContent='Searching postal localities…';try{const results=await c.search(id('area-query').value);if(n!==seq||!region.open)return;id('area-status').textContent=results.length?'Select your locality.':'No matching locality. Try a nearby post office or PIN.';for(const a of results)choices.append(button([a.town,a.district,a.state,a.pin].join(' · '),()=>choose(a)))}catch{if(n===seq)id('area-status').textContent='Postal lookup unavailable. Try again or browse all India.'}};
  region.onclose=()=>{seq++;c.save('visited',true)};
- function map(){const f=id('location-map');if(!f)return;const pt=c.center()||[28.63,77.22], [y,x]=pt;const url=new URL('https://www.openstreetmap.org/export/embed.html');url.searchParams.set('bbox',[x-.055,y-.035,x+.055,y+.035].join(','));url.searchParams.set('layer','mapnik');if(f.src!==url.href)f.src=url.href;id('map-place').textContent=c.area?'Map of '+c.area.town:'Map of central Delhi';}
- labels();map();window.addEventListener('hashchange',()=>setTimeout(map));window.addEventListener('civora:region',()=>{labels();map()});window.addEventListener('civora:language',labels);
+ let watch=null,lastPosition=null,gpsMessage='',syncingRegion=false,lookupPoint=null,watchGeneration=0;
+ function stopWatching(){watchGeneration++;lookupPoint=null;if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null}
+ function map(){
+  const frame=id('location-map');if(!frame){stopWatching();lastPosition=null;return}
+  const gps=lastPosition||c.gpsPosition,point=gps||c.center();
+  id('map-place').textContent=gps?'Your current location':c.area?'Map of '+c.area.town:'Choose your neighborhood';
+  id('map-detail').textContent=gps?'The marker shows the latest position reported by your device.':c.area?'The marker shows the approximate centre of your selected postal area.':'Use your device location or choose a PIN code to see the local street map.';
+  id('map-gps').textContent=watch===null?'Use my location':'Stop following my location';
+  id('map-feedback').textContent=gpsMessage;
+  frame.hidden=!point;
+  if(!point){frame.removeAttribute('src');return}
+  const [y,x]=point.map(n=>Number(n.toFixed(4)));
+  const url=new URL('https://www.openstreetmap.org/export/embed.html');
+  url.search=new URLSearchParams({bbox:[x-.015,y-.010,x+.015,y+.010].join(','),layer:'mapnik',marker:y+','+x});
+  if(frame.src!==url.href)frame.src=url.href;
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#map-area')){c.openRegion();return}
+  if(!e.target.closest('#map-gps'))return;
+  if(watch!==null){stopWatching();gpsMessage='Location updates paused.';map();return}
+  if(!navigator.geolocation){gpsMessage='Location unavailable. Choose an area by PIN or locality.';map();return}
+  gpsMessage='Locating your device…';
+  watch=navigator.geolocation.watchPosition(p=>{lastPosition=[p.coords.latitude,p.coords.longitude];gpsMessage='';map();
+    const pt=lastPosition,version=watchGeneration;
+    if(!lookupPoint||c.km(...lookupPoint,...pt)>1){
+      lookupPoint=pt;c.postalArea(...pt).then(area=>{
+        if(version!==watchGeneration||lookupPoint!==pt)return;
+        syncingRegion=true;try{c.setArea(area,lastPosition)}finally{syncingRegion=false}
+      }).catch(()=>{if(version===watchGeneration&&lookupPoint===pt)lookupPoint=null});
+    }
+  },error=>{
+    if(error.code===1)stopWatching();
+    gpsMessage=error.code===1?'Location access denied. Choose an area by PIN or locality.':'Waiting for a location update. You can also choose an area by PIN or locality.';map();
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+  map();
+ });
+ labels();map();window.addEventListener('hashchange',()=>setTimeout(map));window.addEventListener('civora:region',()=>{if(!syncingRegion){stopWatching();lastPosition=null;gpsMessage=''}labels();map()});window.addEventListener('civora:language',labels);
  const launch=button('',()=>chat.showModal());launch.className='c-launch';launch.setAttribute('aria-label','Ask Mitra');const img=node('img');img.src='mitra.svg';img.alt='';launch.append(img,node('span','Ask Mitra'));document.body.append(launch);
  const chat=dialog('Ask Mitra','c-chat');
  const explanation=node('p','Ask about a service, a notice or a nearby place. Results link to their sources.');const log=node('div');log.className='c-chat-log';log.setAttribute('aria-live','polite');log.setAttribute('translate','no');

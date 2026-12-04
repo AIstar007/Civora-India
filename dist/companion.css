@@ -36,3 +36,11 @@ html:not(:lang(en)) .c-dialog button {line-height: 1.55}
   html:not(:lang(en)) .hero .service-print {width: 100%;max-height: 8rem}
   html:not(:lang(en)) .c-dialog header {gap: .5rem}
 }
+
+.directory-options{display:grid;justify-items:end;gap:9px;max-width:100%}
+.directory-options .filters{justify-content:flex-end}
+.view-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid #87998d;border-radius:24px;background:#fffdf5}
+.view-switch button{border:0;border-radius:20px;background:transparent;color:#254432;margin:0;padding:6px 15px;min-height:36px;font:650 .95rem/1.45 system-ui}
+.view-switch button[aria-pressed=true]{background:#214838;color:white}
+#directory .grid[hidden],#service-illustration[hidden],#location-map[hidden]{display:none}
+#map-feedback:empty{display:none}
