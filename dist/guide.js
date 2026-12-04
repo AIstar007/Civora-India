@@ -110,7 +110,20 @@ async function nearby(token){
   if(area.state==='Delhi')$('controls').append(link('Delhi Metro station access guide','index.html#lift'));
   type.onchange=draw;draw();
 }
-const views={nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+async function exams(token){
+  const [rows,portals]=await Promise.all([dataset('exams.json'),dataset('state-portals.json')]);
+  if(token!==generation)return;
+  const scope=select('Include national exams and',['All regions',...Object.keys(portals).sort()],Civora.area?.state||'All regions');
+  const category=select('Exam type',['All types',...new Set(rows.map(r=>r[1]))],'All types');
+  const q=search('Exam or authority','e.g. NEET, SSC, Class XII');
+  function draw(){
+    const filtered=rows.filter(r=>(scope.value==='All regions'||r[0]==='India'||r[0]===scope.value)&&(category.value==='All types'||category.value===r[1])&&matches(r.slice(0,4),q.value));
+    filtered.sort((a,b)=>Number(b[0]===scope.value)-Number(a[0]===scope.value));
+    listing(filtered,r=>card(r[0]+' · '+r[1],r[2],r[3],[link('Open exam authority',r[4])]),'No matching exam source. Try another exam type, region or abbreviation.');
+  }
+  scope.onchange=category.onchange=q.oninput=draw;draw();
+}
+const views={exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
