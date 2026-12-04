@@ -19,7 +19,7 @@ function directoryTools() {
   const filters = Object.keys(topics).map(topic =>
     '<button type="button" data-topic="'+topic+'" aria-pressed="'+(topic===selectedTopic)+'">'+topic+'</button>'
   ).join('');
-  return '<div class="directory-tools"><label class="searchbox">Find a service<input id="find-service" type="search" placeholder="Try water or scholarship"></label><div class="directory-options"><div class="view-switch" role="group" aria-label="Directory view"><button data-view="text">Text</button><button data-view="visual">Visual</button></div><div class="filters" role="group" aria-label="Filter services">'+filters+'</div></div></div><p class="match-count" role="status"></p>';
+  return '<div class="directory-tools"><label class="searchbox">Find a service<input id="find-service" type="search" placeholder="Try water or scholarship"></label><div class="directory-options"><button type="button" class="view-switch" role="switch" aria-label="Illustrated service view" title="Switch between list and illustrated view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></svg></button><div class="filters" role="group" aria-label="Filter services">'+filters+'</div></div></div><p class="match-count" role="status"></p>';
 }
 
 function refreshDirectory() {
@@ -33,7 +33,7 @@ function refreshDirectory() {
   document.querySelectorAll('[data-topic]').forEach(button => {
     button.setAttribute('aria-pressed',String(button.dataset.topic===selectedTopic));
   });
-  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.view==='visual')===visualMode)));
+  document.querySelector('.view-switch').setAttribute('aria-checked',String(visualMode));
   document.querySelector('#directory .grid').hidden=visualMode;
   const illustration=document.getElementById('service-illustration');
   illustration.hidden=!visualMode||!matches.length;
@@ -57,9 +57,9 @@ function ticket() {
 }
 function neighborhood() {
   const pins = stops.map(([name,x,y],i) => !serviceMatches(services[i])?'':
-    '<button type="button" class="stop" style="left:'+x+'%;top:'+y+'%" data-stop="'+i+'" aria-label="'+name+'" aria-pressed="'+(i===visualStop)+'">'+services[i][1]+'</button>'
+    '<a href="#'+services[i][0]+'" class="stop" style="left:'+x+'%;top:'+y+'%" data-stop="'+i+'" aria-label="'+name+' · '+services[i][3]+'" title="'+services[i][3]+'" data-preview="'+(i===visualStop)+'">'+services[i][1]+'</a>'
   ).join('');
-  return '<section class="atlas"><div class="atlas-title"><h2>Service illustration</h2></div><div class="atlas-body"><div class="district landscape'+(evening?' evening':'')+'"><img src="district.webp" alt="Illustrated town with a college, market, park and civic buildings"><button class="scene-toggle" aria-label="Evening colors" aria-pressed="'+evening+'">☾ Evening</button>'+pins+'<i class="traveler" aria-hidden="true" style="left:'+stops[visualStop][1]+'%;top:'+stops[visualStop][2]+'%"></i></div><aside class="stop-panel"><div class="ticket" aria-live="polite">'+ticket()+'</div><div class="stepper"><button data-step="-1" aria-label="Previous stop">←</button><span>Explore stops</span><button data-step="1" aria-label="Next stop">→</button></div></aside></div><p class="map-help">Choose a place on this service illustration to explore its service.</p></section>';
+  return '<section class="atlas"><div class="atlas-title"><h2>Service illustration</h2></div><div class="atlas-body"><div class="district landscape'+(evening?' evening':'')+'"><img src="district.webp" alt="Illustrated town with a college, market, park and civic buildings"><button class="scene-toggle" aria-label="Evening colors" aria-pressed="'+evening+'">☾ Evening</button>'+pins+'<i class="traveler" aria-hidden="true" style="left:'+stops[visualStop][1]+'%;top:'+stops[visualStop][2]+'%"></i></div><aside class="stop-panel"><div class="ticket" aria-live="polite">'+ticket()+'</div><div class="stepper"><button data-step="-1" aria-label="Previous stop">←</button><span>Explore stops</span><button data-step="1" aria-label="Next stop">→</button></div></aside></div><p class="map-help">Select a pin to open its service. Use the arrows to preview stops.</p></section>';
 }
 function selectStop(index) {
   visualStop=(index+stops.length)%stops.length;
@@ -67,7 +67,7 @@ function selectStop(index) {
   const dot=document.querySelector('.traveler');
   dot.style.left=x+'%';
   dot.style.top=y+'%';
-  document.querySelectorAll('[data-stop]').forEach(pin=>pin.setAttribute('aria-pressed',String(Number(pin.dataset.stop)===visualStop)));
+  document.querySelectorAll('[data-stop]').forEach(pin=>pin.setAttribute('data-preview',String(Number(pin.dataset.stop)===visualStop)));
   const panel=document.querySelector('.ticket');
   panel.innerHTML=ticket();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && panel.animate) {
@@ -75,15 +75,13 @@ function selectStop(index) {
   }
 }
 document.addEventListener('click',event=>{
-  const pin=event.target.closest('[data-stop]');
   const step=event.target.closest('[data-step]');
-  if(pin) selectStop(Number(pin.dataset.stop));
   if(step){
     const available=services.map((_,i)=>i).filter(i=>serviceMatches(services[i]));
     selectStop(available[(available.indexOf(visualStop)+Number(step.dataset.step)+available.length)%available.length]);
   }
-  const view=event.target.closest('[data-view]');
-  if(view){visualMode=view.dataset.view==='visual';refreshDirectory()}
+  const view=event.target.closest('.view-switch');
+  if(view){visualMode=!visualMode;refreshDirectory()}
 });
 document.addEventListener('input', event => {
   if (event.target.id==='find-service') {
