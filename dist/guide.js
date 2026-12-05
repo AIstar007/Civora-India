@@ -8,7 +8,17 @@ function dataset(file){
   return memo.get(file);
 }
 function control(title,input){
-  const label=el('label',title);label.append(input);$('controls').append(label);return input;
+  const label=el('label',title);label.append(input);
+  if(input.tagName==='SELECT'){
+    // Native pickers retain keyboard and touch handling. Show their full selection on small screens.
+    label.classList.add('guide-picker');
+    const selection=el('span');selection.className='guide-selection';selection.setAttribute('aria-hidden','true');selection.setAttribute('translate','no');
+    const sync=()=>{selection.textContent=input.selectedOptions[0]?.textContent||''};
+    label.append(selection);input.addEventListener('change',sync);
+    new MutationObserver(sync).observe(input,{subtree:true,childList:true,characterData:true});
+    sync();
+  }
+  $('controls').append(label);return input;
 }
 function select(title,options,selected){
   const s=el('select');for(const v of options)s.add(new Option(v,v));s.value=selected;return control(title,s);
