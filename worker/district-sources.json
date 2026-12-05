@@ -1,0 +1,107 @@
+{
+  "district-arunachal-pradesh": {
+    "region": "Arunachal Pradesh",
+    "label": "Papum Pare · Notification",
+    "url": "https://papumpare.nic.in/document-category/notification/"
+  },
+  "district-assam": {
+    "region": "Assam",
+    "label": "Kamrup Metropolitan district judiciary · Notifications",
+    "url": "https://kamrupmetro.dcourts.gov.in/document-category/notification/"
+  },
+  "district-bihar": {
+    "region": "Bihar",
+    "label": "Patna · Public Notice",
+    "url": "https://patna.nic.in/notice_category/public-notice/"
+  },
+  "district-chhattisgarh": {
+    "region": "Chhattisgarh",
+    "label": "Durg · Announcements",
+    "url": "https://durg.gov.in/en/notice_category/announcements/"
+  },
+  "district-delhi": {
+    "region": "Delhi",
+    "label": "East Delhi · Notification",
+    "url": "https://dmeast.delhi.gov.in/document-category/notification/"
+  },
+  "district-goa": {
+    "region": "Goa",
+    "label": "North Goa · Notification",
+    "url": "https://northgoa.gov.in/document-category/notification/"
+  },
+  "district-gujarat": {
+    "region": "Gujarat",
+    "label": "Ahmedabad · Announcements",
+    "url": "https://ahmedabad.nic.in/notice_category/announcements-en/"
+  },
+  "district-himachal-pradesh": {
+    "region": "Himachal Pradesh",
+    "label": "Kangra · Announcements",
+    "url": "https://hpkangra.nic.in/notice_category/announcements/"
+  },
+  "district-jammu-kashmir": {
+    "region": "Jammu & Kashmir",
+    "label": "Srinagar · Announcements",
+    "url": "https://srinagar.nic.in/notice_category/announcements/"
+  },
+  "district-jharkhand": {
+    "region": "Jharkhand",
+    "label": "Ranchi · Announcements",
+    "url": "https://ranchi.nic.in/notice_category/announcements/"
+  },
+  "district-ladakh": {
+    "region": "Ladakh",
+    "label": "Leh · Announcements",
+    "url": "https://leh.nic.in/notice_category/announcements/"
+  },
+  "district-lakshadweep": {
+    "region": "Lakshadweep",
+    "label": "Lakshadweep · Gazatte Notifications",
+    "url": "https://lakshadweep.gov.in/document-category/gazatte-notifications/"
+  },
+  "district-madhya-pradesh": {
+    "region": "Madhya Pradesh",
+    "label": "Indore · Announcements",
+    "url": "https://indore.nic.in/en/notice_category/announcements/"
+  },
+  "district-maharashtra": {
+    "region": "Maharashtra",
+    "label": "Pune · Announcements",
+    "url": "https://pune.gov.in/en/notice_category/announcements/"
+  },
+  "district-meghalaya": {
+    "region": "Meghalaya",
+    "label": "East Khasi Hills · Announcements",
+    "url": "https://eastkhasihills.gov.in/notice_category/announcements/"
+  },
+  "district-sikkim": {
+    "region": "Sikkim",
+    "label": "Gangtok · Announcements",
+    "url": "https://gangtokdistrict.nic.in/notice_category/announcements/"
+  },
+  "district-telangana": {
+    "region": "Telangana",
+    "label": "Hyderabad · Announcements",
+    "url": "https://hyderabad.telangana.gov.in/notice_category/announcements/"
+  },
+  "district-tripura": {
+    "region": "Tripura",
+    "label": "West Tripura · Announcements",
+    "url": "https://westtripura.nic.in/notice_category/announcements/"
+  },
+  "district-uttar-pradesh": {
+    "region": "Uttar Pradesh",
+    "label": "Lucknow · Announcements",
+    "url": "https://lucknow.nic.in/notice_category/announcements/"
+  },
+  "district-uttarakhand": {
+    "region": "Uttarakhand",
+    "label": "Dehradun · Notification",
+    "url": "https://dehradun.nic.in/document-category/notification/"
+  },
+  "district-west-bengal": {
+    "region": "West Bengal",
+    "label": "Howrah · Announcements",
+    "url": "https://howrah.gov.in/notice_category/announcements/"
+  }
+}

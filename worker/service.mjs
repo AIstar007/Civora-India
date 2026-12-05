@@ -1,3 +1,4 @@
+import {bankWindows} from './exam-windows.mjs';
 import {nearbyResponse} from './nearby.mjs';
 import {boardSources,boardResponse} from './bulletins.mjs';
 import {catalogResponse} from './catalog.mjs';
@@ -40,6 +41,7 @@ export default {async fetch(request,env,ctx){
     return new Response(null,{status:405});
   }
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
+  if(url.pathname==='/api/exam-windows'){try{return Response.json(await bankWindows(),{headers:{'Cache-Control':'public,max-age=900'}})}catch{return Response.json({error:'Publisher unavailable'},{status:503})}}
   if(url.pathname==='/api/nearby')return nearbyResponse(url,ctx);
   const boardKey=url.pathname.startsWith('/api/board/')?url.pathname.slice(11):'';
   const board=Object.hasOwn(boardSources,boardKey);

@@ -71,19 +71,24 @@ async function notices(token){
   const region=select('Jurisdiction',['India',...Object.keys(portals).sort()],selected),source=control('Publisher',el('select')),publisherLink=link('Publisher archive ↗','#');$('controls').append(publisherLink);
   let request=0;
   function sources(){
-    const state=region.value,regional=state!=='Delhi'&&state!=='India';
-    source.replaceChildren();source.parentElement.hidden=publisherLink.hidden=regional;
-    if(regional){
-      request++;
-      const links=archives[state]||[];
-      $('status').textContent=links.length?'Official archives · Read current postings at the publisher.':'Check the regional government portal for department announcements.';
-      $('results').replaceChildren(...links.map(([label,url])=>card(state,label,'',[link('Read publications',url)])),card(state,state+' government','Browse departments and public information.',[link('Open government portal','https://'+portals[state]+'/')]));
+    const state=region.value;
+    const feeds=Object.entries(snapshot).filter(([k,v])=>(v.region||(k==='india'?'India':'Delhi'))===state);
+    source.replaceChildren();source.parentElement.hidden=publisherLink.hidden=!feeds.length;
+    document.getElementById('regional-archives')?.remove();
+    if(archives[state]?.length){
+      const panel=el('details');panel.id='regional-archives';panel.append(el('summary',state+' official archives'));
+      for(const [label,url] of archives[state]){const line=el('p');line.append(link(label,url));panel.append(line)}
+      $('controls').append(panel);
+    }
+    if(!feeds.length){
+      request++;$('status').textContent='Read current postings at the official publisher. This region has directory coverage.';
+      $('results').replaceChildren(...(archives[state]||[]).map(([label,url])=>card(state,label,'',[link('Read publications',url)])),card(state,state+' government','Browse regional departments.',[link('Open government portal','https://'+portals[state]+'/')]));
       return;
     }
-    for(const [k,v] of Object.entries(snapshot))if((region.value==='India')===(k==='india'))source.add(new Option(v.publisher,k));draw();}
+    for(const [key,board] of feeds)source.add(new Option(board.publisher,key));draw();}
   async function draw(){
     const id=++request,key=source.value,copy=snapshot[key];publisherLink.href=copy.source;
-    function display(board,mode){$('results').replaceChildren(...board.items.map(r=>card(r.date||board.publisher,r.title,'',[link('Read original ↗',r.url)])));
+    function display(board,mode){$('results').replaceChildren(...board.items.map(r=>card(r.date||board.publisher,r.title,r.description||'',[link(r.url===board.source?'Read publisher listing':'Read original ↗',r.url)])));
       $('status').textContent=mode+' · Retrieved '+new Date(board.checkedAt).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST · '+board.items.length+' notices';}
     display(copy,'Saved edition · checking publisher');
     try{const res=await fetch('/api/board/'+key);if(!res.ok)throw Error();const fresh=await res.json();if(id===request&&token===generation)display(fresh,'Publisher feed')}
@@ -124,17 +129,32 @@ async function nearby(token){
   type.onchange=draw;draw();
 }
 async function exams(token){
-  const [rows,portals]=await Promise.all([dataset('exams.json'),dataset('state-portals.json')]);
+  const [rows,portals,saved]=await Promise.all([dataset('exams.json'),dataset('state-portals.json'),dataset('exam-windows.json')]);
   if(token!==generation)return;
+  const view=select('Browse',['Application windows','Exam authorities'],'Application windows');
+  let windows=saved.items;
   const scope=select('Include national exams and',['All regions',...Object.keys(portals).sort()],Civora.area?.state||'All regions');
   const category=select('Exam type',['All types',...new Set(rows.map(r=>r[1]))],'All types');
   const q=search('Exam or authority','e.g. NEET, SSC, Class XII');
   function draw(){
+    if(view.value==='Application windows'){
+      const today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+      const found=windows.filter(w=>(category.value==='All types'||category.value===w.category)&&matches([w.title,w.phase,w.category,'India'],q.value));
+      const phase=w=>w.end<today?'Published window ended':w.start>today?'Upcoming window':'Within published dates';
+      found.sort((a,b)=>Number(a.end<today)-Number(b.end<today)||a.end.localeCompare(b.end));
+      listing(found,w=>card('India · '+phase(w),w.title,w.phase+' · '+w.start+' to '+w.end+' · Source checked '+new Date(w.checkedAt).toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata'}),[link('Check official dates',w.url)]),'No dated window matches. Browse exam authorities for other national and regional notices.');
+      scope.parentElement.hidden=true;return;
+    }
+    scope.parentElement.hidden=false;
     const filtered=rows.filter(r=>(scope.value==='All regions'||r[0]==='India'||r[0]===scope.value)&&(category.value==='All types'||category.value===r[1])&&matches(r.slice(0,4),q.value));
     filtered.sort((a,b)=>Number(b[0]===scope.value)-Number(a[0]===scope.value));
     listing(filtered,r=>card(r[0]+' · '+r[1],r[2],r[3],[link('Open exam authority',r[4])]),'No matching exam source. Try another exam type, region or abbreviation.');
   }
-  scope.onchange=category.onchange=q.oninput=draw;draw();
+  view.onchange=scope.onchange=category.onchange=q.oninput=draw;draw();
+  try{const res=await fetch('/api/exam-windows');if(!res.ok)return;const fresh=await res.json();
+    if(token!==generation||!fresh.items?.length)return;
+    const urls=new Set(fresh.items.map(w=>w.url));windows=[...fresh.items,...saved.items.filter(w=>!urls.has(w.url))];draw();
+  }catch{}
 }
 async function overseas(token){
   const entries=await dataset('overseas.json');if(token!==generation)return;
@@ -143,7 +163,7 @@ async function overseas(token){
   function draw(){listing(entries.filter(r=>(audience.value==='Everyone'||r[3]==='All audiences'||r[3]===audience.value)&&matches([r[0],r[1],r[3],r[4],['Indian citizens abroad','State diaspora services','All audiences'].includes(r[3])?'NRI non-resident Indian':''],q.value)),r=>card(r[4]+' · '+r[3],r[0],r[1],[link('Open official guidance',r[2])]),'No matching overseas service. Try another audience or search term.')}
   audience.onchange=q.oninput=draw;draw();
 }
-const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Find post offices for your PIN and within 6 km, or choose another place type to search local map records. Distances are straight-line estimates.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Check published registration windows or browse national and regional exam authorities. Dates are shown in Indian time. Confirm extensions, closing times and eligibility in the official notice.',exams],nearby:['Places near you','Find post offices for your PIN and within 6 km, or choose another place type to search local map records. Distances are straight-line estimates.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}

@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "title": "PSB · Lateral Recruitment of Specialist Officers",
+      "url": "https://ibpsreg.ibps.in/psbltoct26/",
+      "start": "2026-12-01",
+      "end": "2026-12-15",
+      "category": "Banking recruitment",
+      "phase": "Registration",
+      "checkedAt": "2026-12-05T11:57:24.766Z"
+    },
+    {
+      "title": "SBI · Recruitment of SCO (Rajbhasha Adhikari (JMGS-I))",
+      "url": "https://ibpsreg.ibps.in/sbirajmoct26/",
+      "start": "2026-11-30",
+      "end": "2026-12-20",
+      "category": "Banking recruitment",
+      "phase": "Registration",
+      "checkedAt": "2026-12-05T11:57:24.766Z"
+    },
+    {
+      "title": "IEB · Direct Recruitment Drive for Management Trainees and Managers",
+      "url": "https://ibpsreg.ibps.in/iebmtmnov26/",
+      "start": "2026-11-27",
+      "end": "2026-12-11",
+      "category": "Banking recruitment",
+      "phase": "Registration",
+      "checkedAt": "2026-12-05T11:57:24.766Z"
+    },
+    {
+      "title": "JEE (Main) 2027 · Session 1",
+      "category": "Entrance exams",
+      "phase": "Registration",
+      "start": "2026-10-24",
+      "end": "2026-11-22",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+      "checkedAt": "2026-12-05T11:57:24.766Z"
+    },
+    {
+      "title": "JEE (Main) 2027 · Session 1",
+      "category": "Entrance exams",
+      "phase": "Late registration",
+      "start": "2026-11-23",
+      "end": "2026-11-26",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/20261024390682350.pdf",
+      "checkedAt": "2026-12-05T11:57:24.766Z"
+    }
+  ],
+  "checkedAt": "2026-12-05T11:57:24.766Z"
+}
