@@ -158,21 +158,30 @@
     "Water",
     "Delhi Jal Board",
     "Find water connections, billing services and complaint contacts.",
-    "https://delhijalboard.delhi.gov.in/"
+    "https://delhijalboard.delhi.gov.in/",
+    {
+      "locality": "Delhi Jal Board service area"
+    }
   ],
   [
     "Delhi",
     "Municipal services",
     "Municipal Corporation of Delhi",
     "Find civic services including property tax, licences and civil registration in MCD areas.",
-    "https://mcdonline.nic.in/"
+    "https://mcdonline.nic.in/",
+    {
+      "locality": "MCD jurisdiction"
+    }
   ],
   [
     "Delhi",
     "Municipal services",
     "New Delhi Municipal Council",
     "Find services for properties and residents within NDMC jurisdiction.",
-    "https://www.ndmc.gov.in/"
+    "https://www.ndmc.gov.in/",
+    {
+      "locality": "NDMC jurisdiction"
+    }
   ],
   [
     "Delhi",
@@ -242,7 +251,10 @@
     "District administration",
     "East Delhi district office",
     "Find the district magistrate’s contact details and district services.",
-    "https://dmeast.delhi.gov.in/contact-us/"
+    "https://dmeast.delhi.gov.in/contact-us/",
+    {
+      "locality": "East Delhi"
+    }
   ],
   [
     "Karnataka",
@@ -418,7 +430,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -430,7 +443,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -442,7 +456,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -454,7 +469,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -466,7 +482,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -478,7 +495,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "South Andaman"
     }
   ],
   [
@@ -519,7 +537,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -531,7 +550,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -543,7 +563,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -555,7 +576,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -567,7 +589,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -579,7 +602,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Krishna"
     }
   ],
   [
@@ -620,7 +644,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -632,7 +657,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -644,7 +670,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -656,7 +683,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -668,7 +696,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -680,7 +709,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Papum Pare"
     }
   ],
   [
@@ -762,7 +792,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Patna"
     }
   ],
   [
@@ -774,7 +805,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Patna"
     }
   ],
   [
@@ -868,7 +900,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Open official service",
-      "actions": []
+      "actions": [],
+      "locality": "Durg"
     }
   ],
   [
@@ -909,7 +942,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dadra and Nagar Haveli"
     }
   ],
   [
@@ -921,7 +955,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dadra and Nagar Haveli"
     }
   ],
   [
@@ -962,7 +997,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -974,7 +1010,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -986,7 +1023,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -998,7 +1036,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -1010,7 +1049,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -1022,7 +1062,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Delhi"
     }
   ],
   [
@@ -1075,7 +1116,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1087,7 +1129,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1099,7 +1142,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1111,7 +1155,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1123,7 +1168,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1135,7 +1181,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "North Goa"
     }
   ],
   [
@@ -1176,7 +1223,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1188,7 +1236,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1200,7 +1249,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1212,7 +1262,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1224,7 +1275,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1236,7 +1288,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ahmedabad"
     }
   ],
   [
@@ -1277,7 +1330,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1289,7 +1343,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1301,7 +1356,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1313,7 +1369,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1325,7 +1382,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1337,7 +1395,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gurugram"
     }
   ],
   [
@@ -1378,7 +1437,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Shimla"
     }
   ],
   [
@@ -1390,7 +1450,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Shimla"
     }
   ],
   [
@@ -1443,7 +1504,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1455,7 +1517,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1467,7 +1530,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1479,7 +1543,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1491,7 +1556,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1503,7 +1569,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Jammu"
     }
   ],
   [
@@ -1556,7 +1623,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1568,7 +1636,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1580,7 +1649,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1592,7 +1662,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1604,7 +1675,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1616,7 +1688,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ranchi"
     }
   ],
   [
@@ -1657,7 +1730,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1669,7 +1743,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1681,7 +1756,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1693,7 +1769,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1705,7 +1782,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1717,7 +1795,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bengaluru Urban"
     }
   ],
   [
@@ -1758,7 +1837,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1770,7 +1850,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1782,7 +1863,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1794,7 +1876,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1806,7 +1889,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1818,7 +1902,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Thiruvananthapuram"
     }
   ],
   [
@@ -1859,7 +1944,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1871,7 +1957,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1883,7 +1970,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1895,7 +1983,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1907,7 +1996,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1919,7 +2009,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Leh"
     }
   ],
   [
@@ -1972,7 +2063,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -1984,7 +2076,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -1996,7 +2089,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -2008,7 +2102,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -2020,7 +2115,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -2032,7 +2128,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lakshadweep"
     }
   ],
   [
@@ -2085,7 +2182,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2097,7 +2195,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2109,7 +2208,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2121,7 +2221,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2133,7 +2234,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2145,7 +2247,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Bhopal"
     }
   ],
   [
@@ -2198,7 +2301,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2210,7 +2314,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2222,7 +2327,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2234,7 +2340,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2246,7 +2353,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2258,7 +2366,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Pune"
     }
   ],
   [
@@ -2299,7 +2408,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2311,7 +2421,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2323,7 +2434,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2335,7 +2447,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2347,7 +2460,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2359,7 +2473,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Imphal West"
     }
   ],
   [
@@ -2400,7 +2515,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2412,7 +2528,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2424,7 +2541,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2436,7 +2554,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2448,7 +2567,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2460,7 +2580,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "East Khasi Hills"
     }
   ],
   [
@@ -2501,7 +2622,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Aizawl"
     }
   ],
   [
@@ -2513,7 +2635,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Aizawl"
     }
   ],
   [
@@ -2525,7 +2648,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Aizawl"
     }
   ],
   [
@@ -2537,7 +2661,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Aizawl"
     }
   ],
   [
@@ -2549,7 +2674,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Aizawl"
     }
   ],
   [
@@ -2590,7 +2716,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2602,7 +2729,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2614,7 +2742,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2626,7 +2755,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2638,7 +2768,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2650,7 +2781,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Kohima"
     }
   ],
   [
@@ -2744,7 +2876,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2756,7 +2889,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2768,7 +2902,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2780,7 +2915,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2792,7 +2928,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2804,7 +2941,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Puducherry"
     }
   ],
   [
@@ -2857,7 +2995,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -2869,7 +3008,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -2881,7 +3021,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -2893,7 +3034,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -2905,7 +3047,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -2917,7 +3060,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Ludhiana"
     }
   ],
   [
@@ -3011,7 +3155,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3023,7 +3168,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3035,7 +3181,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3047,7 +3194,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3059,7 +3207,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3071,7 +3220,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Gangtok"
     }
   ],
   [
@@ -3124,7 +3274,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3136,7 +3287,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3148,7 +3300,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3160,7 +3313,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3172,7 +3326,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3184,7 +3339,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Chennai"
     }
   ],
   [
@@ -3237,7 +3393,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3249,7 +3406,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3261,7 +3419,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3273,7 +3432,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3285,7 +3445,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3297,7 +3458,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Hyderabad"
     }
   ],
   [
@@ -3350,7 +3512,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3362,7 +3525,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3374,7 +3538,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3386,7 +3551,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3398,7 +3564,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3410,7 +3577,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "West Tripura"
     }
   ],
   [
@@ -3451,7 +3619,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lucknow"
     }
   ],
   [
@@ -3463,7 +3632,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lucknow"
     }
   ],
   [
@@ -3475,7 +3645,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lucknow"
     }
   ],
   [
@@ -3487,7 +3658,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lucknow"
     }
   ],
   [
@@ -3499,7 +3671,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Lucknow"
     }
   ],
   [
@@ -3552,7 +3725,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3564,7 +3738,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3576,7 +3751,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3588,7 +3764,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3600,7 +3777,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3612,7 +3790,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Dehradun"
     }
   ],
   [
@@ -3653,7 +3832,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ],
   [
@@ -3665,7 +3845,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ],
   [
@@ -3677,7 +3858,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ],
   [
@@ -3689,7 +3871,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ],
   [
@@ -3701,7 +3884,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ],
   [
@@ -3713,7 +3897,8 @@
     {
       "checked": "4 Dec 2026",
       "label": "Read district guide",
-      "actions": []
+      "actions": [],
+      "locality": "Howrah"
     }
   ]
 ]

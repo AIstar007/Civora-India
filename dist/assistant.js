@@ -21,7 +21,12 @@
   const near=Object.entries(hints).map(([k,h])=>[k,rank(q,k+' '+h)]).sort((a,b)=>b[1]-a[1])[0];
   const nearby=/near|nearest|local|where|visit|around|station|toilet|temple|mosque|church|rto|office|museum|park/i.test(q);
   let text,links=[];
-  if(/\b(exams?|examinations?|recruitment|upsc|ssc|jee|neet|cuet|ctet|ibps|rrb|clat|nios|cbse|nda|chsl|tnpsc|bpsc|mpsc|psc)\b/i.test(q)&&!/scholarship/i.test(q)){
+  if(/\b(nris?|oci|diaspora|overseas|abroad|consular|consulate|embassy|apostille|emigrate|norka)\b/i.test(q)){
+   const rows=await data('overseas.json');
+   const sorted=rows.map(r=>({r,score:rank(q,r[0])*2+rank(q,[r[1],r[3],r[4]].join(' '))})).sort((a,b)=>b.score-a.score);
+   text='Overseas services depend on citizenship, residence and consular jurisdiction. Check the responsible authority’s instructions.';
+   links=sorted.filter(x=>x.score>0).slice(0,4).map(x=>[x.r[0],x.r[2]]);links.push(['Browse overseas and NRI services','guide.html#overseas']);
+  }else if(/\b(exams?|examinations?|recruitment|upsc|ssc|jee|neet|cuet|ctet|ibps|rrb|clat|nios|cbse|nda|chsl|tnpsc|bpsc|mpsc|psc)\b/i.test(q)&&!/scholarship/i.test(q)){
    const [exams,portals]=await Promise.all([data('exams.json'),data('state-portals.json')]);
    const state=regionFor(q,portals),results=exams.filter(r=>!state||r[0]==='India'||r[0]===state)
     .map(r=>({r,score:rank(q,r.slice(0,4).join(' '))+rank(q,r[2])+(state===r[0]?2:0)}))

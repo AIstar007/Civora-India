@@ -54,12 +54,13 @@ async function places(token){
   type.onchange=q.oninput=draw;draw();
 }
 async function online(token){
-  const [base,portals]=await Promise.all([dataset('online-services.json'),dataset('state-portals.json')]);if(token!==generation)return;
+  const [base,portals,overseasEntries]=await Promise.all([dataset('online-services.json'),dataset('state-portals.json'),dataset('overseas.json')]);if(token!==generation)return;
   const state=Civora.area?.state;
-  const data=[...base,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
-  if(state)data.sort((a,b)=>Number(b[0]===state)-Number(a[0]===state));
+  const diaspora=overseasEntries.filter(r=>r[3]==='State diaspora services').map(r=>[r[4],'NRI & diaspora',r[0],r[1],r[2]]);
+  const data=[...base,...diaspora,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
+
   const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],Object.hasOwn(portals,new URLSearchParams(location.search).get('state'))?new URLSearchParams(location.search).get('state'):(state||'All')),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
-  function draw(){listing(data.filter(r=>(region.value==='All'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card(r[0]+' · '+r[1],r[2],r[3]+' · '+(r[5]?'Links reviewed '+r[5].checked:'Directory edition · December 2026'),[link(r[5]?.label||'Open official service',r[4]),...(r[5]?.actions||[]).map(([label,url])=>link(label,url))]),'No matching service. Try a broader topic or another jurisdiction.')}
+  function draw(){data.sort((a,b)=>Number(b[0]===region.value)-Number(a[0]===region.value));listing(data.filter(r=>(region.value==='All'||r[0]==='India'||region.value===r[0])&&(topic.value==='All topics'||topic.value===r[1])&&matches(r.slice(0,4),q.value)),r=>card((r[5]?.locality?r[5].locality+' · '+r[0]:r[0]==='India'?'National · India':r[0]+' · State / UT')+' · '+r[1],r[2],r[3]+' · '+(r[5]?.checked?'Links reviewed '+r[5].checked:'Directory edition · December 2026'),[link(r[5]?.label||'Open official service',r[4]),...(r[5]?.actions||[]).map(([label,url])=>link(label,url))]),'No matching service. Try a broader topic or another jurisdiction.')}
   region.onchange=topic.onchange=q.oninput=draw;draw();
 }
 async function notices(token){
@@ -123,7 +124,14 @@ async function exams(token){
   }
   scope.onchange=category.onchange=q.oninput=draw;draw();
 }
-const views={exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Find the authority that handles your request. Use myScheme for eligibility questions and the National Government Services Portal for more state and local services.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+async function overseas(token){
+  const entries=await dataset('overseas.json');if(token!==generation)return;
+  const audience=select('Who is the service for?',['Everyone',...new Set(entries.map(r=>r[3]).filter(v=>v!=='All audiences'))],'Everyone');
+  const q=search('Service or authority','e.g. OCI, passport, consulate, Kerala');
+  function draw(){listing(entries.filter(r=>(audience.value==='Everyone'||r[3]==='All audiences'||r[3]===audience.value)&&matches([r[0],r[1],r[3],r[4],['Indian citizens abroad','State diaspora services','All audiences'].includes(r[3])?'NRI non-resident Indian':''],q.value)),r=>card(r[4]+' · '+r[3],r[0],r[1],[link('Open official guidance',r[2])]),'No matching overseas service. Try another audience or search term.')}
+  audience.onchange=q.oninput=draw;draw();
+}
+const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
