@@ -17,7 +17,8 @@
   return named||(/\b(national|india)\b/i.test(query)?null:/\b(mysuru|mysore|bengaluru|bangalore)\b/i.test(query)?'Karnataka':c.area?.state);
  }
  c.answer=async function(raw){
-  let q=raw,notes=[];if(c.lang!=='en'||/[^\u0000-\u024f]/.test(raw)){try{q=await c.translate(raw,'auto','en')}catch{notes.push('Query translation unavailable.')}}
+  const readingLanguage=c.lang;let answerLanguage='en';
+  let q=raw,notes=[];if(readingLanguage!=='en'||/[^\u0000-\u024f]/.test(raw)){try{q=await c.translate(raw,'auto','en')}catch{notes.push('Query translation unavailable.')}}
   const near=Object.entries(hints).map(([k,h])=>[k,rank(q,k+' '+h)]).sort((a,b)=>b[1]-a[1])[0];
   const nearby=/near|nearest|local|where|visit|around|station|toilet|temple|mosque|church|rto|office|museum|park/i.test(q);
   let text,links=[];
@@ -63,7 +64,7 @@
    scored=scored.filter(x=>x.n>0).sort((a,b)=>(b.n+(b.r[0]===place?2:0))-(a.n+(a.r[0]===place?2:0)));
    text=scored.length?'Relevant services · open the publisher for current eligibility, fees and application status.':'Try a service name, a nearby place type or a public notice topic.';links=scored.slice(0,4).map(x=>[x.r[2]+' · '+x.r[0],x.r[4]]);links.push(['Browse services and schemes',place?'guide.html?state='+encodeURIComponent(place)+'#online':'guide.html#online']);
   }
-  text=[text,...notes].join(' ');if(c.lang!=='en'){try{text=await c.translate(text,'auto',c.lang);links=await Promise.all(links.map(async ([t,u])=>[await c.translate(t,'auto',c.lang),u]))}catch{}}
-  return {text,links};
+  text=[text,...notes].join(' ');if(readingLanguage!=='en'){try{const [translated,translatedLinks]=await Promise.all([c.translate(text,'auto',readingLanguage),Promise.all(links.map(async ([t,u])=>[await c.translate(t,'auto',readingLanguage),u]))]);text=translated;links=translatedLinks;answerLanguage=readingLanguage}catch{text+=' Answer translation is unavailable.'}}
+  return {text,links,language:answerLanguage};
  };
 })();

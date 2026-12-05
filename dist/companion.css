@@ -48,3 +48,15 @@ html:not(:lang(en)) .c-dialog button {line-height: 1.55}
 @media(prefers-reduced-motion:no-preference){.view-switch:before{transition:inset-inline-start .18s ease}.view-switch svg{transition:color .18s}}
 #directory .grid[hidden],#service-illustration[hidden],#location-map[hidden]{display:none}
 #map-feedback:empty{display:none}
+
+@media (max-width:44rem){
+  html:not(:lang(en)) :is(.press-heading,.desk-head,.atlas-head){flex-wrap:wrap;align-items:start}
+  html:not(:lang(en)) :is(#controls,.directory-options,.filters,.actions,.head-utility,.head-inner,.c-chat-log,.c-dialog form){min-inline-size:0;max-inline-size:100%}
+  html:not(:lang(en)) #controls label{inline-size:100%;min-inline-size:0}
+  html:not(:lang(en)) #controls :is(select,input){inline-size:100%;min-inline-size:0}
+  html:not(:lang(en)) .c-dialog header{align-items:start}
+  html:not(:lang(en)) .c-dialog header h2{flex:1 1 10rem;min-inline-size:0;font-size:clamp(1.25rem,6vw,1.65rem)}
+  html:not(:lang(en)) .press-heading h1{font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:normal;line-height:1.45}
+}
+.c-chat button[aria-pressed=true]{background:#194b35;color:white}
+.c-chat button[hidden]{display:none}

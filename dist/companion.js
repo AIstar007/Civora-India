@@ -74,18 +74,46 @@
  const actions=node('div');actions.className='actions';const submit=node('button','Ask');submit.className='primary';actions.append(submit);form.append(qLabel,field,actions);chat.append(explanation,log,form);
  const status=node('output');status.setAttribute('role','status');chat.append(status);
  const engine=window.SpeechRecognition||window.webkitSpeechRecognition;let recognizer,armed=false;
- function stop(){armed=false;if(recognizer){recognizer.onend=null;recognizer.abort();recognizer=null}wake.textContent='Enable “Hey Mitra”'}
- function listen(waking){
-  stop();if(!engine)return;armed=waking;recognizer=new engine();const rec=recognizer;rec.lang=c.lang+'-IN';rec.continuous=waking;rec.interimResults=false;
-  rec.onresult=e=>{const t=e.results[e.resultIndex][0].transcript.trim();if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে|ಹೇ)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర|ಮಿತ್ರ[ಾ]?)/i.test(t))return;stop();if(!chat.open)chat.showModal();status.textContent='Listening for your question…';listen(false)}else{field.value=t;form.requestSubmit()}};
-  rec.onerror=e=>{stop();status.textContent='Voice input unavailable ('+e.error+'). You can type your question.'};
-  rec.onend=()=>{if(armed&&waking&&recognizer===rec){try{rec.start()}catch{stop()}}};
-  try{rec.start();status.textContent=waking?'Wake listening is on while this tab is active. Close the panel and say “Hey Mitra”.':'Listening…';wake.textContent=waking?'Stop wake listening':'Enable “Hey Mitra”'}catch{stop();status.textContent='Microphone unavailable. Type your question.'}
+ function stop(){
+  armed=false;
+  if(recognizer){const old=recognizer;recognizer=null;old.onend=old.onerror=old.onresult=null;try{old.abort()}catch{}}
+  wake.textContent='Enable “Hey Mitra”';wake.setAttribute('aria-pressed','false');speak.setAttribute('aria-pressed','false');
  }
- const speak=button('Speak',()=>listen(false)),wake=button('Enable “Hey Mitra”',()=>armed?stop():listen(true));actions.append(speak,wake);
- if(!engine){speak.disabled=wake.disabled=true;status.textContent='This browser supports typed questions. Voice requires a browser with speech recognition.'}
- chat.onclose=()=>{if(!armed)stop()};document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
- form.onsubmit=async e=>{e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;submit.disabled=true;field.value='';log.append(node('p',q));status.textContent='Looking up sources…';try{const answer=await c.answer(q);const msg=node('p',answer.text);log.append(msg);const list=node('ul');for(const r of answer.links){const li=node('li'),a=node('a',r[0]);a.href=r[1];li.append(a);list.append(li)}log.append(list);if('speechSynthesis' in window){const read=button('Read answer aloud',()=>{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer.text+' '+answer.links.map(r=>r[0]).join('. '));utterance.lang=c.lang+'-IN';utterance.onerror=()=>{status.textContent='A voice for this language is unavailable on this device.'};speechSynthesis.speak(utterance)});log.append(read)}status.textContent=''}catch{status.textContent='Search unavailable. Try again or use the public guide.'}finally{submit.disabled=false;log.scrollTop=log.scrollHeight}};
+ function typeInstead(message){stop();status.textContent=message;if(chat.open)field.focus()}
+ function listen(waking){
+  stop();if(!engine)return;
+  try{
+   const rec=new engine();recognizer=rec;armed=waking;rec.lang=c.lang+'-IN';rec.continuous=waking;rec.interimResults=false;
+   rec.onresult=e=>{
+    if(recognizer!==rec)return;
+    const t=e.results[e.resultIndex][0].transcript.trim();if(!t)return;
+    if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে|ಹೇ)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర|ಮಿತ್ರ[ಾ]?)/i.test(t))return;stop();if(!chat.open)chat.showModal();listen(false);return}
+    stop();
+    if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,field.maxLength);field.focus();status.textContent='Review your question and choose Ask.'}
+    else{field.value=t.slice(0,field.maxLength);form.requestSubmit()}
+   };
+   rec.onerror=e=>{
+    if(recognizer!==rec)return;
+    const messages={'language-not-supported':'Speech recognition is unavailable for this language on this device. Type your question below.','not-allowed':'Microphone access is blocked. Type your question or allow microphone access in browser settings.','no-speech':'No speech detected. Try again or type your question.'};
+    typeInstead(messages[e.error]||'Voice input is unavailable. Type your question below.');
+   };
+   rec.onend=()=>{
+    if(recognizer!==rec)return;
+    if(armed&&waking&&!document.hidden){try{rec.start();return}catch{}}
+    typeInstead('Listening ended. Try again or type your question.');
+   };
+   rec.start();status.textContent=waking?'Wake listening is on while this tab is active. Close the panel and say “Hey Mitra”.':'Listening…';
+   wake.textContent=waking?'Stop wake listening':'Enable “Hey Mitra”';wake.setAttribute('aria-pressed',String(waking));speak.setAttribute('aria-pressed',String(!waking));
+  }catch{typeInstead('Microphone unavailable. Type your question below.')}
+ }
+ const speak=button('Speak',()=>recognizer&&!armed?typeInstead('Listening stopped.'):listen(false));
+ const wake=button('Enable “Hey Mitra”',()=>armed?typeInstead('Wake listening stopped.'):listen(true));
+ actions.append(speak,wake);stop();
+ const voiceHint=node('p');voiceHint.textContent=engine?'Speak in the selected reading language, or type your question.':'Voice input is unavailable in this browser. Type your question below.';
+ form.insertBefore(voiceHint,field);if(!engine){speak.hidden=wake.hidden=true}
+ chat.onclose=()=>{if(!armed)stop()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&recognizer){stop();status.textContent='Listening paused.'}});
+ window.addEventListener('civora:language',()=>{if(recognizer)typeInstead('Language changed. Choose Speak to listen again.');if(window.speechSynthesis)window.speechSynthesis.cancel()});
+ form.onsubmit=async e=>{e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;submit.disabled=true;field.value='';const question=node('p',q);question.dir='auto';log.append(question);status.textContent='Looking up sources…';try{const answer=await c.answer(q);const msg=node('p',answer.text);msg.lang=answer.language;msg.dir='auto';log.append(msg);const list=node('ul');for(const r of answer.links){const li=node('li'),a=node('a',r[0]);a.href=r[1];li.append(a);list.append(li)}log.append(list);if('speechSynthesis' in window){const read=button('Read answer aloud',()=>{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer.text+' '+answer.links.map(r=>r[0]).join('. '));utterance.lang=answer.language+'-IN';utterance.onerror=()=>{status.textContent='A voice for this language is unavailable on this device.'};speechSynthesis.speak(utterance)});log.append(read)}status.textContent=''}catch{if(!field.value)field.value=q;status.textContent='Search unavailable. Try again or use the public guide.'}finally{submit.disabled=false;log.scrollTop=log.scrollHeight}};
  async function initializeLocation(){
   if(location.hash==='#overseas')return;
   const mode=c.read('locationMode');
