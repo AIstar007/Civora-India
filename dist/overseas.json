@@ -61,5 +61,71 @@
     "https://nrtamils.tn.gov.in/en/",
     "State diaspora services",
     "Tamil Nadu"
+  ],
+  [
+    "APNRTS membership and concierge assistance",
+    "Non-resident Telugus with ties to Andhra Pradesh can use APNRTS for help with lost documents and access to government services. The society requires membership and proof of non-resident status for benefits.",
+    "https://apnrts.ap.gov.in/about_apnrt",
+    "State diaspora services",
+    "Andhra Pradesh",
+    {
+      "label": "Check membership requirements",
+      "checked": "2026-12-05"
+    }
+  ],
+  [
+    "Contact the Goa NRI Commission",
+    "People of Goan origin living overseas can find the commission’s phone number, email and office address for enquiries.",
+    "https://www.goa.gov.in/department/nri-commission/",
+    "State diaspora services",
+    "Goa",
+    {
+      "label": "Find commission contacts",
+      "checked": "2026-12-05"
+    }
+  ],
+  [
+    "Apply for a Gujarat Card",
+    "People of Gujarati origin living outside Gujarat and their immediate family members can download the form. The foundation lists documents and submission instructions for applicants in India and abroad.",
+    "https://nri.gujarat.gov.in/home/ActivitiesofNRGF",
+    "State diaspora services",
+    "Gujarat",
+    {
+      "label": "Get the form and instructions",
+      "checked": "2026-12-05"
+    }
+  ],
+  [
+    "Prepare an NRI complaint for Punjab",
+    "Open the Punjab department services directory and choose “Format for NRI Complaints” under the Department of NRI Affairs to find the prescribed format.",
+    "https://punjab.gov.in/depts-services/",
+    "State diaspora services",
+    "Punjab",
+    {
+      "label": "Find the complaint format",
+      "checked": "2026-12-05"
+    }
+  ],
+  [
+    "Register a non-resident Rajasthani association",
+    "Association representatives in India or abroad can review recognition guidelines and register their organisation with Rajasthan Foundation.",
+    "https://foundation.rajasthan.gov.in/RegistrationofNRRAssociation.aspx",
+    "State diaspora services",
+    "Rajasthan",
+    {
+      "label": "Open association registration",
+      "checked": "2026-12-05"
+    }
+  ],
+  [
+    "Register or track an NRI grievance",
+    "NRIs, people of Indian origin, OCI cardholders and migrants belonging to Uttar Pradesh can follow the department’s instructions to lodge a grievance and check its status.",
+    "https://nri.up.gov.in/en/page/register-grievance",
+    "State diaspora services",
+    "Uttar Pradesh",
+    {
+      "label": "Open grievance guidance",
+      "checked": "2026-12-05"
+    }
   ]
 ]

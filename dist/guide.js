@@ -56,7 +56,7 @@ async function places(token){
 async function online(token){
   const [base,portals,overseasEntries]=await Promise.all([dataset('online-services.json'),dataset('state-portals.json'),dataset('overseas.json')]);if(token!==generation)return;
   const state=Civora.area?.state;
-  const diaspora=overseasEntries.filter(r=>r[3]==='State diaspora services').map(r=>[r[4],'NRI & diaspora',r[0],r[1],r[2]]);
+  const diaspora=overseasEntries.filter(r=>r[3]==='State diaspora services').map(r=>[r[4],'NRI & diaspora',r[0],r[1],r[2],r[5]]);
   const data=[...base,...diaspora,...Object.entries(portals).map(([name,host])=>[name,'Regional government',name+' government','Find regional departments, schemes and public notices.','https://'+host+'/'])];
 
   const region=select('Jurisdiction',['All','India',...Object.keys(portals).sort()],Object.hasOwn(portals,new URLSearchParams(location.search).get('state'))?new URLSearchParams(location.search).get('state'):(state||'All')),topic=select('Topic',['All topics',...new Set(data.map(x=>x[1]).sort())],'All topics'),q=search('Service or need','e.g. ration, passport, pension');
@@ -157,11 +157,22 @@ async function exams(token){
   }catch{}
 }
 async function overseas(token){
-  const entries=await dataset('overseas.json');if(token!==generation)return;
+  const [entries,portals]=await Promise.all([dataset('overseas.json'),dataset('state-portals.json')]);if(token!==generation)return;
+  const state=select('Home state or union territory',['All regions',...Object.keys(portals).sort()],'All regions');
   const audience=select('Who is the service for?',['Everyone',...new Set(entries.map(r=>r[3]).filter(v=>v!=='All audiences'))],'Everyone');
-  const q=search('Service or authority','e.g. OCI, passport, consulate, Kerala');
-  function draw(){listing(entries.filter(r=>(audience.value==='Everyone'||r[3]==='All audiences'||r[3]===audience.value)&&matches([r[0],r[1],r[3],r[4],['Indian citizens abroad','State diaspora services','All audiences'].includes(r[3])?'NRI non-resident Indian':''],q.value)),r=>card(r[4]+' · '+r[3],r[0],r[1],[link('Open official guidance',r[2])]),'No matching overseas service. Try another audience or search term.')}
-  audience.onchange=q.oninput=draw;draw();
+  const q=search('Service or authority','e.g. OCI, passport, Gujarat Card');
+  function draw(){
+    const regional=entries.filter(r=>r[4]===state.value);
+    const eligible=state.value==='All regions'?entries:[...regional,...entries.filter(r=>r[4]==='Overseas')];
+    const matchesAudience=r=>audience.value==='Everyone'||r[3]==='All audiences'||r[3]===audience.value;
+    listing(eligible.filter(r=>matchesAudience(r)&&matches([r[0],r[1],r[3],r[4],['Indian citizens abroad','State diaspora services','All audiences'].includes(r[3])?'NRI non-resident Indian':''],q.value)),r=>{
+      const guidance=r[5];return card(r[4]+' · '+r[3],r[0],r[1]+(guidance?' Source reviewed '+guidance.checked+'.':''),[link(guidance?.label||'Open official guidance',r[2])]);
+    },'No matching overseas service. Try another audience or search term.');
+    if(state.value!=='All regions'&&!regional.length){
+      $('status').append(' Civora has no verified diaspora listing for '+state.value+' yet. ',link('Browse the state or territory portal','https://'+portals[state.value]+'/'));
+    }
+  }
+  state.onchange=audience.onchange=q.oninput=draw;draw();
 }
 const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Check published registration windows or browse national and regional exam authorities. Dates are shown in Indian time. Confirm extensions, closing times and eligibility in the official notice.',exams],nearby:['Places near you','Find post offices for your PIN and within 6 km, or choose another place type to search local map records. Distances are straight-line estimates.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){

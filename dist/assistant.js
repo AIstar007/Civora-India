@@ -21,7 +21,7 @@
   const near=Object.entries(hints).map(([k,h])=>[k,rank(q,k+' '+h)]).sort((a,b)=>b[1]-a[1])[0];
   const nearby=/near|nearest|local|where|visit|around|station|toilet|temple|mosque|church|rto|office|museum|park/i.test(q);
   let text,links=[];
-  if(/\b(nris?|oci|diaspora|overseas|abroad|consular|consulate|embassy|apostille|emigrate|norka)\b/i.test(q)){
+  if(/\b(nris?|oci|diaspora|overseas|abroad|consular|consulate|embassy|apostille|emigrate|norka|apnrts|gujarat card|rajasthani association)\b/i.test(q)){
    const rows=await data('overseas.json');
    const sorted=rows.map(r=>({r,score:rank(q,r[0])*2+rank(q,[r[1],r[3],r[4]].join(' '))})).sort((a,b)=>b.score-a.score);
    text='Overseas services depend on citizenship, residence and consular jurisdiction. Check the responsible authority’s instructions.';
