@@ -24,7 +24,7 @@ The Worker serves /api/board/{topic} for an allowlist of Delhi publishers and th
 
 ## India regional search and Mitra
 
-The postal index uses GeoNames India postal records (CC BY 4.0). Rebuild it with python3 scripts/build-postal.py IN.zip. Postal centroids and nearest postal areas are approximate. The live place search queries OpenStreetMap around rounded coordinates, excludes explicitly private facilities, and serves up to 150 results per category. The Delhi atlas remains available separately. Regional government portals are direct links. Publisher sites determine service availability.
+The postal index uses GeoNames India postal records (CC BY 4.0). Rebuild it with python3 scripts/build-postal.py IN.zip pincode.csv. Geocoded offices come from the Department of Posts directory (CC0 mirror ghousekw/india-pincodes, revision in build-postal.py). Postal centroids and nearest postal areas are approximate. The live place search queries OpenStreetMap around rounded coordinates, excludes explicitly private facilities, and serves up to 150 results per category. The Delhi atlas remains available separately. Regional government portals are direct links. Publisher sites determine service availability.
 
 Mitra retrieves source-linked services, area searches, weather, scholarship deadlines and notices. It attempts on-device MiniLM semantic ranking with Transformers.js and falls back to text ranking while the model downloads or if inference is unavailable. Speech recognition is browser-dependent. Wake listening requires explicit activation and a visible tab. Page and query translation use Google Translate when supported, and preserve the original on failure.
 

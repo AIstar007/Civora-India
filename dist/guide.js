@@ -98,14 +98,26 @@ async function nearby(token){
   const choose=el('button',area?'Change area':'Choose area or enter PIN');choose.onclick=c.openRegion;$('controls').append(choose);
   if(!area){$('status').textContent='Choose a location to search across India, or explore the Delhi atlas without sharing a location.';$('results').append(card('Delhi','Explore the Delhi atlas','Browse published transit stops and mapped amenities.',[link('Open Delhi atlas','#places')]));return}
   const preferred=new URLSearchParams(location.search).get('kind');
-  const type=select('Place type',c.types,c.types.includes(preferred)?preferred:'Police stations');
+  const type=select('Place type',c.types,c.types.includes(preferred)?preferred:'Post offices');
+  const serviceURL='guide.html?state='+encodeURIComponent(area.state)+'#online';
+  $('controls').append(link('Services in '+area.state,serviceURL));
   const mapSearch=link('Search this area on Maps','#');$('controls').append(mapSearch);let version=0;
   async function draw(){
     const v=++version,k=type.value;mapSearch.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([k,area.town,area.pin,area.state,'India'].join(', '));
     $('results').replaceChildren();$('more').hidden=true;$('status').textContent='Checking mapped places near '+area.town+'…';
     try{const d=await c.nearby(k);if(v!==version||token!==generation)return;
-      listing(d.items,r=>card(k,r[1],[r[5],c.km(...c.center(),r[2],r[3]).toFixed(1)+' km away'].filter(Boolean).join(' · '),[link('Directions','https://www.google.com/maps/dir/?api=1&destination='+r[2]+','+r[3]),link('Source record',r[6])]),'No matching records in this map search. Search this area on Maps for more results.');
-      $('status').textContent+=' · '+area.town+' · OpenStreetMap checked '+new Date(d.checkedAt).toLocaleString('en-IN');
+      listing(d.items,r=>{
+        const distance=c.km(...c.center(),r[2],r[3]).toFixed(1)+' km from '+(c.gpsPosition?'your device':'the selected locality');
+        const directions=link('Directions','https://www.google.com/maps/dir/?api=1&destination='+r[2]+','+r[3]);
+        const result=card(k,r[1],[r[5],distance].filter(Boolean).join(' · '),[directions,link(d.directory?'India Post services':'Source record',r[6])]);
+        const details=el('details'),summary=el('summary','View on map');details.append(summary);
+        details.ontoggle=()=>{if(!details.open||details.querySelector('iframe'))return;
+          const frame=el('iframe');frame.title='Map of '+r[1];frame.loading='lazy';
+          const y=r[2],x=r[3];frame.src='https://www.openstreetmap.org/export/embed.html?'+new URLSearchParams({bbox:[x-.012,y-.008,x+.012,y+.008].join(','),layer:'mapnik',marker:y+','+x});details.append(frame)};
+        result.append(details);return result;
+      },d.directory?'No geocoded post offices found for this PIN or within 6 km. Try India Post or search this area on Maps.':'No mapped records found. Local coverage may be incomplete. Try the state service directory or search this area on Maps.');
+      $('status').textContent+=' · '+[area.town,area.district,area.state,area.pin].filter(Boolean).join(', ')+(d.directory?' · Postal directory edition. Check hours and services with India Post.':' · OpenStreetMap checked '+new Date(d.checkedAt).toLocaleString('en-IN'));
+      if(d.directory&&!d.items.length)$('results').append(link('Open India Post','https://www.indiapost.gov.in/'));
     }catch{if(v===version&&token===generation){$('status').textContent='The live map publisher is unavailable. Search this area on Maps or try again.';const retry=el('button','Retry');retry.onclick=draw;$('results').append(retry)}}
   }
   if(area.state==='Delhi')$('controls').append(link('Delhi Metro station access guide','index.html#lift'));
@@ -131,7 +143,7 @@ async function overseas(token){
   function draw(){listing(entries.filter(r=>(audience.value==='Everyone'||r[3]==='All audiences'||r[3]===audience.value)&&matches([r[0],r[1],r[3],r[4],['Indian citizens abroad','State diaspora services','All audiences'].includes(r[3])?'NRI non-resident Indian':''],q.value)),r=>card(r[4]+' · '+r[3],r[0],r[1],[link('Open official guidance',r[2])]),'No matching overseas service. Try another audience or search term.')}
   audience.onchange=q.oninput=draw;draw();
 }
-const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Search a roughly 12 km wide area around your chosen location. Results are ordered by distance and depend on local map coverage.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
+const views={overseas:['Overseas & NRI services','Indian citizens living abroad and foreign nationals with OCI status use different procedures. Choose the service that matches your citizenship, residence and purpose.',overseas],exams:['Exams & recruitment','Find the authority for your exam. Check the year and session in its latest notice before applying or paying a fee.',exams],nearby:['Places near you','Find post offices for your PIN and within 6 km, or choose another place type to search local map records. Distances are straight-line estimates.',nearby],places:['Explore Delhi','Find a stop, plan a visit or locate a public amenity. This collection covers Delhi and parts of its connected transit network. Mapped locations do not confirm opening hours or accessibility.',places],online:['Services & schemes','Choose a state or union territory to see regional services alongside national services. District and municipal guides name their local jurisdiction.',online],notices:['Public notices','Choose a jurisdiction for regional publications, Delhi department notices or national releases from the Press Information Bureau. Each title opens the original publication. For urgent alerts, check the issuing authority directly.',notices]};
 async function route(){
   const key=Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'nearby',token=++generation;
   for(const a of document.querySelectorAll('.mast nav a')){if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
