@@ -69,51 +69,69 @@
  labels();map();window.addEventListener('hashchange',()=>setTimeout(map));window.addEventListener('civora:region',()=>{if(!syncingRegion){stopWatching();lastPosition=null;gpsMessage=''}labels();map()});window.addEventListener('civora:language',labels);
  const launch=button('',()=>chat.showModal());launch.className='c-launch';launch.setAttribute('aria-label','Ask Mitra');const img=node('img');img.src='mitra.svg';img.alt='';launch.append(img,node('span','Ask Mitra'));document.body.append(launch);
  const chat=dialog('Ask Mitra','c-chat');
- const explanation=node('p','Ask about a service, a notice or a nearby place. Results link to their sources.');const log=node('div');log.className='c-chat-log';log.setAttribute('aria-live','polite');log.setAttribute('translate','no');
- const form=node('form'),field=node('input'),qLabel=node('label','Your question');field.id='mitra-q';field.maxLength=420;field.required=true;qLabel.htmlFor=field.id;field.placeholder='Where is a passport office near me?';
- const actions=node('div');actions.className='actions';const submit=node('button','Ask');submit.className='primary';actions.append(submit);form.append(qLabel,field,actions);chat.append(explanation,log,form);
- const status=node('output');status.setAttribute('role','status');chat.append(status);
- const engine=window.SpeechRecognition||window.webkitSpeechRecognition;let recognizer,armed=false;
- function stop(){
-  armed=false;
-  if(recognizer){const old=recognizer;recognizer=null;old.onend=old.onerror=old.onresult=null;try{old.abort()}catch{}}
-  wake.textContent='Enable “Hey Mitra”';wake.setAttribute('aria-pressed','false');speak.setAttribute('aria-pressed','false');
- }
- function typeInstead(message){stop();status.textContent=message;if(chat.open)field.focus()}
+ const icons={
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  send:'<path d="M12 19V5m-7 7 7-7 7 7"/>',
+  mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/>',
+  wake:'<path d="M3 10v4m4-8v12m5-16v20m5-17v14m4-10v6"/>',
+  audio:'<path d="m3 9 4 0 5-4v14l-5-4H3zm12-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'
+ };
+ function iconControl(b,key,label){b.classList.add('mitra-icon');b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[key]+'</svg>';b.setAttribute('aria-label',label);b.title=label;return b}
+ iconControl(chat.querySelector('header button'),'close','Close assistant');
+ const log=node('div');log.className='c-chat-log';log.setAttribute('aria-live','polite');log.setAttribute('translate','no');
+ const form=node('form'),field=node('textarea');form.className='mitra-composer';field.rows=2;field.maxLength=420;field.required=true;field.id='mitra-q';field.placeholder='Ask Mitra…';field.setAttribute('aria-label','Your question');
+ const actions=node('div');actions.className='mitra-actions';const submit=iconControl(node('button'),'send','Send question');submit.type='submit';submit.classList.add('primary');
+ const status=node('output');status.setAttribute('role','status');
+ const engine=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const synth=window.speechSynthesis;
+ let recognizer=null,session=false,epoch=0,timer,permission,wakeAllowed=false,blocked=false,spokenSubmit=false,previous=null;
+ const speak=iconControl(button('',()=>{if(session){endSession();status.textContent='Voice conversation ended.'}else startSession()}),'mic','Voice conversation');
+ const wake=iconControl(button('',()=>{const enabled=!(wakeAllowed&&c.read('wakeEnabled')!==false);c.save('wakeEnabled',enabled);endSession(false);wakeAllowed=enabled;blocked=false;if(enabled)listen(true);else status.textContent='Wake listening off.';paint()}),'wake','Listen for “Hey Mitra”');
+ actions.append(wake,speak,submit);form.append(field,actions);chat.append(log,form,status);
+ function paint(){wake.setAttribute('aria-pressed',String(wakeAllowed&&c.read('wakeEnabled')!==false&&!blocked));speak.setAttribute('aria-pressed',String(session));launch.classList.toggle('mitra-listening',Boolean(recognizer))}
+ function stopRecognition(){clearTimeout(timer);if(recognizer){const r=recognizer;recognizer=null;r.onstart=r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}paint()}
+ function standby(){if(engine&&!blocked&&wakeAllowed&&c.read('wakeEnabled')!==false&&!document.hidden&&!session&&!recognizer&&!submit.disabled)listen(true)}
+ function endSession(resume=true){epoch++;session=false;stopRecognition();if(synth)synth.cancel();if(resume)standby()}
+ function startSession(t=''){if(submit.disabled)return;endSession(false);blocked=false;session=true;if(!chat.open)chat.showModal();if(t)dictated(t);else listen(false)}
+ function dictated(t){stopRecognition();if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,420);endSession(false);field.focus();status.textContent='Review your question and send it.';return}field.value=t.slice(0,420);spokenSubmit=true;form.requestSubmit()}
+ const wakePhrase=/(?:hey|हे|हाय|ஹே|ஹாய்|హే|হে|ಹೇ|ഹേ|હે|ਹੇ|ہے)[\s,،-]*(?:mitra|मित्रा?|মিত্রা?|மித்ரா|మిత్రా?|ಮಿತ್ರಾ?|മിത്ര[ാ]?|મિત્રા?|ਮਿੱਤਰਾ?|مترا)(?=$|[^\p{L}\p{M}])/iu;
  function listen(waking){
-  stop();if(!engine)return;
-  try{
-   const rec=new engine();recognizer=rec;armed=waking;rec.lang=c.lang+'-IN';rec.continuous=waking;rec.interimResults=false;
-   rec.onresult=e=>{
-    if(recognizer!==rec)return;
-    const t=e.results[e.resultIndex][0].transcript.trim();if(!t)return;
-    if(waking){if(!/(hey|हे|हाय|ஹே|హే|হে|ಹೇ)\s*(mitra|मित्र[ा]?|মিত্র|மித்ரா|మిత్ర|ಮಿತ್ರ[ಾ]?)/i.test(t))return;stop();if(!chat.open)chat.showModal();listen(false);return}
-    stop();
-    if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,field.maxLength);field.focus();status.textContent='Review your question and choose Ask.'}
-    else{field.value=t.slice(0,field.maxLength);form.requestSubmit()}
-   };
-   rec.onerror=e=>{
-    if(recognizer!==rec)return;
-    const messages={'language-not-supported':'Speech recognition is unavailable for this language on this device. Type your question below.','not-allowed':'Microphone access is blocked. Type your question or allow microphone access in browser settings.','no-speech':'No speech detected. Try again or type your question.'};
-    typeInstead(messages[e.error]||'Voice input is unavailable. Type your question below.');
-   };
-   rec.onend=()=>{
-    if(recognizer!==rec)return;
-    if(armed&&waking&&!document.hidden){try{rec.start();return}catch{}}
-    typeInstead('Listening ended. Try again or type your question.');
-   };
-   rec.start();status.textContent=waking?'Wake listening is on while this tab is active. Close the panel and say “Hey Mitra”.':'Listening…';
-   wake.textContent=waking?'Stop wake listening':'Enable “Hey Mitra”';wake.setAttribute('aria-pressed',String(waking));speak.setAttribute('aria-pressed',String(!waking));
-  }catch{typeInstead('Microphone unavailable. Type your question below.')}
+  stopRecognition();if(!engine||document.hidden)return;
+  try{const r=new engine();recognizer=r;r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
+   r.onstart=()=>{if(recognizer===r){wakeAllowed=true;paint()}};
+   r.onresult=e=>{if(r!==recognizer)return;const t=Array.from(e.results).slice(e.resultIndex).map(x=>x[0].transcript).join(' ').trim();if(!t)return;
+    if(waking){const m=t.match(wakePhrase);if(m)startSession(t.slice(m.index+m[0].length).replace(/^[\s,.:!?،।-]+/,'').trim())}else dictated(t)};
+   r.onerror=e=>{if(r!==recognizer)return;if(waking&&e.error==='no-speech')return;
+    blocked=true;endSession(false);status.textContent=e.error==='not-allowed'?'Microphone access is blocked. Allow it in browser settings or type your question.':e.error==='language-not-supported'?'Speech is unavailable for this language on this device. Type your question.':'Listening stopped. Use the microphone to retry or type your question.';if(chat.open)field.focus()};
+   r.onend=()=>{if(r!==recognizer)return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();status.textContent='Listening ended. Use the microphone to speak again.'}};
+   r.start();paint();status.textContent=waking?'Listening for “Hey Mitra” in this tab.':'Listening to your question…';
+  }catch{blocked=true;endSession(false);status.textContent='Tap the microphone to start voice input, or type your question.'}
  }
- const speak=button('Speak',()=>recognizer&&!armed?typeInstead('Listening stopped.'):listen(false));
- const wake=button('Enable “Hey Mitra”',()=>armed?typeInstead('Wake listening stopped.'):listen(true));
- actions.append(speak,wake);stop();
- const voiceHint=node('p');voiceHint.textContent=engine?'Speak in the selected reading language, or type your question.':'Voice input is unavailable in this browser. Type your question below.';
- form.insertBefore(voiceHint,field);if(!engine){speak.hidden=wake.hidden=true}
- chat.onclose=()=>{if(!armed)stop()};document.addEventListener('visibilitychange',()=>{if(document.hidden&&recognizer){stop();status.textContent='Listening paused.'}});
- window.addEventListener('civora:language',()=>{if(recognizer)typeInstead('Language changed. Choose Speak to listen again.');if(window.speechSynthesis)window.speechSynthesis.cancel()});
- form.onsubmit=async e=>{e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;submit.disabled=true;field.value='';const question=node('p',q);question.dir='auto';log.append(question);status.textContent='Looking up sources…';try{const answer=await c.answer(q);const msg=node('p',answer.text);msg.lang=answer.language;msg.dir='auto';log.append(msg);const list=node('ul');for(const r of answer.links){const li=node('li'),a=node('a',r[0]);a.href=r[1];li.append(a);list.append(li)}log.append(list);if('speechSynthesis' in window){const read=button('Read answer aloud',()=>{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(answer.text+' '+answer.links.map(r=>r[0]).join('. '));utterance.lang=answer.language+'-IN';utterance.onerror=()=>{status.textContent='A voice for this language is unavailable on this device.'};speechSynthesis.speak(utterance)});log.append(read)}status.textContent=''}catch{if(!field.value)field.value=q;status.textContent='Search unavailable. Try again or use the public guide.'}finally{submit.disabled=false;log.scrollTop=log.scrollHeight}};
+ function readAnswer(answer,again){
+  const id=epoch;stopRecognition();
+  if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Read the reply below. Tap the microphone for another question.';endSession(false);return}
+  const voice=new SpeechSynthesisUtterance([answer.text,...answer.links.slice(0,2).map(x=>x[0])].join('. '));voice.lang=answer.language+'-IN';
+  voice.onend=()=>{if(id!==epoch)return;if(again&&session&&chat.open&&!document.hidden)listen(false);else{status.textContent='';standby()}};
+  voice.onerror=()=>{if(id===epoch){endSession(false);status.textContent='Audio playback unavailable. You can type or tap the microphone.'}};
+  status.textContent='Reading reply…';synth.speak(voice);
+ }
+ field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}};
+ form.onsubmit=async e=>{
+  e.preventDefault();const q=field.value.trim();if(!q||submit.disabled)return;
+  const verbal=spokenSubmit;spokenSubmit=false;if(!verbal)endSession(false);const id=epoch;
+  stopRecognition();submit.disabled=true;field.value='';const question=node('p',q);question.dir='auto';question.className='mitra-question';log.append(question);status.textContent='Looking up sources…';
+  try{const answer=await c.answer(q,previous);previous=answer.context;const msg=node('p',answer.text);msg.lang=answer.language;msg.dir='auto';log.append(msg);
+   const list=node('ul');for(const [title,url] of answer.links){const li=node('li'),a=node('a',title);a.href=url;li.append(a);list.append(li)}log.append(list);
+   if(synth)log.append(iconControl(button('',()=>{endSession(false);readAnswer(answer,false)}),'audio','Read answer aloud'));
+   status.textContent='';if(verbal&&id===epoch&&session&&chat.open)readAnswer(answer,true);
+  }catch{if(!field.value)field.value=q;endSession(false);status.textContent='Search unavailable. Try again or use the public guide.'}
+  finally{submit.disabled=false;log.scrollTop=log.scrollHeight;if(!session&&!synth?.speaking)standby()}
+ };
+ function permissionChanged(){wakeAllowed=permission.state==='granted';blocked=false;if(!wakeAllowed)endSession(false);else standby();paint()}
+ if(engine){navigator.permissions?.query({name:'microphone'}).then(p=>{permission=p;p.onchange=permissionChanged;permissionChanged()}).catch(()=>{});}
+ else{speak.hidden=wake.hidden=true;status.textContent='Voice is unavailable in this browser. Type your question.'}
+ chat.onclose=()=>endSession();document.addEventListener('visibilitychange',()=>{if(document.hidden)endSession(false);else standby()});
+ window.addEventListener('civora:language',()=>{endSession(false);blocked=false;standby()});paint();
  async function initializeLocation(){
   if(location.hash==='#overseas')return;
   const mode=c.read('locationMode');

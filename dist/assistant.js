@@ -16,13 +16,28 @@
   const named=Object.keys(portals).find(s=>terms.includes(' '+norm(s)+' '));
   return named||(/\b(national|india)\b/i.test(query)?null:/\b(mysuru|mysore|bengaluru|bangalore)\b/i.test(query)?'Karnataka':c.area?.state);
  }
- c.answer=async function(raw){
+ c.answer=async function(raw,previous){
   const readingLanguage=c.lang;let answerLanguage='en';
   let q=raw,notes=[];if(readingLanguage!=='en'||/[^\u0000-\u024f]/.test(raw)){try{q=await c.translate(raw,'auto','en')}catch{notes.push('Query translation unavailable.')}}
+  const ordinal=q.match(/^(?:(?:open|show|explain|choose|select|tell me about)\s+)?(?:the\s+)?(first|second|third|fourth|last)(?:\s+(?:one|option|service|result|link))?[.!?]*$/i);
+  const follow=previous?.links?.length&&(ordinal||/^(?:how (?:do|can) i (?:apply|register|use it)(?: for (?:it|that))?|what (?:documents(?: (?:are required|do i need))?|is the fee|is the deadline)|(?:tell me )?more(?: details)?|where (?:do|can) i apply|what about (?:it|that)|(?:open|show) (?:it|that)|what next)\s*[?.!]*$/i.test(q.trim()));
+  let selected;
+  if(follow){
+    const n=ordinal?['first','second','third','fourth'].indexOf(ordinal[1].toLowerCase()):0;
+    selected=previous.links[n<0?previous.links.length-1:n];
+  }
   const near=Object.entries(hints).map(([k,h])=>[k,rank(q,k+' '+h)]).sort((a,b)=>b[1]-a[1])[0];
   const nearby=/near|nearest|local|where|visit|around|station|toilet|temple|mosque|church|rto|office|museum|park/i.test(q);
   let text,links=[];
-  if(/\b(nris?|oci|diaspora|overseas|abroad|consular|consulate|embassy|apostille|emigrate|norka|apnrts|gujarat card|rajasthani association)\b/i.test(q)){
+  if(follow){
+   if(selected){
+    const [name,url]=selected;
+    const [services,overseas,exams]=await Promise.all(['online-services.json','overseas.json','exams.json'].map(data));
+    const service=services.find(r=>r[4]===url),entry=overseas.find(r=>r[2]===url&&r[0]===name)||exams.find(r=>r[4]===url);
+    text=name+'. '+(service?.[3]||entry?.[1]||'Use the linked source for the current instructions and next steps.');
+    links=[[name,url],...(service?.[5]?.actions||[])];
+   }else{text='That option is outside the previous list. Choose one of these services.';links=previous.links}
+  }else if(/\b(nris?|oci|diaspora|overseas|abroad|consular|consulate|embassy|apostille|emigrate|norka|apnrts|gujarat card|rajasthani association)\b/i.test(q)){
    const rows=await data('overseas.json');
    const sorted=rows.map(r=>({r,score:rank(q,r[0])*2+rank(q,[r[1],r[3],r[4]].join(' '))})).sort((a,b)=>b.score-a.score);
    text='Overseas services depend on citizenship, residence and consular jurisdiction. Check the responsible authority’s instructions.';
@@ -64,7 +79,8 @@
    scored=scored.filter(x=>x.n>0).sort((a,b)=>(b.n+(b.r[0]===place?2:0))-(a.n+(a.r[0]===place?2:0)));
    text=scored.length?'Relevant services · open the publisher for current eligibility, fees and application status.':'Try a service name, a nearby place type or a public notice topic.';links=scored.slice(0,4).map(x=>[x.r[2]+' · '+x.r[0],x.r[4]]);links.push(['Browse services and schemes',place?'guide.html?state='+encodeURIComponent(place)+'#online':'guide.html#online']);
   }
+  const context={links:links.map(pair=>[...pair])};
   text=[text,...notes].join(' ');if(readingLanguage!=='en'){try{const [translated,translatedLinks]=await Promise.all([c.translate(text,'auto',readingLanguage),Promise.all(links.map(async ([t,u])=>[await c.translate(t,'auto',readingLanguage),u]))]);text=translated;links=translatedLinks;answerLanguage=readingLanguage}catch{text+=' Answer translation is unavailable.'}}
-  return {text,links,language:answerLanguage};
+  return {text,links,language:answerLanguage,context};
  };
 })();
