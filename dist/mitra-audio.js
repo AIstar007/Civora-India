@@ -11,9 +11,9 @@ class MitraAudio extends AudioWorkletProcessor {
       const sound=Math.sqrt(energy/frame.length)>.006;
       this.frames.push(frame);
       if(sound&&!this.active){this.active=true;this.port.postMessage({sound:true})}
-      if(!this.active){if(this.frames.length>Math.ceil(.25*sampleRate/2048))this.frames.shift();continue}
+      if(!this.active){if(this.frames.length>Math.ceil(.45*sampleRate/2048))this.frames.shift();continue}
       this.quiet=sound?0:this.quiet+frame.length;
-      if(this.quiet<.8*sampleRate&&this.frames.length*2048<20*sampleRate)continue;
+      if(this.quiet<1.15*sampleRate&&this.frames.length*2048<20*sampleRate)continue;
       const raw=new Float32Array(this.frames.length*2048);
       this.frames.forEach((part,i)=>raw.set(part,i*2048));
       const ratio=sampleRate/16000;

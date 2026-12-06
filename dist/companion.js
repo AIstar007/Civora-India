@@ -87,6 +87,16 @@
  const synth=window.speechSynthesis;
  let recognizer=null,session=false,epoch=0,timer,permission,wakeAllowed=false,blocked=false,spokenSubmit=false,previous=null;
  let requesting=false,startTimer;
+ const preferences=node('details');preferences.className='mitra-preferences';preferences.append(node('summary','Voice settings'));
+ const languageLabel=node('label','Spoken language'),speechLanguage=node('select');speechLanguage.setAttribute('translate','no');
+ speechLanguage.add(new Option('Same as reading language',''));
+ for(const [code,name] of Object.entries(c.languages))speechLanguage.add(new Option(name,code));
+ speechLanguage.value=c.read('speechLanguage')||'';
+ languageLabel.append(speechLanguage);
+ const reviewLabel=node('label'),review=node('input');review.type='checkbox';review.checked=c.read('voiceReview')===true;
+ reviewLabel.append(review,node('span','Review spoken questions before sending'));preferences.append(languageLabel,reviewLabel);
+ review.onchange=()=>c.save('voiceReview',review.checked);
+ speechLanguage.onchange=()=>{c.save('speechLanguage',speechLanguage.value);const continuing=session&&!submit.disabled;endSession(false);blocked=false;if(continuing)startSession();else standby()};
  function micMessage(message){
   status.textContent=message;
   if(window.top!==window.self){
@@ -114,13 +124,13 @@
  }
  const speak=iconControl(button('',()=>{if(session){endSession();status.textContent='Voice conversation ended.'}else activateVoice(false)}),'mic','Voice conversation');
  const wake=iconControl(button('',()=>{if(wakeAllowed&&!blocked&&c.read('wakeEnabled')!==false){c.save('wakeEnabled',false);endSession(false);status.textContent='Wake listening off.'}else activateVoice(true)}),'wake','Listen for “Hey Mitra”');
- actions.append(wake,speak,submit);form.append(field,actions);chat.append(log,form,status);
+ actions.append(wake,speak,submit);form.append(field,actions);chat.append(log,form,status,preferences);
  function paint(){wake.setAttribute('aria-pressed',String(wakeAllowed&&c.read('wakeEnabled')!==false&&!blocked));speak.setAttribute('aria-pressed',String(session));launch.classList.toggle('mitra-listening',Boolean(recognizer))}
  function stopRecognition(){clearTimeout(timer);clearTimeout(startTimer);if(recognizer){const r=recognizer;recognizer=null;r.onaudiostart=r.onsoundstart=r.onstart=r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}paint()}
  function standby(){if(engine&&!requesting&&!blocked&&wakeAllowed&&c.read('wakeEnabled')!==false&&!document.hidden&&!session&&!recognizer&&!submit.disabled)listen(true)}
  function endSession(resume=true){epoch++;session=false;stopRecognition();if(synth)synth.cancel();if(resume)standby()}
  function startSession(){if(submit.disabled)return;endSession(false);blocked=false;session=true;if(!chat.open)chat.showModal();listen(false)}
- function dictated(t){stopRecognition();if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,420);endSession(false);field.focus();status.textContent='Review your question and send it.';return}field.value=t.slice(0,420);spokenSubmit=true;form.requestSubmit()}
+ function dictated(t){stopRecognition();if(review.checked||field.value.trim()){field.value=[field.value.trim(),t].filter(Boolean).join(' ').slice(0,420);endSession(false);field.focus();status.textContent='Review your question and send it.';return}field.value=t.slice(0,420);spokenSubmit=true;form.requestSubmit()}
  const wakePhrase=/(?:hey|हे|हाय|ஹே|ஹாய்|హే|হে|ಹೇ|ഹേ|હે|ਹੇ|ہے)[\s,،-]*(?:mitra|मित्रा?|মিত্রা?|மித்ரா|మిత్రా?|ಮಿತ್ರಾ?|മിത്ര[ാ]?|મિત્રા?|ਮਿੱਤਰਾ?|مترا)(?=$|[^\p{L}\p{M}])/iu;
  function listen(waking){
   let lastWakeWords='';
@@ -129,7 +139,7 @@
    if(!localEngine||engine===localEngine)return false;
    engine=localEngine;listen(waking);return true;
   }
-  try{const r=new engine();recognizer=r;let started=false;r.onstatus=msg=>{if(recognizer===r)status.textContent=msg};r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
+  try{const r=new engine();recognizer=r;let started=false;r.onstatus=msg=>{if(recognizer===r)status.textContent=msg};r.lang=(speechLanguage.value||c.lang)+'-IN';r.continuous=waking;r.interimResults=false;
    r.onstart=()=>{if(recognizer===r){started=true;clearTimeout(startTimer);wakeAllowed=true;status.textContent=waking?'Listening for “Hey Mitra”.':engine===localEngine?'On-device microphone ready. Speak your question now.':'Listening to your question…';paint()}};
    r.onsoundstart=()=>{if(recognizer===r&&!waking)status.textContent='Sound detected. Recognizing your words…'};
    r.onresult=e=>{if(r!==recognizer)return;const t=Array.from(e.results).slice(e.resultIndex).map(x=>x[0].transcript).join(' ').trim();if(!t)return;
