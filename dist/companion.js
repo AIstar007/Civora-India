@@ -82,7 +82,8 @@
  const form=node('form'),field=node('textarea');form.className='mitra-composer';field.rows=2;field.maxLength=420;field.required=true;field.id='mitra-q';field.placeholder='Ask Mitra…';field.setAttribute('aria-label','Your question');
  const actions=node('div');actions.className='mitra-actions';const submit=iconControl(node('button'),'send','Send question');submit.type='submit';submit.classList.add('primary');
  const status=node('output');status.setAttribute('role','status');
- const engine=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const localEngine=window.MitraLocalSpeech?.supported()?window.MitraLocalSpeech:null;
+ let engine=window.SpeechRecognition||window.webkitSpeechRecognition||localEngine;
  const synth=window.speechSynthesis;
  let recognizer=null,session=false,epoch=0,timer,permission,wakeAllowed=false,blocked=false,spokenSubmit=false,previous=null;
  let requesting=false,startTimer;
@@ -124,8 +125,12 @@
  function listen(waking){
   let lastWakeWords='';
   stopRecognition();if(!engine||document.hidden)return;
-  try{const r=new engine();recognizer=r;r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
-   r.onstart=()=>{if(recognizer===r){clearTimeout(startTimer);wakeAllowed=true;status.textContent=waking?'Listening for “Hey Mitra”.':'Listening to your question…';paint()}};
+  function useLocal(){
+   if(!localEngine||engine===localEngine)return false;
+   engine=localEngine;listen(waking);return true;
+  }
+  try{const r=new engine();recognizer=r;let started=false;r.onstatus=msg=>{if(recognizer===r)status.textContent=msg};r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
+   r.onstart=()=>{if(recognizer===r){started=true;clearTimeout(startTimer);wakeAllowed=true;status.textContent=waking?'Listening for “Hey Mitra”.':engine===localEngine?'On-device microphone ready. Speak your question now.':'Listening to your question…';paint()}};
    r.onsoundstart=()=>{if(recognizer===r&&!waking)status.textContent='Sound detected. Recognizing your words…'};
    r.onresult=e=>{if(r!==recognizer)return;const t=Array.from(e.results).slice(e.resultIndex).map(x=>x[0].transcript).join(' ').trim();if(!t)return;
     if(!waking){dictated(t);return}
@@ -136,17 +141,17 @@
     waking=false;session=true;epoch++;if(!chat.open)chat.showModal();paint();
     const question=heard.slice(m.index+m[0].length).replace(/^[\s,.:!?،।-]+/,'').trim();
     if(question)dictated(question);else status.textContent='Listening to your question…';};
-   r.onerror=e=>{if(r!==recognizer)return;if(e.error==='no-speech'){
+   r.onerror=e=>{if(r!==recognizer)return;if(['network','service-not-allowed','language-not-supported'].includes(e.error)&&useLocal())return;if(e.error==='no-speech'){
      if(!waking){endSession();if(!recognizer)status.textContent='Listening paused.'}
      return;
     }
     const reasons={'not-allowed':'Speech recognition was denied. Check browser and device speech permissions, then tap the microphone.', 'service-not-allowed':'This browser has disabled its speech recognition service.',network:'The speech recognition service could not be reached. Check your connection and retry.', 'audio-capture':'Speech recognition could not capture microphone audio. Check your selected input.', 'language-not-supported':'Speech recognition is unavailable for this language on this device.', 'no-speech':'No speech was detected. Check the selected microphone and try again.'};
-    blocked=true;endSession(false);micMessage(reasons[e.error]||'Voice recognition stopped. Tap the microphone to retry.');if(chat.open)field.focus()};
-   r.onend=()=>{if(r!==recognizer)return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();if(!recognizer)status.textContent='Listening paused.'}};
-   status.textContent='Starting speech recognition…';
-   startTimer=setTimeout(()=>{if(r===recognizer){blocked=true;endSession(false);micMessage('Speech recognition did not start. Tap the microphone to retry, or use keyboard dictation.')}},10000);
+    blocked=true;endSession(false);micMessage(e.message||reasons[e.error]||'Voice recognition stopped. Tap the microphone to retry.');if(chat.open)field.focus()};
+   r.onend=()=>{if(r!==recognizer)return;if(!started&&useLocal())return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();if(!recognizer)status.textContent='Listening paused.'}};
+   status.textContent=engine===localEngine?'Opening the microphone for on-device recognition…':'Starting speech recognition…';
+   startTimer=setTimeout(()=>{if(r===recognizer&&!useLocal()){blocked=true;endSession(false);micMessage('Audio capture did not start. Tap the microphone to activate audio for this tab.')}},engine===localEngine?12000:5000);
    r.start();paint();
-  }catch{blocked=true;endSession(false);status.textContent='Tap the microphone to start voice input, or type your question.'}
+  }catch{if(useLocal())return;blocked=true;endSession(false);status.textContent='Tap the microphone to start voice input, or type your question.'}
  }
  function readAnswer(answer,again){
   const id=epoch;stopRecognition();
