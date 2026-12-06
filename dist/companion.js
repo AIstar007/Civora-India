@@ -85,12 +85,38 @@
  const engine=window.SpeechRecognition||window.webkitSpeechRecognition;
  const synth=window.speechSynthesis;
  let recognizer=null,session=false,epoch=0,timer,permission,wakeAllowed=false,blocked=false,spokenSubmit=false,previous=null;
- const speak=iconControl(button('',()=>{if(session){endSession();status.textContent='Voice conversation ended.'}else startSession()}),'mic','Voice conversation');
- const wake=iconControl(button('',()=>{const enabled=!(wakeAllowed&&c.read('wakeEnabled')!==false);c.save('wakeEnabled',enabled);endSession(false);wakeAllowed=enabled;blocked=false;if(enabled)listen(true);else status.textContent='Wake listening off.';paint()}),'wake','Listen for “Hey Mitra”');
+ let requesting=false,startTimer;
+ function micMessage(message){
+  status.textContent=message;
+  if(window.top!==window.self){
+   const direct=node('a','Open Civora in its own tab');direct.href=location.href;direct.target='_blank';direct.rel='noopener';status.append(' ',direct);
+  }
+ }
+ async function activateVoice(waking){
+  if(requesting||submit.disabled)return;
+  endSession(false);const id=epoch;blocked=false;requesting=true;
+  try{
+   const policy=document.permissionsPolicy||document.featurePolicy;
+   if(policy?.allowsFeature&&!policy.allowsFeature('microphone')){blocked=true;micMessage('Microphone access is disabled for this page by its host.');return}
+   if(navigator.mediaDevices?.getUserMedia){
+    status.textContent='Checking microphone access…';
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    for(const track of stream.getTracks())track.stop();
+   }
+   if(id!==epoch||document.hidden||!chat.open)return;
+   if(waking){c.save('wakeEnabled',true);wakeAllowed=true;listen(true)}else startSession();
+  }catch(error){
+   if(id!==epoch)return;blocked=true;
+   const messages={NotAllowedError:'Microphone access was denied. Check the microphone permission for Civora in your browser and device settings.',NotFoundError:'No microphone was found. Connect or select an input device, then try again.',NotReadableError:'The browser could not open the microphone. Check your input device and whether another app is using it.'};
+   micMessage(messages[error.name]||'The browser could not access your microphone. Check your input device and retry.');
+  }finally{requesting=false;paint()}
+ }
+ const speak=iconControl(button('',()=>{if(session){endSession();status.textContent='Voice conversation ended.'}else activateVoice(false)}),'mic','Voice conversation');
+ const wake=iconControl(button('',()=>{if(wakeAllowed&&!blocked&&c.read('wakeEnabled')!==false){c.save('wakeEnabled',false);endSession(false);status.textContent='Wake listening off.'}else activateVoice(true)}),'wake','Listen for “Hey Mitra”');
  actions.append(wake,speak,submit);form.append(field,actions);chat.append(log,form,status);
  function paint(){wake.setAttribute('aria-pressed',String(wakeAllowed&&c.read('wakeEnabled')!==false&&!blocked));speak.setAttribute('aria-pressed',String(session));launch.classList.toggle('mitra-listening',Boolean(recognizer))}
- function stopRecognition(){clearTimeout(timer);if(recognizer){const r=recognizer;recognizer=null;r.onstart=r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}paint()}
- function standby(){if(engine&&!blocked&&wakeAllowed&&c.read('wakeEnabled')!==false&&!document.hidden&&!session&&!recognizer&&!submit.disabled)listen(true)}
+ function stopRecognition(){clearTimeout(timer);clearTimeout(startTimer);if(recognizer){const r=recognizer;recognizer=null;r.onaudiostart=r.onsoundstart=r.onstart=r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}paint()}
+ function standby(){if(engine&&!requesting&&!blocked&&wakeAllowed&&c.read('wakeEnabled')!==false&&!document.hidden&&!session&&!recognizer&&!submit.disabled)listen(true)}
  function endSession(resume=true){epoch++;session=false;stopRecognition();if(synth)synth.cancel();if(resume)standby()}
  function startSession(t=''){if(submit.disabled)return;endSession(false);blocked=false;session=true;if(!chat.open)chat.showModal();if(t)dictated(t);else listen(false)}
  function dictated(t){stopRecognition();if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,420);endSession(false);field.focus();status.textContent='Review your question and send it.';return}field.value=t.slice(0,420);spokenSubmit=true;form.requestSubmit()}
@@ -98,13 +124,17 @@
  function listen(waking){
   stopRecognition();if(!engine||document.hidden)return;
   try{const r=new engine();recognizer=r;r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
-   r.onstart=()=>{if(recognizer===r){wakeAllowed=true;paint()}};
+   r.onstart=()=>{if(recognizer===r){clearTimeout(startTimer);wakeAllowed=true;status.textContent=waking?'Listening for “Hey Mitra”.':'Listening to your question…';paint()}};
+   r.onsoundstart=()=>{if(recognizer===r&&!waking)status.textContent='Sound detected. Recognizing your words…'};
    r.onresult=e=>{if(r!==recognizer)return;const t=Array.from(e.results).slice(e.resultIndex).map(x=>x[0].transcript).join(' ').trim();if(!t)return;
     if(waking){const m=t.match(wakePhrase);if(m)startSession(t.slice(m.index+m[0].length).replace(/^[\s,.:!?،।-]+/,'').trim())}else dictated(t)};
    r.onerror=e=>{if(r!==recognizer)return;if(waking&&e.error==='no-speech')return;
-    blocked=true;endSession(false);status.textContent=e.error==='not-allowed'?'Microphone access is blocked. Allow it in browser settings or type your question.':e.error==='language-not-supported'?'Speech is unavailable for this language on this device. Type your question.':'Listening stopped. Use the microphone to retry or type your question.';if(chat.open)field.focus()};
+    const reasons={'not-allowed':'Speech recognition was denied. Check browser and device speech permissions, then tap the microphone.', 'service-not-allowed':'This browser has disabled its speech recognition service.',network:'The speech recognition service could not be reached. Check your connection and retry.', 'audio-capture':'Speech recognition could not capture microphone audio. Check your selected input.', 'language-not-supported':'Speech recognition is unavailable for this language on this device.', 'no-speech':'No speech was detected. Check the selected microphone and try again.'};
+    blocked=true;endSession(false);micMessage(reasons[e.error]||'Voice recognition stopped. Tap the microphone to retry.');if(chat.open)field.focus()};
    r.onend=()=>{if(r!==recognizer)return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();status.textContent='Listening ended. Use the microphone to speak again.'}};
-   r.start();paint();status.textContent=waking?'Listening for “Hey Mitra” in this tab.':'Listening to your question…';
+   status.textContent='Starting speech recognition…';
+   startTimer=setTimeout(()=>{if(r===recognizer){blocked=true;endSession(false);micMessage('Speech recognition did not start. Tap the microphone to retry, or use keyboard dictation.')}},10000);
+   r.start();paint();
   }catch{blocked=true;endSession(false);status.textContent='Tap the microphone to start voice input, or type your question.'}
  }
  function readAnswer(answer,again){
@@ -127,9 +157,9 @@
   }catch{if(!field.value)field.value=q;endSession(false);status.textContent='Search unavailable. Try again or use the public guide.'}
   finally{submit.disabled=false;log.scrollTop=log.scrollHeight;if(!session&&!synth?.speaking)standby()}
  };
- function permissionChanged(){wakeAllowed=permission.state==='granted';blocked=false;if(!wakeAllowed)endSession(false);else standby();paint()}
+ function permissionChanged(){wakeAllowed=permission.state==='granted';if(requesting)return;blocked=false;if(!wakeAllowed)endSession(false);else standby();paint()}
  if(engine){navigator.permissions?.query({name:'microphone'}).then(p=>{permission=p;p.onchange=permissionChanged;permissionChanged()}).catch(()=>{});}
- else{speak.hidden=wake.hidden=true;status.textContent='Voice is unavailable in this browser. Type your question.'}
+ else{speak.hidden=wake.hidden=true;micMessage('This browser does not provide speech recognition. Use keyboard dictation in the question field, or try a browser with speech recognition support.')}
  chat.onclose=()=>endSession();document.addEventListener('visibilitychange',()=>{if(document.hidden)endSession(false);else standby()});
  window.addEventListener('civora:language',()=>{endSession(false);blocked=false;standby()});paint();
  async function initializeLocation(){
