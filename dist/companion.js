@@ -118,20 +118,31 @@
  function stopRecognition(){clearTimeout(timer);clearTimeout(startTimer);if(recognizer){const r=recognizer;recognizer=null;r.onaudiostart=r.onsoundstart=r.onstart=r.onresult=r.onend=r.onerror=null;try{r.abort()}catch{}}paint()}
  function standby(){if(engine&&!requesting&&!blocked&&wakeAllowed&&c.read('wakeEnabled')!==false&&!document.hidden&&!session&&!recognizer&&!submit.disabled)listen(true)}
  function endSession(resume=true){epoch++;session=false;stopRecognition();if(synth)synth.cancel();if(resume)standby()}
- function startSession(t=''){if(submit.disabled)return;endSession(false);blocked=false;session=true;if(!chat.open)chat.showModal();if(t)dictated(t);else listen(false)}
+ function startSession(){if(submit.disabled)return;endSession(false);blocked=false;session=true;if(!chat.open)chat.showModal();listen(false)}
  function dictated(t){stopRecognition();if(field.value.trim()){field.value=(field.value.trim()+' '+t).slice(0,420);endSession(false);field.focus();status.textContent='Review your question and send it.';return}field.value=t.slice(0,420);spokenSubmit=true;form.requestSubmit()}
  const wakePhrase=/(?:hey|हे|हाय|ஹே|ஹாய்|హే|হে|ಹೇ|ഹേ|હે|ਹੇ|ہے)[\s,،-]*(?:mitra|मित्रा?|মিত্রা?|மித்ரா|మిత్రా?|ಮಿತ್ರಾ?|മിത്ര[ാ]?|મિત્રા?|ਮਿੱਤਰਾ?|مترا)(?=$|[^\p{L}\p{M}])/iu;
  function listen(waking){
+  let lastWakeWords='';
   stopRecognition();if(!engine||document.hidden)return;
   try{const r=new engine();recognizer=r;r.lang=c.lang+'-IN';r.continuous=waking;r.interimResults=false;
    r.onstart=()=>{if(recognizer===r){clearTimeout(startTimer);wakeAllowed=true;status.textContent=waking?'Listening for “Hey Mitra”.':'Listening to your question…';paint()}};
    r.onsoundstart=()=>{if(recognizer===r&&!waking)status.textContent='Sound detected. Recognizing your words…'};
    r.onresult=e=>{if(r!==recognizer)return;const t=Array.from(e.results).slice(e.resultIndex).map(x=>x[0].transcript).join(' ').trim();if(!t)return;
-    if(waking){const m=t.match(wakePhrase);if(m)startSession(t.slice(m.index+m[0].length).replace(/^[\s,.:!?،।-]+/,'').trim())}else dictated(t)};
-   r.onerror=e=>{if(r!==recognizer)return;if(waking&&e.error==='no-speech')return;
+    if(!waking){dictated(t);return}
+    const heard=(lastWakeWords+' '+t).trim(),m=heard.match(wakePhrase);
+    lastWakeWords=t.split(/\s+/).slice(-1)[0];
+    if(!m)return;
+    // Keep the active microphone for a question spoken immediately after the wake phrase.
+    waking=false;session=true;epoch++;if(!chat.open)chat.showModal();paint();
+    const question=heard.slice(m.index+m[0].length).replace(/^[\s,.:!?،।-]+/,'').trim();
+    if(question)dictated(question);else status.textContent='Listening to your question…';};
+   r.onerror=e=>{if(r!==recognizer)return;if(e.error==='no-speech'){
+     if(!waking){endSession();if(!recognizer)status.textContent='Listening paused.'}
+     return;
+    }
     const reasons={'not-allowed':'Speech recognition was denied. Check browser and device speech permissions, then tap the microphone.', 'service-not-allowed':'This browser has disabled its speech recognition service.',network:'The speech recognition service could not be reached. Check your connection and retry.', 'audio-capture':'Speech recognition could not capture microphone audio. Check your selected input.', 'language-not-supported':'Speech recognition is unavailable for this language on this device.', 'no-speech':'No speech was detected. Check the selected microphone and try again.'};
     blocked=true;endSession(false);micMessage(reasons[e.error]||'Voice recognition stopped. Tap the microphone to retry.');if(chat.open)field.focus()};
-   r.onend=()=>{if(r!==recognizer)return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();status.textContent='Listening ended. Use the microphone to speak again.'}};
+   r.onend=()=>{if(r!==recognizer)return;recognizer=null;paint();if(waking){timer=setTimeout(standby,400)}else{endSession();if(!recognizer)status.textContent='Listening paused.'}};
    status.textContent='Starting speech recognition…';
    startTimer=setTimeout(()=>{if(r===recognizer){blocked=true;endSession(false);micMessage('Speech recognition did not start. Tap the microphone to retry, or use keyboard dictation.')}},10000);
    r.start();paint();
@@ -139,10 +150,10 @@
  }
  function readAnswer(answer,again){
   const id=epoch;stopRecognition();
-  if(!synth||!window.SpeechSynthesisUtterance){status.textContent='Read the reply below. Tap the microphone for another question.';endSession(false);return}
+  if(!synth||!window.SpeechSynthesisUtterance){if(again&&session&&chat.open&&!document.hidden)listen(false);else standby();return}
   const voice=new SpeechSynthesisUtterance([answer.text,...answer.links.slice(0,2).map(x=>x[0])].join('. '));voice.lang=answer.language+'-IN';
   voice.onend=()=>{if(id!==epoch)return;if(again&&session&&chat.open&&!document.hidden)listen(false);else{status.textContent='';standby()}};
-  voice.onerror=()=>{if(id===epoch){endSession(false);status.textContent='Audio playback unavailable. You can type or tap the microphone.'}};
+  voice.onerror=()=>{if(id!==epoch)return;if(again&&session&&chat.open&&!document.hidden){listen(false)}else standby()};
   status.textContent='Reading reply…';synth.speak(voice);
  }
  field.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit()}};
