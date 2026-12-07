@@ -155,13 +155,20 @@ graph TD
 
 ## 🚀 Quick Start
 
+Install Node.js 22 or newer and Python 3. Run these commands from the repository root.
+
 ```bash
 # Run workflow checks
 node test.cjs
 
 # Build the deployment bundle
 python3 scripts/build-worker.py
+
+# Start Civora locally (this also rebuilds the bundle)
+node scripts/dev.mjs
 ```
+
+Open http://localhost:5173/guide.html. [Download the Codex Evidence Pack (PDF)](https://raw.githubusercontent.com/AIstar007/Civora-India/main/docs/Codex-Evidence-Pack.pdf).
 
 The Sites Worker serves the browser files and the read-only fixed-source endpoints. Opening the HTML locally provides the directory, but **live feeds require the Worker**.
 
