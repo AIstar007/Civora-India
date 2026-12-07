@@ -168,7 +168,7 @@ python3 scripts/build-worker.py
 node scripts/dev.mjs
 ```
 
-Open http://localhost:5173/guide.html. [Download the Codex Evidence Pack (PDF)](https://raw.githubusercontent.com/AIstar007/Civora-India/main/docs/Codex-Evidence-Pack.pdf).
+Open [Download the Codex Evidence Pack (PDF)](https://raw.githubusercontent.com/AIstar007/Civora-India/main/docs/Codex-Evidence-Pack.pdf).
 
 The Sites Worker serves the browser files and the read-only fixed-source endpoints. Opening the HTML locally provides the directory, but **live feeds require the Worker**.
 
